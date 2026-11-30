@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn Studiewebsite - Frans & Geschiedenis</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #e2e8f0;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .exercise-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .question-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .question-title::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        .exercise-card.open .question-title::after {
+            transform: rotate(180deg);
+        }
+        .options-container {
+            display: none;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .exercise-card.open .options-container {
+            display: flex;
+        }
+        .option-btn {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+        .option-btn:hover {
+            background: #f1f5f9;
+        }
+        .option-btn.correct {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534;
+            font-weight: bold;
+        }
+        .option-btn.incorrect {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Mijn Persoonlijke Studiewebsite</h1>
+    <p>Klik op een oefening, kies het juiste antwoord en test je kennis!</p>
+</header>
+
+<div class="container">
+    <!-- Knopjes om te wisselen tussen vakken -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('geschiedenis')">Geschiedenis</button>
+        <button class="tab-btn" onclick="switchTab('frans')">Frans</button>
+    </div>
+
+    <!-- GESCHIEDENIS SECTIE -->
+    <div id="geschiedenis" class="section active">
+        <h2>Geschiedenis: Prehistorie & Vaardigheden</h2>
+        
+        <!-- Vraag 1 -->
+        <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="question-title">1. Wat betekent het begrip 'nomaden'?</div>
+            <div class="options-container" onclick="event.stopPropagation()">
+                <button class="option-btn" onclick="checkAnswer(this, false)">Mensen die in vaste stenen huizen wonen en aan landbouw doen.</button>
+                <button class="option-btn" onclick="checkAnswer(this, true)">Mensen die geen vaste woonplaats hebben en rondtrekken op zoek naar voedsel.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">Mensen die enkel in grotten leven en nooit reizen.</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Vraag 2 -->
+        <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="question-title">2. In welke eeuw valt het jaartal 753 v.C.?</div>
+            <div class="options-container" onclick="event.stopPropagation()">
+                <button class="option-btn" onclick="checkAnswer(this, true)">8e eeuw v.C.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">7e eeuw v.C.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">8e eeuw n.C.</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Vraag 3 -->
+        <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="question-title">3. Wat is de 'Vruchtbare Sikkel'?</div>
+            <div class="options-container" onclick="event.stopPropagation()">
+                <button class="option-btn" onclick="checkAnswer(this, false)">Een boogvormig werktuig om graan te snijden.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">Een rivier in Noord-Europa waar de ijsmelt.</button>
+                <button class="option-btn" onclick="checkAnswer(this, true)">Een vruchtbaar gebied in het Nabije Oosten waar de landbouw voor het eerst ontstond.</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FRANS SECTIE -->
+    <div id="frans" class="section">
+        <h2>Frans: Trajet 1 & 2</h2>
+        
+        <!-- Vraag 1 -->
+        <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="question-title">1. Wat is de vertaling van het werkwoord 'être'?</div>
+            <div class="options-container" onclick="event.stopPropagation()">
+                <button class="option-btn" onclick="checkAnswer(this, false)">Hebben</button>
+                <button class="option-btn" onclick="checkAnswer(this, true)">Zijn</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">Gaan</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Vraag 2 -->
+        <div class="exercise-card" onclick="toggleCard(this)">
+            <div class="question-title">2. Hoe zeg je "Ik heet..." in het Frans?</div>
+            <div class="options-container" onclick="event.stopPropagation()">
+                <button class="option-btn" onclick="checkAnswer(this, false)">Je suis...</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">J'ai...</button>
+                <button class="option-btn" onclick="checkAnswer(this, true)">Je m'appelle...</button>
+                <div class="feedback"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleCard(card) {
+        // Sluit andere kaartjes niet per se, of laat openklappen
+        card.classList.toggle('open');
+    }
+
+    function checkAnswer(button, isCorrect) {
+        const container = button.parentElement;
+        const buttons = container.querySelectorAll('.option-btn');
+        const feedback = container.querySelector('.feedback');
+
+        // Reset alle knoppen in deze vraag
+        buttons.forEach(btn => {
+            btn.classList.remove('correct', 'incorrect');
+            btn.style.pointerEvents = 'none'; // Blokkeer verdere klikken
+        });
+
+        if (isCorrect) {
+            button.classList.add('correct');
+            feedback.textContent = "Juist! Goed gedaan!";
+            feedback.style.color = "#166534";
+        } else {
+            button.classList.add('incorrect');
+            feedback.textContent = "Fout! Probeer te onthouden wat het juiste antwoord is.";
+            feedback.style.color = "#991b1b";
+            
+            // Toon ook welke wel juist was
+            buttons.forEach(btn => {
+                // We kunnen checken welke de juiste is door te kijken naar de logica of we markeren hem
+            });
+        }
+    }
+
+    function switchTab(tabName) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(tabName).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
