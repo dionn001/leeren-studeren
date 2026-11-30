@@ -3,245 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mijn Studiewebsite - Frans & Geschiedenis</title>
+    <title>Studiemateriaal & Oefeningen 1A</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #e2e8f0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        h1 {
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .tabs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .tab-btn {
-            padding: 10px 20px;
-            border: none;
-            background: #e2e8f0;
-            cursor: pointer;
-            font-weight: bold;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-        .tab-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-        .section {
-            display: none;
-        }
-        .section.active {
-            display: block;
-        }
-        .exercise-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-        }
-        .question-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .question-title::after {
-            content: '▼';
-            font-size: 0.8rem;
-            transition: transform 0.3s;
-        }
-        .exercise-card.open .question-title::after {
-            transform: rotate(180deg);
-        }
-        .options-container {
-            display: none;
-            margin-top: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .exercise-card.open .options-container {
-            display: flex;
-        }
-        .option-btn {
-            padding: 10px 15px;
-            border: 1px solid var(--border-color);
-            background: white;
-            border-radius: 8px;
-            cursor: pointer;
-            text-align: left;
-            transition: 0.2s;
-        }
-        .option-btn:hover {
-            background: #f1f5f9;
-        }
-        .option-btn.correct {
-            background: #dcfce7 !important;
-            border-color: #22c55e !important;
-            color: #166534;
-            font-weight: bold;
-        }
-        .option-btn.incorrect {
-            background: #fee2e2 !important;
-            border-color: #ef4444 !important;
-            color: #991b1b;
-        }
-        .feedback {
-            margin-top: 10px;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
+        body { font-family: 'Poppins', sans-serif; }
     </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-<header>
-    <h1>Mijn Persoonlijke Studiewebsite</h1>
-    <p>Klik op een oefening, kies het juiste antwoord en test je kennis!</p>
-</header>
-
-<div class="container">
-    <!-- Knopjes om te wisselen tussen vakken -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('geschiedenis')">Geschiedenis</button>
-        <button class="tab-btn" onclick="switchTab('frans')">Frans</button>
-    </div>
-
-    <!-- GESCHIEDENIS SECTIE -->
-    <div id="geschiedenis" class="section active">
-        <h2>Geschiedenis: Prehistorie & Vaardigheden</h2>
-        
-        <!-- Vraag 1 -->
-        <div class="exercise-card" onclick="toggleCard(this)">
-            <div class="question-title">1. Wat betekent het begrip 'nomaden'?</div>
-            <div class="options-container" onclick="event.stopPropagation()">
-                <button class="option-btn" onclick="checkAnswer(this, false)">Mensen die in vaste stenen huizen wonen en aan landbouw doen.</button>
-                <button class="option-btn" onclick="checkAnswer(this, true)">Mensen die geen vaste woonplaats hebben en rondtrekken op zoek naar voedsel.</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">Mensen die enkel in grotten leven en nooit reizen.</button>
-                <div class="feedback"></div>
+    <!-- Header / Navigatie -->
+    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl font-bold">📚 StudieHub 1A</span>
             </div>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#wiskunde" class="hover:text-indigo-200 transition">Wiskunde</a>
+                <a href="#aardrijkskunde" class="hover:text-indigo-200 transition">Aardrijkskunde</a>
+                <a href="#nederlands" class="hover:text-indigo-200 transition">Nederlands</a>
+                <a href="#oefeningen" class="hover:text-indigo-200 transition">Oefeningen</a>
+            </nav>
+            <button onclick="toggleMenu()" class="md:hidden focus:outline-none text-2xl">☰</button>
         </div>
+        <!-- Mobiel menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-indigo-700 px-4 pt-2 pb-4 space-y-2">
+            <a href="#wiskunde" class="block hover:bg-indigo-600 px-3 py-2 rounded">Wiskunde</a>
+            <a href="#aardrijkskunde" class="block hover:bg-indigo-600 px-3 py-2 rounded">Aardrijkskunde</a>
+            <a href="#nederlands" class="block hover:bg-indigo-600 px-3 py-2 rounded">Nederlands</a>
+            <a href="#oefeningen" class="block hover:bg-indigo-600 px-3 py-2 rounded">Oefeningen</a>
+        </div>
+    </header>
 
-        <!-- Vraag 2 -->
-        <div class="exercise-card" onclick="toggleCard(this)">
-            <div class="question-title">2. In welke eeuw valt het jaartal 753 v.C.?</div>
-            <div class="options-container" onclick="event.stopPropagation()">
-                <button class="option-btn" onclick="checkAnswer(this, true)">8e eeuw v.C.</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">7e eeuw v.C.</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">8e eeuw n.C.</button>
-                <div class="feedback"></div>
+    <!-- Hero Sectie -->
+    <section class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-16 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welkom bij je Studieportaal!</h1>
+            <p class="text-lg md:text-xl text-indigo-100 mb-8">Alles wat je nodig hebt om je voor te bereiden op de examens van december 2026. Handige overzichten en interactieve oefeningen.</p>
+            <a href="#oefeningen" class="bg-white text-indigo-600 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-indigo-50 transition">Start met oefenen</a>
+        </div>
+    </section>
+
+    <!-- Hoofdinhoud -->
+    <main class="max-w-6xl mx-auto px-4 py-12 flex-grow space-y-16">
+
+        <!-- Vakken Overzicht -->
+        <section id="vakken" class="grid md:grid-cols-3 gap-8">
+            <!-- Wiskunde Card -->
+            <div id="wiskunde" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="text-3xl mb-4">📐</div>
+                <h3 class="text-xl font-bold mb-2 text-indigo-600">Wiskunde</h3>
+                <p class="text-slate-600 text-sm mb-4">Getallenleer, verzamelingen, ruimtefiguren, hoeken en rekenen met positieve getallen.</p>
+                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                    <li>Module 1: Getallenleer</li>
+                    <li>Module 2 & 4: Meetkunde & Figuren</li>
+                    <li>Module 3: Positieve getallen & machten</li>
+                </ul>
             </div>
-        </div>
 
-        <!-- Vraag 3 -->
-        <div class="exercise-card" onclick="toggleCard(this)">
-            <div class="question-title">3. Wat is de 'Vruchtbare Sikkel'?</div>
-            <div class="options-container" onclick="event.stopPropagation()">
-                <button class="option-btn" onclick="checkAnswer(this, false)">Een boogvormig werktuig om graan te snijden.</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">Een rivier in Noord-Europa waar de ijsmelt.</button>
-                <button class="option-btn" onclick="checkAnswer(this, true)">Een vruchtbaar gebied in het Nabije Oosten waar de landbouw voor het eerst ontstond.</button>
-                <div class="feedback"></div>
+            <!-- Aardrijkskunde Card -->
+            <div id="aardrijkskunde" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="text-3xl mb-4">🌍</div>
+                <h3 class="text-xl font-bold mb-2 text-emerald-600">Aardrijkskunde</h3>
+                <p class="text-slate-600 text-sm mb-4">Kaarten en legendes, wereldbeeld, coördinaten en reliëf (de 4 H's).</p>
+                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                    <li>Thema 1: Kaarten & Atlas</li>
+                    <li>Thema 2: Wereldbeeld & Gradentnet</li>
+                    <li>Thema 3: Landschappen & Reliëf</li>
+                </ul>
             </div>
-        </div>
-    </div>
 
-    <!-- FRANS SECTIE -->
-    <div id="frans" class="section">
-        <h2>Frans: Trajet 1 & 2</h2>
-        
-        <!-- Vraag 1 -->
-        <div class="exercise-card" onclick="toggleCard(this)">
-            <div class="question-title">1. Wat is de vertaling van het werkwoord 'être'?</div>
-            <div class="options-container" onclick="event.stopPropagation()">
-                <button class="option-btn" onclick="checkAnswer(this, false)">Hebben</button>
-                <button class="option-btn" onclick="checkAnswer(this, true)">Zijn</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">Gaan</button>
-                <div class="feedback"></div>
+            <!-- Nederlands Card -->
+            <div id="nederlands" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                <div class="text-3xl mb-4">🇳🇱</div>
+                <h3 class="text-xl font-bold mb-2 text-amber-600">Nederlands</h3>
+                <p class="text-slate-600 text-sm mb-4">Communicatie, tekstverkenning, grammatica (OTTT, imperatief) en woordsoorten.</p>
+                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
+                    <li>Tekstbegrip & Fictie</li>
+                    <li>Zinsbouw & Spraakkunst</li>
+                    <li>Spelling (OTTT & gebiedende wijs)</li>
+                </ul>
             </div>
-        </div>
+        </section>
 
-        <!-- Vraag 2 -->
-        <div class="exercise-card" onclick="toggleCard(this)">
-            <div class="question-title">2. Hoe zeg je "Ik heet..." in het Frans?</div>
-            <div class="options-container" onclick="event.stopPropagation()">
-                <button class="option-btn" onclick="checkAnswer(this, false)">Je suis...</button>
-                <button class="option-btn" onclick="checkAnswer(this, false)">J'ai...</button>
-                <button class="option-btn" onclick="checkAnswer(this, true)">Je m'appelle...</button>
-                <div class="feedback"></div>
+        <!-- Interactieve Oefeningen Sectie -->
+        <section id="oefeningen" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Test je kennis! 🧠</h2>
+                <p class="text-slate-600 text-sm mt-2">Kies hieronder een snelle oefenvraag om te kijken of je klaar bent voor de examens.</p>
             </div>
-        </div>
-    </div>
-</div>
 
-<script>
-    function toggleCard(card) {
-        // Sluit andere kaartjes niet per se, of laat openklappen
-        card.classList.toggle('open');
-    }
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="max-w-xl mx-auto bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <div id="question-box">
+                    <span id="question-number" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Vraag 1 van 3</span>
+                    <h3 id="question-text" class="text-lg font-semibold mt-1 mb-4 text-slate-800">Wat is het resultaat van het kwadraat van 12 ($12^2$)?</h3>
+                    <div id="options-list" class="space-y-3">
+                        <button onclick="checkAnswer(0)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">A) 124</button>
+                        <button onclick="checkAnswer(1)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">B) 144</button>
+                        <button onclick="checkAnswer(2)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">C) 169</button>
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden mt-4 p-4 rounded-lg text-sm font-medium"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Volgende vraag</button>
+            </div>
+        </section>
 
-    function checkAnswer(button, isCorrect) {
-        const container = button.parentElement;
-        const buttons = container.querySelectorAll('.option-btn');
-        const feedback = container.querySelector('.feedback');
+    </main>
 
-        // Reset alle knoppen in deze vraag
-        buttons.forEach(btn => {
-            btn.classList.remove('correct', 'incorrect');
-            btn.style.pointerEvents = 'none'; // Blokkeer verdere klikken
-        });
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm">
+        <p>&copy; 2026 StudieHub 1A. Veel succes met je examens!</p>
+    </footer>
 
-        if (isCorrect) {
-            button.classList.add('correct');
-            feedback.textContent = "Juist! Goed gedaan!";
-            feedback.style.color = "#166534";
-        } else {
-            button.classList.add('incorrect');
-            feedback.textContent = "Fout! Probeer te onthouden wat het juiste antwoord is.";
-            feedback.style.color = "#991b1b";
+    <!-- JavaScript voor de Quiz -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        const quizData = [
+            {
+                question: "Wat is het resultaat van het kwadraat van 12 (12²)?",
+                options: ["A) 124", "B) 144", "C) 169"],
+                correct: 1,
+                explanation: "Correct! 12 × 12 = 144."
+            },
+            {
+                question: "Hoe noemen we een hoogtezone op een aardrijkskundige kaart die hoger is dan 2000 meter?",
+                options: ["A) Laagland", "B) Middelland", "C) Hoogland"],
+                correct: 2,
+                explanation: "Juist! Alles hoger dan 2000 meter noemen we hoogland."
+            },
+            {
+                question: "Welke tijdvorm is 'hij lacht' in het Nederlands?",
+                options: ["A) Onvoltooid tegenwoordige tijd (OTTT)", "B) Onvoltooid verleden tijd (OVT)", "C) Voltooid tegenwoordige tijd (VTT)"],
+                correct: 0,
+                explanation: "Helemaal goed! 'Hij lacht' staat in de onvoltooid tegenwoordige tijd."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function checkAnswer(selected) {
+            const q = quizData[currentQuestion];
+            const feedbackBox = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-btn');
+            const buttons = document.querySelectorAll('#options-list button');
+
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === q.correct) {
+                    btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                } else if (index === selected) {
+                    btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+                }
+            });
+
+            feedbackBox.classList.remove('hidden');
+            if (selected === q.correct) {
+                feedbackBox.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+                feedbackBox.innerHTML = "✅ " + q.explanation;
+                score++;
+            } else {
+                feedbackBox.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200";
+                feedbackBox.innerHTML = "❌ Helaas. " + q.explanation;
+            }
+
+            if (currentQuestion < quizData.length - 1) {
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerText = "Volgende vraag";
+            } else {
+                nextBtn.classList.remove('hidden');
+                nextBtn.innerText = "Bekijk je resultaat";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            const feedbackBox = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-btn');
             
-            // Toon ook welke wel juist was
-            buttons.forEach(btn => {
-                // We kunnen checken welke de juiste is door te kijken naar de logica of we markeren hem
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestion];
+            document.getElementById('question-number').innerText = `Vraag ${currentQuestion + 1} van ${quizData.length}`;
+            document.getElementById('question-text').innerText = q.question;
+            
+            const optionsList = document.getElementById('options-list');
+            optionsList.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index);
+                optionsList.appendChild(btn);
             });
         }
-    }
 
-    function switchTab(tabName) {
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        function showResults() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="text-center py-6">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Quiz Afgerond! 🎉</h3>
+                    <p class="text-slate-600 mb-6">Je hebt ${score} van de ${quizData.length} vragen juist beantwoord.</p>
+                    <button onclick="restartQuiz()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Opnieuw oefenen</button>
+                </div>
+            `;
+        }
 
-        document.getElementById(tabName).classList.add('active');
-        event.currentTarget.classList.add('active');
-    }
-</script>
-
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div id="question-box">
+                    <span id="question-number" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Vraag 1 van 3</span>
+                    <h3 id="question-text" class="text-lg font-semibold mt-1 mb-4 text-slate-800">Wat is het resultaat van het kwadraat van 12 (12²)?</h3>
+                    <div id="options-list" class="space-y-3">
+                        <button onclick="checkAnswer(0)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">A) 124</button>
+                        <button onclick="checkAnswer(1)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">B) 144</button>
+                        <button onclick="checkAnswer(2)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">C) 169</button>
+                    </div>
+                </div>
+                <div id="feedback-box" class="hidden mt-4 p-4 rounded-lg text-sm font-medium"></div>
+                <button id="next-btn" onclick="nextQuestion()" class="hidden mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Volgende vraag</button>
+            `;
+        }
+    </script>
 </body>
 </html>
