@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studiemateriaal & Oefeningen 1A</title>
-    <!-- Tailwind CSS via CDN -->
+    <title>Mega ExamenTrainer 1A - 20+ Vragen per Vak</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -13,100 +12,74 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <!-- Header / Navigatie -->
+    <!-- Header -->
     <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <span class="text-2xl font-bold">📚 StudieHub 1A</span>
+                <span class="text-2xl font-bold">🎯 Mega ExamenTrainer 1A</span>
             </div>
             <nav class="hidden md:flex space-x-6 text-sm font-medium">
-                <a href="#wiskunde" class="hover:text-indigo-200 transition">Wiskunde</a>
-                <a href="#aardrijkskunde" class="hover:text-indigo-200 transition">Aardrijkskunde</a>
-                <a href="#nederlands" class="hover:text-indigo-200 transition">Nederlands</a>
-                <a href="#oefeningen" class="hover:text-indigo-200 transition">Oefeningen</a>
+                <a href="#selectie" class="hover:text-indigo-200 transition">Kies Vak</a>
+                <a href="#oefeningen" class="hover:text-indigo-200 transition">Oefenen</a>
             </nav>
-            <button onclick="toggleMenu()" class="md:hidden focus:outline-none text-2xl">☰</button>
-        </div>
-        <!-- Mobiel menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-indigo-700 px-4 pt-2 pb-4 space-y-2">
-            <a href="#wiskunde" class="block hover:bg-indigo-600 px-3 py-2 rounded">Wiskunde</a>
-            <a href="#aardrijkskunde" class="block hover:bg-indigo-600 px-3 py-2 rounded">Aardrijkskunde</a>
-            <a href="#nederlands" class="block hover:bg-indigo-600 px-3 py-2 rounded">Nederlands</a>
-            <a href="#oefeningen" class="block hover:bg-indigo-600 px-3 py-2 rounded">Oefeningen</a>
         </div>
     </header>
 
-    <!-- Hero Sectie -->
-    <section class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-16 px-4 text-center">
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-10 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welkom bij je Studieportaal!</h1>
-            <p class="text-lg md:text-xl text-indigo-100 mb-8">Alles wat je nodig hebt om je voor te bereiden op de examens van december 2026. Handige overzichten en interactieve oefeningen.</p>
-            <a href="#oefeningen" class="bg-white text-indigo-600 font-semibold px-6 py-3 rounded-full shadow-lg hover:bg-indigo-50 transition">Start met oefenen</a>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">20 Oefeningen per Vak met Willekeurige Volgorde!</h1>
+            <p class="text-indigo-100 text-sm md:text-base">Elke keer dat je start, verschijnen de vragen in een andere volgorde. Kies hieronder je vak.</p>
         </div>
     </section>
 
-    <!-- Hoofdinhoud -->
-    <main class="max-w-6xl mx-auto px-4 py-12 flex-grow space-y-16">
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow space-y-8">
 
-        <!-- Vakken Overzicht -->
-        <section id="vakken" class="grid md:grid-cols-3 gap-8">
-            <!-- Wiskunde Card -->
-            <div id="wiskunde" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-                <div class="text-3xl mb-4">📐</div>
-                <h3 class="text-xl font-bold mb-2 text-indigo-600">Wiskunde</h3>
-                <p class="text-slate-600 text-sm mb-4">Getallenleer, verzamelingen, ruimtefiguren, hoeken en rekenen met positieve getallen.</p>
-                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
-                    <li>Module 1: Getallenleer</li>
-                    <li>Module 2 & 4: Meetkunde & Figuren</li>
-                    <li>Module 3: Positieve getallen & machten</li>
-                </ul>
-            </div>
-
-            <!-- Aardrijkskunde Card -->
-            <div id="aardrijkskunde" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-                <div class="text-3xl mb-4">🌍</div>
-                <h3 class="text-xl font-bold mb-2 text-emerald-600">Aardrijkskunde</h3>
-                <p class="text-slate-600 text-sm mb-4">Kaarten en legendes, wereldbeeld, coördinaten en reliëf (de 4 H's).</p>
-                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
-                    <li>Thema 1: Kaarten & Atlas</li>
-                    <li>Thema 2: Wereldbeeld & Gradentnet</li>
-                    <li>Thema 3: Landschappen & Reliëf</li>
-                </ul>
-            </div>
-
-            <!-- Nederlands Card -->
-            <div id="nederlands" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-                <div class="text-3xl mb-4">🇳🇱</div>
-                <h3 class="text-xl font-bold mb-2 text-amber-600">Nederlands</h3>
-                <p class="text-slate-600 text-sm mb-4">Communicatie, tekstverkenning, grammatica (OTTT, imperatief) en woordsoorten.</p>
-                <ul class="text-xs text-slate-500 space-y-1 list-disc list-inside">
-                    <li>Tekstbegrip & Fictie</li>
-                    <li>Zinsbouw & Spraakkunst</li>
-                    <li>Spelling (OTTT & gebiedende wijs)</li>
-                </ul>
+        <!-- Vakken Kiezen -->
+        <section id="selectie" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h2 class="text-xl font-bold text-slate-800 mb-6 text-center">Kies een vak om 20 oefeningen te starten:</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <button onclick="selectSubject('wiskunde')" class="p-4 rounded-xl border-2 border-indigo-100 hover:border-indigo-600 hover:bg-indigo-50 transition text-center font-semibold text-indigo-700">
+                    📐 Wiskunde (20)
+                </button>
+                <button onclick="selectSubject('aardrijkskunde')" class="p-4 rounded-xl border-2 border-emerald-100 hover:border-emerald-600 hover:bg-emerald-50 transition text-center font-semibold text-emerald-700">
+                    🌍 Aardrijkskunde (20)
+                </button>
+                <button onclick="selectSubject('nederlands')" class="p-4 rounded-xl border-2 border-amber-100 hover:border-amber-600 hover:bg-amber-50 transition text-center font-semibold text-amber-700">
+                    🇳🇱 Nederlands (20)
+                </button>
+                <button onclick="selectSubject('frans')" class="p-4 rounded-xl border-2 border-rose-100 hover:border-rose-600 hover:bg-rose-50 transition text-center font-semibold text-rose-700">
+                    🇫🇷 Frans (20)
+                </button>
+                <button onclick="selectSubject('engels')" class="p-4 rounded-xl border-2 border-sky-100 hover:border-sky-600 hover:bg-sky-50 transition text-center font-semibold text-sky-700">
+                    🇬🇧 Engels (20)
+                </button>
+                <button onclick="selectSubject('geschiedenis')" class="p-4 rounded-xl border-2 border-purple-100 hover:border-purple-600 hover:bg-purple-50 transition text-center font-semibold text-purple-700">
+                    📜 Geschiedenis (20)
+                </button>
             </div>
         </section>
 
-        <!-- Interactieve Oefeningen Sectie -->
-        <section id="oefeningen" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
-            <div class="text-center max-w-xl mx-auto mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">Test je kennis! 🧠</h2>
-                <p class="text-slate-600 text-sm mt-2">Kies hieronder een snelle oefenvraag om te kijken of je klaar bent voor de examens.</p>
+        <!-- Quiz Sectie -->
+        <section id="oefeningen" class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 hidden">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <div>
+                    <span id="subject-title" class="text-xs font-bold uppercase tracking-wider text-indigo-600">Vak</span>
+                    <h2 id="quiz-title" class="text-xl font-bold text-slate-800">Oefensessie</h2>
+                </div>
+                <button onclick="resetToSelection()" class="text-sm bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg font-medium transition">Ander vak kiezen</button>
             </div>
 
-            <!-- Quiz Container -->
-            <div id="quiz-container" class="max-w-xl mx-auto bg-slate-50 p-6 rounded-xl border border-slate-200">
-                <div id="question-box">
-                    <span id="question-number" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Vraag 1 van 3</span>
-                    <h3 id="question-text" class="text-lg font-semibold mt-1 mb-4 text-slate-800">Wat is het resultaat van het kwadraat van 12 ($12^2$)?</h3>
-                    <div id="options-list" class="space-y-3">
-                        <button onclick="checkAnswer(0)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">A) 124</button>
-                        <button onclick="checkAnswer(1)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">B) 144</button>
-                        <button onclick="checkAnswer(2)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">C) 169</button>
-                    </div>
+            <div id="quiz-card" class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                <div class="flex justify-between items-center mb-2">
+                    <span id="question-counter" class="text-xs font-semibold text-slate-500">Vraag 1 van 20</span>
+                    <span id="score-tracker" class="text-xs font-semibold text-indigo-600">Score: 0</span>
                 </div>
+                <h3 id="question-text" class="text-base md:text-lg font-semibold text-slate-800 mb-4">Vraag...</h3>
+                <div id="options-container" class="space-y-3"></div>
                 <div id="feedback-box" class="hidden mt-4 p-4 rounded-lg text-sm font-medium"></div>
-                <button id="next-btn" onclick="nextQuestion()" class="hidden mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Volgende vraag</button>
+                <button id="next-question-btn" onclick="nextQuestion()" class="hidden mt-6 w-full bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">Volgende vraag</button>
             </div>
         </section>
 
@@ -114,133 +87,267 @@
 
     <!-- Footer -->
     <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm">
-        <p>&copy; 2026 StudieHub 1A. Veel succes met je examens!</p>
+        <p>&copy; 2026 Mega ExamenTrainer 1A. Veel succes met studeren!</p>
     </footer>
 
-    <!-- JavaScript voor de Quiz -->
+    <!-- Script met 20 vragen per vak en willekeurige shuffle -->
     <script>
-        function toggleMenu() {
-            const menu = document.getElementById('mobileMenu');
-            menu.classList.toggle('hidden');
-        }
+        const allQuestions = {
+            wiskunde: [
+                {q: "Wat is 12²?", options: ["124", "144", "169"], correct: 1, exp: "12 × 12 = 144."},
+                {q: "Welk symbool staat voor gehele getallen?", options: ["N", "Z", "Q"], correct: 1, exp: "Z staat voor gehele getallen."},
+                {q: "Wat is de wortel van 81 (√81)?", options: ["8", "9", "11"], correct: 1, exp: "9 × 9 = 81."},
+                {q: "Hoe groot is een rechte hoek?", options: ["45°", "90°", "180°"], correct: 1, exp: "Een rechte hoek is exact 90°."},
+                {q: "Wat is 5 + 3 × 2?", options: ["16", "11", "13"], correct: 1, exp: "Eerst vermenigvuldigen: 3×2=6, dan 5+6=11."},
+                {q: "Wat is het getal na -3 als je naar 0 telt?", options: ["-4", "-2", "0"], correct: 1, exp: "-2 komt na -3 op de getallenas richting 0."},
+                {q: "Hoe noem je een getal dat deelbaar is door 1 en zichzelf?", options: ["Een priemgetal", "Een even getal", "Een breuk"], correct: 0, exp: "Dat is de definitie van een priemgetal."},
+                {q: "Wat is 3³ (3 tot de derde macht)?", options: ["9", "27", "81"], correct: 1, exp: "3 × 3 × 3 = 27."},
+                {q: "Hoeveel graden is de som van de hoeken in een driehoek?", options: ["90°", "180°", "360°"], correct: 1, exp: "De hoeksom van een driehoek is altijd 180°."},
+                {q: "Wat is de breuk 1/2 als percentage?", options: ["25%", "50%", "75%"], correct: 1, exp: "1/2 is gelijk aan 50%."},
+                {q: "Welke figuur heeft 4 gelijke zijden en 4 rechte hoeken?", options: ["Rechthoek", "Vierkant", "Parallellogram"], correct: 1, exp: "Dat is een vierkant."},
+                {q: "Wat is de omtrek van een vierkant met zijde 5 cm?", options: ["10 cm", "20 cm", "25 cm"], correct: 1, exp: "4 × 5 = 20 cm."},
+                {q: "Wat is 100 gedeeld door 4?", options: ["20", "25", "30"], correct: 1, exp: "100 / 4 = 25."},
+                {q: "Wat is het kleinste priemgetal?", options: ["0", "1", "2"], correct: 2, exp: "2 is het kleinste en enige even priemgetal."},
+                {q: "Rond 14,67 af op een geheel getal.", options: ["14", "15", "14,7"], correct: 1, exp: "Na de komma staat een 6, dus we ronden af naar boven: 15."},
+                {q: "Wat is de oppervlakte van een rechthoek van 4 cm bij 5 cm?", options: ["9 cm²", "18 cm²", "20 cm²"], correct: 2, exp: "Lengte × breedte = 4 × 5 = 20 cm²."},
+                {q: "Wat is -5 + 8?", options: ["-3", "3", "13"], correct: 1, exp: "-5 + 8 = 3."},
+                {q: "Welk getal is groter: -7 of -2?", options: ["-7", "-2", "Ze zijn gelijk"], correct: 1, exp: "-2 ligt dichter bij 0 en is dus groter dan -7."},
+                {q: "Wat is 0,5 geschreven als breuk?", options: ["1/4", "1/2", "3/4"], correct: 1, exp: "0,5 = 1/2."},
+                {q: "Hoeveel millimeter zit er in 1 meter?", options: ["100 mm", "1000 mm", "10000 mm"], correct: 1, exp: "1 meter = 1000 millimeter."}
+            ],
+            aardrijkskunde: [
+                {q: "Welke hoogtezone is hoger dan 2000 meter?", options: ["Laagland", "Middelland", "Hoogland"], correct: 2, exp: "> 2000m is hoogland."},
+                {q: "Welke lijn verdeelt de aarde in noord en zuid?", options: ["Nulmeridiaan", "Evenaar", "Keerkring"], correct: 1, exp: "De evenaar."},
+                {q: "Wat zijn de '4 H's' van het reliëf?", options: ["Hoogteligging, Hoogteverschil, Helling, Horizon", "Hout, Huis, Haven, Hoogte", "Hoofd, Hand, Hart, Huid"], correct: 0, exp: "Hoogteligging, Hoogteverschil, Helling, Horizon."},
+                {q: "Wat toont de legende van een kaart?", options: ["De schaal", "Betekenis van tekens en kleuren", "De maker"], correct: 1, exp: "De legende verklaart symbolen."},
+                {q: "Hoe noemen we de hoofdrichtingen op een kompasroos?", options: ["Noord, Zuid, Oost, West", "Links, Rechts, Boven, Onder", "Land, Zee, Lucht, Berg"], correct: 0, exp: "Noord, Zuid, Oost, West."},
+                {q: "Welk continent ligt volledig op het zuidelijk halfrond en is tevens een land?", options: ["Afrika", "Australië", "Azië"], correct: 1, exp: "Australië."},
+                {q: "Wat is een breukschaal van 1:25.000?", options: ["1 cm op kaart = 25.000 cm in werkelijkheid", "1 cm op kaart = 25 km in werkelijkheid", "1 km op kaart = 25 cm"], correct: 0, exp: "1 cm is 25.000 cm (250m) in het echt."},
+                {q: "Welke oceaan ligt tussen Europa en Amerika?", options: ["Stille Oceaan", "Atlantische Oceaan", "Indische Oceaan"], correct: 1, exp: "De Atlantische Oceaan."},
+                {q: "Hoe noemen we lijnen op de aardbol van pool tot pool?", options: ["Meridianen (lengtecirkels)", "Parallellen", "Evenaars"], correct: 0, exp: "Meridianen lopen van pool tot pool."},
+                {q: "Wat is de hoofdstad van België?", options: ["Antwerpen", "Brussel", "Gent"], correct: 1, exp: "Brussel."},
+                {q: "Wat is de nulmeridiaan?", options: ["Meridiaan van Greenwich (0°)", "De evenaar", "De keerkring"], correct: 0, exp: "Greenwich is 0° lengte."},
+                {q: "Wat is een plateau?", options: ["Een hooggelegen vlak gebied", "Een diepe vallei", "Een bergtop"], correct: 0, exp: "Een plateau is vlak en hoog."},
+                {q: "Welk land grenst niet aan België?", options: ["Frankrijk", "Spanje", "Duitsland"], correct: 1, exp: "Spanje grenst niet aan België."},
+                {q: "Wat meet je met een windsnelheidsmeter?", options: ["Temperatuur", "Windkracht", "Neerslag"], correct: 1, exp: "Windkracht."},
+                {q: "Hoe noemen we getekende lijnen op een kaart die punten van gelijke hoogte verbinden?", options: ["Isotermen", "Hoogtelijnen", "Rivieren"], correct: 1, exp: "Hoogtelijnen."},
+                {q: "Wat is de grootste oceaan op aarde?", options: ["Atlantische Oceaan", "Stille Oceaan (Grote Oceaan)", "Noordelijke Ijszee"], correct: 1, exp: "De Stille Oceaan."},
+                {q: "Welke schaal is gedetailleerder: 1:10.000 of 1:1.000.000?", options: ["1:10.000", "1:1.000.000", "Beide gelijk"], correct: 0, exp: "1:10.000 toont veel meer detail."},
+                {q: "Wat is reliëf?", options: ["Het verschil in hoogte in het landschap", "De hoeveelheid bomen", "De temperatuur"], correct: 0, exp: "Reliëf = hoogteverschillen."},
+                {q: "In welk werelddeel ligt Egypte?", options: ["Azië", "Afrika", "Europa"], correct: 1, exp: "Egypte ligt in Afrika."},
+                {q: "Wat is een archipel?", options: ["Een eilandengroep", "Een vulkaan", "Een woestijn"], correct: 0, exp: "Een groep eilanden bij elkaar."}
+            ],
+            nederlands: [
+                {q: "Welke tijdvorm is 'zij speelden'?", options: ["OTTT", "OVT", "VVT"], correct: 1, exp: "Onvoltooid verleden tijd."},
+                {q: "Wat is de gebiedende wijs van 'lopen'?", options: ["Loop!", "Jij loopt", "Gelopen"], correct: 0, exp: "Loop!"},
+                {q: "Wat is een synoniem van 'bonte'?", options: ["Kleurrijk", "Saai", "Groot"], correct: 0, exp: "Kleurrijk / verscheiden."},
+                {q: "Welk woord is een zelfstandig naamwoord?", options: ["Lopen", "Huis", "Mooi"], correct: 1, exp: "Huis (je kunt er 'het' voor zetten)."},
+                {q: "Wat is de juiste spelling: 'hij antwoord...'?", options: ["antwoordt", "antwoord", "antwoort"], correct: 0, exp: "Hij antwoordt (stam + t)."},
+                {q: "Wat betekent het woord 'fictie'?", options: ["Verzonnen verhaal", "Echt gebeurd nieuws", "Een wetboek"], correct: 0, exp: "Fictie is verzonnen."},
+                {q: "Wat is het onderwerp in de zin: 'De jongen leest een boek'?", options: ["De jongen", "Leest", "Een boek"], correct: 0, exp: "Wie leest? De jongen."},
+                {q: "Welk woord is een bijvoeglijk naamwoord in 'de rode auto'?", options: ["De", "Rode", "Auto"], correct: 1, exp: "Rode zegt iets over de auto."},
+                {q: "Wat is de verleden tijd van 'fietsen'?", options: ["Fietste", "Gefietst", "Fietsde"], correct: 0, exp: "Ik fietste."},
+                {q: "Hoe schrijf je de verkleinvorm van 'boom'?", options: ["Boompje", "Boometje", "Boampje"], correct: 0, exp: "Boompje."},
+                {q: "Wat is de juiste spelling: 'ik vind het ...'?", options: ["leuk", "leuck", "leug"], correct: 0, exp: "Leuk."},
+                {q: "Wat is een antoniem (tegenovergestelde) van 'groot'?", options: ["Grootst", "Klein", "Breed"], correct: 1, exp: "Klein."},
+                {q: "Wat is de voltooid tegenwoordige tijd van 'gaan' (ik ...)?", options: ["Ben gegaan", "Heb gegaan", "Ging"], correct: 0, exp: "Ik ben gegaan."},
+                {q: "Wat is een meervoud van 'schip'?", options: ["Schips", "Schepen", "Schipen"], correct: 1, exp: "Schepen."},
+                {q: "Welk woord is correct gespeld?", options: ["Cadeau", "Kado", "Cado"], correct: 0, exp: "Cadeau."},
+                {q: "Wat is de stam van het werkwoord 'vinden'?", options: ["Vind", "Vonden", "Vindt"], correct: 0, exp: "Ik vind (stam)."},
+                {q: "Wat is de betekenis van het woord 'introductie'?", options: ["Afsluiting", "Inleiding / kennismaking", "Reclame"], correct: 1, exp: "Inleiding of kennismaking."},
+                {q: "Welk voorzetsel past: 'Hij wacht ... de bus'?", options: ["op", "aan", "met"], correct: 0, exp: "Wachten op."},
+                {q: "Wat is de juiste spelling van het meervoud van 'aardbei'?", options: ["Aardbeiën", "Aardbeien", "Aardbeys"], correct: 1, exp: "Aardbeien."},
+                {q: "Wat is een gepast eindteken voor een vraagzin?", options: ["Een punt (.)", "Een vraagteken (?)", "Een uitroepteken (!)"], correct: 1, exp: "Een vraagteken."}
+            ],
+            frans: [
+                {q: "Hoe vertaal je 'de vader'?", options: ["Le père", "La mère", "Le frère"], correct: 0, exp: "Le père."},
+                {q: "Wat is de vorm van 'être' bij 'tu'?", options: ["suis", "es", "est"], correct: 1, exp: "Tu es."},
+                {q: "Hoe zeg je 'goedendag'?", options: ["Bonjour", "Bonsoir", "Au revoir"], correct: 0, exp: "Bonjour."},
+                {q: "Wat betekent 'la sœur'?", options: ["De zus", "De broer", "De tante"], correct: 0, exp: "De zus."},
+                {q: "Hoe vertaal je 'het boek'?", options: ["Le livre", "Le stylo", "La table"], correct: 0, exp: "Le livre."},
+                {q: "Wat is 'ik heb' in het Frans (avoir)?", options: ["J'ai", "Tu as", "Il a"], correct: 0, exp: "J'ai."},
+                {q: "Hoe zeg je 'tot ziens'?", options: ["Bonjour", "Au revoir", "S'il vous plaît"], correct: 1, exp: "Au revoir."},
+                {q: "Wat betekent 'rouge'?", options: ["Groen", "Blauw", "Rood"], correct: 2, exp: "Rood."},
+                {q: "Hoe vertaal je 'een hond'?", options: ["Un chat", "Un chien", "Un oiseau"], correct: 1, exp: "Un chien."},
+                {q: "Wat is het meervoud van 'le garçon'?", options: ["Les garçons", "Le garçons", "Les garçon"], correct: 0, exp: "Les garçons."},
+                {q: "Hoe zeg je 'dank je'?", options: ["Merci", "Pardon", "Oui"], correct: 0, exp: "Merci."},
+                {q: "Wat betekent 'bleu'?", options: ["Geel", "Blauw", "Zwart"], correct: 1, exp: "Blauw."},
+                {q: "Hoe vertaal je 'de moeder'?", options: ["Le père", "La mère", "La fille"], correct: 1, exp: "La mère."},
+                {q: "Wat is de vorm van 'avoir' bij 'nous'?", options: ["avons", "avez", "ont"], correct: 0, exp: "Nous avons."},
+                {q: "Wat betekent 'un stylo'?", options: ["Een potlood", "Een balpen", "Een gom"], correct: 1, exp: "Een balpen."},
+                {q: "Hoe zeg je 'ja' in het Frans?", options: ["Non", "Oui", "Si"], correct: 1, exp: "Oui."},
+                {q: "Wat betekent 'la maison'?", options: ["Het huis", "De school", "De auto"], correct: 0, exp: "Het huis."},
+                {q: "Hoe vertaal je 'tien' (getal 10)?", options: ["Huit", "Neuf", "Dix"], correct: 2, exp: "Dix."},
+                {q: "Wat is de betekenis van 'content'?", options: ["Blij / tevreden", "Boos", "Moe"], correct: 0, exp: "Blij / tevreden."},
+                {q: "Hoe zeg je 'goedenavond'?", options: ["Bonjour", "Bonsoir", "Bonne nuit"], correct: 1, exp: "Bonsoir."}
+            ],
+            engels: [
+                {q: "Hoe vertaal je 'bibliotheek'?", options: ["Library", "Bookshop", "Lobby"], correct: 0, exp: "Library."},
+                {q: "Wat is de vorm bij 'She ... tennis'?", options: ["play", "plays", "playing"], correct: 1, exp: "Plays (Present Simple)."},
+                {q: "Wat betekent 'window'?", options: ["Deur", "Raam", "Muur"], correct: 1, exp: "Raam."},
+                {q: "Hoe vertaal je 'hond'?", options: ["Cat", "Dog", "Bird"], correct: 1, exp: "Dog."},
+                {q: "Wat is het meervoud van 'child'?", options: ["Childs", "Children", "Childes"], correct: 1, exp: "Children."},
+                {q: "Hoe zeg je 'goedemorgen'?", options: ["Good afternoon", "Good morning", "Good night"], correct: 1, exp: "Good morning."},
+                {q: "Wat betekent 'schoolbag'?", options: ["Boekenkast", "Boekentas", "Etui"], correct: 1, exp: "Boekentas."},
+                {q: "Wat is de verleden tijd van 'go'?", options: ["Goed", "Went", "Gone"], correct: 1, exp: "Went."},
+                {q: "Hoe vertaal je 'rood'?", options: ["Blue", "Red", "Green"], correct: 1, exp: "Red."},
+                {q: "Wat betekent 'teacher'?", options: ["Leerling", "Leraar / leerkracht", "Directeur"], correct: 1, exp: "Leraar."},
+                {q: "Wat is de juiste vorm: 'They ... football.'", options: ["likes", "like", "liking"], correct: 1, exp: "They like."},
+                {q: "Hoe vertaal je 'appel'?", options: ["Apple", "Banana", "Orange"], correct: 0, exp: "Apple."},
+                {q: "Wat betekent 'computer'?", options: ["Computer", "Televisie", "Telefoon"], correct: 0, exp: "Computer."},
+                {q: "Hoe zeg je 'dank je wel'?", options: ["Thank you", "Please", "Sorry"], correct: 0, exp: "Thank you."},
+                {q: "Wat is het meervoud van 'mouse'?", options: ["Mouses", "Mice", "Mouse"], correct: 1, exp: "Mice."},
+                {q: "Hoe vertaal je 'vandaag'?", options: ["Yesterday", "Today", "Tomorrow"], correct: 1, exp: "Today."},
+                {q: "Wat betekent 'pen'?", options: ["Pen / balpen", "Potlood", "Gum"], correct: 0, exp: "Pen."},
+                {q: "Wat is de ontkenning bij 'I like apples'?", options: ["I not like apples", "I don't like apples", "I no like apples"], correct: 1, exp: "I don't like apples."},
+                {q: "Hoe vertaal je 'vriend'?", options: ["Enemy", "Friend", "Family"], correct: 1, exp: "Friend."},
+                {q: "Wat betekent 'water'?", options: ["Melk", "Water", "Sap"], correct: 1, exp: "Water."}
+            ],
+            geschiedenis: [
+                {q: "Wat is het verschil tussen een overblijfsel en een getuigenis?", options: ["Overblijfsel is bewust, getuigenis onbewust", "Overblijfsel is onbewust spoor, getuigenis bewust nagelaten", "Geen verschil"], correct: 1, exp: "Overblijfsel is onbewust (bijv. potscherf), getuigenis is bewust (brief/dagboek)."},
+                {q: "Hoe noemen we de periode van jagers en verzamelaars?", options: ["Prehistorie / Steentijd", "Middeleeuwen", "Moderne Tijd"], correct: 0, exp: "Prehistorie / steentijd."},
+                {q: "Wat is chronologie?", options: ["Gebeurtenissen in de juiste volgorde op tijd", "Het bestuderen van kaarten", "Het meten van hoeken"], correct: 0, exp: "Volgorde in de tijd."},
+                {q: "Hoe noemen we de wetenschapper die het verleden bestudeert aan de hand van bronnen?", options: ["Aardrijkskundige", "Historicus", "Wiskundige"], correct: 1, exp: "Een historicus."},
+                {q: "Wat is een materiële bron?", options: ["Een geschreven brief", "Een voorwerp / tastbaar overblijfsel", "Een mondeling verhaal"], correct: 1, exp: "Een tastbaar voorwerp."},
+                {q: "Wat is een geschreven bron?", options: ["Een kasteelruïne", "Een brief, wet of dagboek", "Een muntstuk"], correct: 1, exp: "Tekst of geschrift."},
+                {q: "Wanneer eindigt de prehistorie?",options: ["Met de uitvinding van het schrift", "Met de val van het Romeinse Rijk", "In 1789"], correct: 0, exp: "Uitvinding van het schrift (ca. 3500 v.Chr.)."},
+                {q: "Wat betekent 'v.Chr.'?", options: ["Voor Christus", "Vóór Chronologie", "Veel eeuwen"], correct: 0, exp: "Voor Christus."},
+                {q: "Hoeveel jaren zitten er in één eeuw?", options: ["10 jaar", "100 jaar", "1000 jaar"], correct: 1, exp: "100 jaar = 1 eeuw."},
+                {q: "Hoeveel jaren zitten er in één millennium?", options: ["100 jaar", "1000 jaar", "10000 jaar"], correct: 1, exp: "1000 jaar = 1 millennium."},
+                {q: "Wie waren nomadische mensen?", options: ["Mensen die rondtrekken en geen vaste woonplaats hebben", "Mensen die in kastelen wonen", "Monniken"], correct: 0, exp: "Nomaden trekken rond."},
+                {q: "Wat ontdekten mensen in de steentijd-revolutie (landbouwrevolutie)?", options: ["Hoe ze zelf voedsel konden verbouwen en dieren tam maken", "Hoe ze auto's moesten maken", "Elektriciteit"], correct: 0, exp: "Landbouw en veeteelt."},
+                {q: "Wat is een mondelinge bron?", options: ["Een opgegraven pot", "Een legende of getuigenis die is verteld", "Een wetboek"], correct: 1, exp: "Gesproken verhalen / getuigenissen."},
+                {q: "Wat is archeologie?", options: ["Het opgraven en bestuderen van oude resten uit de bodem", "Het bestuderen van sterren", "Het schrijven van boeken"], correct: 0, exp: "Opgravingen doen."},
+                {q: "Wat is een tijdlijn?", options: ["Een hulpmiddel om de tijd en gebeurtenissen schematisch voor te stellen", "Een meetlat voor kaarten", "Een klok"], correct: 0, exp: "Een visuele lijn van de tijd."},
+                {q: "Welke historische periode volgt op de Prehistorie?", options: ["De Oudheid", "De Middeleeuwen", "De Nieuwste Tijd"], correct: 0, exp: "De Oudheid."},
+                {q: "Wat betekent 'n.Chr.'?", options: ["Na Christus", "Nieuwe Chronologie", "Na Categorie"], correct: 0, exp: "Na Christus."},
+                {q: "Wat deden jagers-verzamelaars voor hun voedsel?", options: ["Akkerbouw", "Jagen op dieren en wilde planten/vruchten verzamelen", "Supermarkt"], correct: 1, exp: "Jagen en verzamelen."},
+                {q: "Wat is een museum?", options: ["Een plaats waar historische bronnen worden bewaard en tentoongesteld", "Een school", "Een fabriek"], correct: 0, exp: "Plaats voor erfgoed en tentoonstellingen."},
+                {q: "Waarom gebruiken historici bronnen?", options: ["Om te weten wat er vroeger is gebeurd", "Om sprookjes te verzinnen", "Om rekenen te oefenen"], correct: 0, exp: "Om het verleden te onderzoeken en te bewijzen."}
+            ]
+        };
 
-        const quizData = [
-            {
-                question: "Wat is het resultaat van het kwadraat van 12 (12²)?",
-                options: ["A) 124", "B) 144", "C) 169"],
-                correct: 1,
-                explanation: "Correct! 12 × 12 = 144."
-            },
-            {
-                question: "Hoe noemen we een hoogtezone op een aardrijkskundige kaart die hoger is dan 2000 meter?",
-                options: ["A) Laagland", "B) Middelland", "C) Hoogland"],
-                correct: 2,
-                explanation: "Juist! Alles hoger dan 2000 meter noemen we hoogland."
-            },
-            {
-                question: "Welke tijdvorm is 'hij lacht' in het Nederlands?",
-                options: ["A) Onvoltooid tegenwoordige tijd (OTTT)", "B) Onvoltooid verleden tijd (OVT)", "C) Voltooid tegenwoordige tijd (VTT)"],
-                correct: 0,
-                explanation: "Helemaal goed! 'Hij lacht' staat in de onvoltooid tegenwoordige tijd."
-            }
-        ];
-
-        let currentQuestion = 0;
+        let currentSubject = '';
+        let currentQuestionsList = [];
+        let currentIndex = 0;
         let score = 0;
 
-        function checkAnswer(selected) {
-            const q = quizData[currentQuestion];
-            const feedbackBox = document.getElementById('feedback-box');
-            const nextBtn = document.getElementById('next-btn');
-            const buttons = document.querySelectorAll('#options-list button');
+        // Functie om array willekeurig te shuffelen (Fisher-Yates shuffle)
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
 
-            buttons.forEach((btn, index) => {
+        function selectSubject(subject) {
+            currentSubject = subject;
+            // Shuffle de 20 vragen zodat ze elke keer in een andere volgorde verschijnen!
+            currentQuestionsList = shuffleArray(allQuestions[subject]);
+            currentIndex = 0;
+            score = 0;
+
+            document.getElementById('selectie').classList.add('hidden');
+            document.getElementById('oefeningen').classList.remove('hidden');
+            
+            const titles = {
+                wiskunde: "Wiskunde Oefeningen (20)",
+                aardrijkskunde: "Aardrijkskunde Oefeningen (20)",
+                nederlands: "Nederlands Oefeningen (20)",
+                frans: "Frans Oefeningen (20)",
+                engels: "Engels Oefeningen (20)",
+                geschiedenis: "Geschiedenis Oefeningen (20)"
+            };
+
+            document.getElementById('quiz-title').innerText = titles[subject];
+            document.getElementById('subject-title').innerText = subject.toUpperCase();
+            
+            loadQuestion();
+        }
+
+        function resetToSelection() {
+            document.getElementById('oefeningen').classList.add('hidden');
+            document.getElementById('selectie').classList.remove('hidden');
+        }
+
+        function loadQuestion() {
+            const qData = currentQuestionsList[currentIndex];
+            document.getElementById('question-counter').innerText = `Vraag ${currentIndex + 1} van ${currentQuestionsList.length}`;
+            document.getElementById('score-tracker').innerText = `Score: ${score}`;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm font-medium";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('feedback-box').classList.add('hidden');
+            document.getElementById('next-question-btn').classList.add('hidden');
+        }
+
+        function checkAnswer(selectedIdx) {
+            const qData = currentQuestionsList[currentIndex];
+            const buttons = document.querySelectorAll('#options-container button');
+            const feedbackBox = document.getElementById('feedback-box');
+            const nextBtn = document.getElementById('next-question-btn');
+
+            buttons.forEach((btn, idx) => {
                 btn.disabled = true;
-                if (index === q.correct) {
+                if (idx === qData.correct) {
                     btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
-                } else if (index === selected) {
+                } else if (idx === selectedIdx) {
                     btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
                 }
             });
 
             feedbackBox.classList.remove('hidden');
-            if (selected === q.correct) {
+            if (selectedIdx === qData.correct) {
                 feedbackBox.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
-                feedbackBox.innerHTML = "✅ " + q.explanation;
+                feedbackBox.innerHTML = "✅ Juist! " + qData.exp;
                 score++;
             } else {
                 feedbackBox.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200";
-                feedbackBox.innerHTML = "❌ Helaas. " + q.explanation;
+                feedbackBox.innerHTML = "❌ Helaas. " + qData.exp;
             }
 
-            if (currentQuestion < quizData.length - 1) {
-                nextBtn.classList.remove('hidden');
-                nextBtn.innerText = "Volgende vraag";
+            document.getElementById('score-tracker').innerText = `Score: ${score}`;
+            nextBtn.classList.remove('hidden');
+            
+            if (currentIndex === currentQuestionsList.length - 1) {
+                nextBtn.innerText = "Bekijk eindresultaat";
             } else {
-                nextBtn.classList.remove('hidden');
-                nextBtn.innerText = "Bekijk je resultaat";
+                nextBtn.innerText = "Volgende vraag";
             }
         }
 
         function nextQuestion() {
-            currentQuestion++;
-            const feedbackBox = document.getElementById('feedback-box');
-            const nextBtn = document.getElementById('next-btn');
-            
-            feedbackBox.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-
-            if (currentQuestion < quizData.length) {
+            currentIndex++;
+            if (currentIndex < currentQuestionsList.length) {
                 loadQuestion();
             } else {
-                showResults();
+                showResultsSummary();
             }
         }
 
-        function loadQuestion() {
-            const q = quizData[currentQuestion];
-            document.getElementById('question-number').innerText = `Vraag ${currentQuestion + 1} van ${quizData.length}`;
-            document.getElementById('question-text').innerText = q.question;
-            
-            const optionsList = document.getElementById('options-list');
-            optionsList.innerHTML = '';
-            
-            q.options.forEach((opt, index) => {
-                const btn = document.createElement('button');
-                btn.className = "w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm";
-                btn.innerText = opt;
-                btn.onclick = () => checkAnswer(index);
-                optionsList.appendChild(btn);
-            });
-        }
-
-        function showResults() {
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = `
-                <div class="text-center py-6">
-                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Quiz Afgerond! 🎉</h3>
-                    <p class="text-slate-600 mb-6">Je hebt ${score} van de ${quizData.length} vragen juist beantwoord.</p>
-                    <button onclick="restartQuiz()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Opnieuw oefenen</button>
-                </div>
-            `;
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            const container = document.getElementById('quiz-container');
-            container.innerHTML = `
-                <div id="question-box">
-                    <span id="question-number" class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Vraag 1 van 3</span>
-                    <h3 id="question-text" class="text-lg font-semibold mt-1 mb-4 text-slate-800">Wat is het resultaat van het kwadraat van 12 (12²)?</h3>
-                    <div id="options-list" class="space-y-3">
-                        <button onclick="checkAnswer(0)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">A) 124</button>
-                        <button onclick="checkAnswer(1)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">B) 144</button>
-                        <button onclick="checkAnswer(2)" class="w-full text-left bg-white border border-slate-300 hover:bg-indigo-50 hover:border-indigo-300 p-3 rounded-lg transition text-sm">C) 169</button>
+        function showResultsSummary() {
+            const card = document.getElementById('quiz-card');
+            card.innerHTML = `
+                <div class="text-center py-8">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2">Geweldig gedaan! 🎉</h3>
+                    <p class="text-slate-600 mb-6">Je hebt deze sessie afgerond met een score van <strong>${score} op ${currentQuestionsList.length}</strong>.</p>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="selectSubject(currentSubject)" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Opnieuw oefenen (nieuwe volgorde)</button>
+                        <button onclick="resetToSelection()" class="bg-slate-200 text-slate-700 px-6 py-2 rounded-lg font-semibold hover:bg-slate-300 transition">Kies ander vak</button>
                     </div>
                 </div>
-                <div id="feedback-box" class="hidden mt-4 p-4 rounded-lg text-sm font-medium"></div>
-                <button id="next-btn" onclick="nextQuestion()" class="hidden mt-4 w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">Volgende vraag</button>
             `;
         }
     </script>
