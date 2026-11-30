@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega ExamenTrainer 1A - Met Naam & Admin Panel</title>
+    <title>Mega ExamenTrainer 1A - 30+ Vragen per Vak</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -39,8 +39,8 @@
     <!-- Hero -->
     <section class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white py-10 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <h1 class="text-3xl md:text-4xl font-bold mb-3">20 Oefeningen per Vak met Willekeurige Volgorde!</h1>
-            <p class="text-indigo-100 text-sm md:text-base">Elke keer dat je start, verschijnen de vragen in een andere volgorde.</p>
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">Heel Veel Oefeningen per Vak!</h1>
+            <p class="text-indigo-100 text-sm md:text-base">Elke keer dat je start, verschijnen meer dan 30 vragen in een willekeurige volgorde.</p>
         </div>
     </section>
 
@@ -49,25 +49,25 @@
 
         <!-- Vakken Kiezen -->
         <section id="selectie" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-            <h2 class="text-xl font-bold text-slate-800 mb-6 text-center">Kies een vak om 20 oefeningen te starten:</h2>
+            <h2 class="text-xl font-bold text-slate-800 mb-6 text-center">Kies een vak om te starten:</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 <button onclick="selectSubject('wiskunde')" class="p-4 rounded-xl border-2 border-indigo-100 hover:border-indigo-600 hover:bg-indigo-50 transition text-center font-semibold text-indigo-700">
-                    📐 Wiskunde (20)
+                    📐 Wiskunde (30+)
                 </button>
                 <button onclick="selectSubject('aardrijkskunde')" class="p-4 rounded-xl border-2 border-emerald-100 hover:border-emerald-600 hover:bg-emerald-50 transition text-center font-semibold text-emerald-700">
-                    🌍 Aardrijkskunde (20)
+                    🌍 Aardrijkskunde (30+)
                 </button>
                 <button onclick="selectSubject('nederlands')" class="p-4 rounded-xl border-2 border-amber-100 hover:border-amber-600 hover:bg-amber-50 transition text-center font-semibold text-amber-700">
-                    🇳🇱 Nederlands (20)
+                    🇳🇱 Nederlands (30+)
                 </button>
                 <button onclick="selectSubject('frans')" class="p-4 rounded-xl border-2 border-rose-100 hover:border-rose-600 hover:bg-rose-50 transition text-center font-semibold text-rose-700">
-                    🇫🇷 Frans (20)
+                    🇫🇷 Frans (30+)
                 </button>
                 <button onclick="selectSubject('engels')" class="p-4 rounded-xl border-2 border-sky-100 hover:border-sky-600 hover:bg-sky-50 transition text-center font-semibold text-sky-700">
-                    🇬🇧 Engels (20)
+                    🇬🇧 Engels (30+)
                 </button>
                 <button onclick="selectSubject('geschiedenis')" class="p-4 rounded-xl border-2 border-purple-100 hover:border-purple-600 hover:bg-purple-50 transition text-center font-semibold text-purple-700">
-                    📜 Geschiedenis (20)
+                    📜 Geschiedenis (30+)
                 </button>
             </div>
         </section>
@@ -84,7 +84,7 @@
 
             <div id="quiz-card" class="bg-slate-50 p-6 rounded-xl border border-slate-200">
                 <div class="flex justify-between items-center mb-2">
-                    <span id="question-counter" class="text-xs font-semibold text-slate-500">Vraag 1 van 20</span>
+                    <span id="question-counter" class="text-xs font-semibold text-slate-500">Vraag 1 van X</span>
                     <span id="score-tracker" class="text-xs font-semibold text-indigo-600">Score: 0</span>
                 </div>
                 <h3 id="question-text" class="text-base md:text-lg font-semibold text-slate-800 mb-4">Vraag...</h3>
@@ -101,7 +101,7 @@
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
                 <h3 class="text-lg font-bold text-slate-800">🔐 Admin Panel - Resultaten van Vrienden</h3>
-                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
             </div>
             
             <!-- Login voor Admin -->
@@ -119,19 +119,17 @@
                     <span class="text-xs font-semibold text-slate-500 uppercase">Opgeslagen scores van leerlingen</span>
                     <button onclick="clearAllScores()" class="text-xs bg-rose-100 text-rose-700 hover:bg-rose-200 px-3 py-1.5 rounded-lg font-medium transition">Wis alle resultaten</button>
                 </div>
-                <div id="scores-list-container" class="space-y-3">
-                    <!-- Resultaten komen hier -->
-                </div>
+                <div id="scores-list-container" class="space-y-3"></div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer class="bg-slate-800 text-slate-400 py-6 text-center text-sm">
-        <p>&copy; 2026 Mega ExamenTrainer 1A. Veel succes met studeren!</p>
+        <p>© 2026 Mega ExamenTrainer 1A. Veel succes met studeren!</p>
     </footer>
 
-    <!-- Script met Naam, Admin Panel en 20 Vragen per vak -->
+    <!-- Script met 30+ vragen per vak -->
     <script>
         let currentStudentName = "";
         let currentSubject = "";
@@ -172,7 +170,17 @@
                 {q: "Wat is -5 + 8?", options: ["-3", "3", "13"], correct: 1, exp: "-5 + 8 = 3."},
                 {q: "Welk getal is groter: -7 of -2?", options: ["-7", "-2", "Ze zijn gelijk"], correct: 1, exp: "-2 ligt dichter bij 0 en is dus groter dan -7."},
                 {q: "Wat is 0,5 geschreven als breuk?", options: ["1/4", "1/2", "3/4"], correct: 1, exp: "0,5 = 1/2."},
-                {q: "Hoeveel millimeter zit er in 1 meter?", options: ["100 mm", "1000 mm", "10000 mm"], correct: 1, exp: "1 meter = 1000 millimeter."}
+                {q: "Hoeveel millimeter zit er in 1 meter?", options: ["100 mm", "1000 mm", "10000 mm"], correct: 1, exp: "1 meter = 1000 millimeter."},
+                {q: "Wat is de waarde van 2 tot de 4e macht (2⁴)?", options: ["8", "16", "32"], correct: 1, exp: "2 × 2 × 2 × 2 = 16."},
+                {q: "Hoe noemen we een hoekgroep groter dan 90° en kleiner dan 180°?", options: ["Scherpe hoek", "Stompe hoek", "Gestrekte hoek"], correct: 1, exp: "Tussen 90° en 180° is een stompe hoek."},
+                {q: "Wat is de grootste gemene deler (GGD) van 12 en 18?", options: ["3", "6", "9"], correct: 1, exp: "6 is het grootste getal waar zowel 12 als 18 door gedeeld kunnen worden."},
+                {q: "Welke breuk is groter: 1/3 of 1/4?", options: ["1/3", "1/4", "Ze zijn gelijk"], correct: 0, exp: "1/3 is groter dan 1/4."},
+                {q: "Wat is de omtrek van een cirkel met straal r? (formule)", options: ["2 × π × r", "π × r²", "4 × r"], correct: 0, exp: "Omtrek = 2πr."},
+                {q: "Wat is 15% van 200?", options: ["20", "30", "45"], correct: 1, exp: "10% is 20, 5% is 10, samen 30."},
+                {q: "Wat is de uitslag van (-3) × (-4)?", options: ["-12", "12", "-7"], correct: 1, exp: "Min × min = plus, dus 12."},
+                {q: "Hoeveel graden heeft een volle hoek?", options: ["180°", "270°", "360°"], correct: 2, exp: "Een volle cirkel is 360°."},
+                {q: "Wat is de wortel van 144 (√144)?", options: ["10", "12", "14"], correct: 1, exp: "12 × 12 = 144."},
+                {q: "Wat is het volgende priemgetal na 7?", options: ["9", "11", "13"], correct: 1, exp: "11 is een priemgetal (9 is deelbaar door 3)."}
             ],
             aardrijkskunde: [
                 {q: "Welke hoogtezone is hoger dan 2000 meter?", options: ["Laagland", "Middelland", "Hoogland"], correct: 2, exp: "> 2000m is hoogland."},
@@ -194,7 +202,17 @@
                 {q: "Welke schaal is gedetailleerder: 1:10.000 of 1:1.000.000?", options: ["1:10.000", "1:1.000.000", "Beide gelijk"], correct: 0, exp: "1:10.000 toont veel meer detail."},
                 {q: "Wat is reliëf?", options: ["Het verschil in hoogte in het landschap", "De hoeveelheid bomen", "De temperatuur"], correct: 0, exp: "Reliëf = hoogteverschillen."},
                 {q: "In welk werelddeel ligt Egypte?", options: ["Azië", "Afrika", "Europa"], correct: 1, exp: "Egypte ligt in Afrika."},
-                {q: "Wat is een archipel?", options: ["Een eilandengroep", "Een vulkaan", "Een woestijn"], correct: 0, exp: "Een groep eilanden bij elkaar."}
+                {q: "Wat is een archipel?", options: ["Een eilandengroep", "Een vulkaan", "Een woestijn"], correct: 0, exp: "Een groep eilanden bij elkaar."},
+                {q: "Welke windstreken liggen tussen Noord en Oost in?", options: ["Noordoost", "Zuidoost", "Noordwest"], correct: 0, exp: "Noordoost (NO)."},
+                {q: "Hoe noemen we de evenwijdige cirkels op de aardbol die lopen van oost naar west?", options: ["Meridianen", "Parallellen (breedtecirkels)", "Evenaars"], correct: 1, exp: "Parallellen of breedtecirkels."},
+                {q: "Wat is de hoofdstad van Frankrijk?", options: ["Londen", "Parijs", "Rome"], correct: 1, exp: "Parijs."},
+                {q: "Wat is een delta?", options: ["De monding van een rivier in zee met takken en eilandjes", "Een bergpas", "Een diepe kloof"], correct: 0, exp: "Een rivierdelta."},
+                {q: "Wat is de kleinste staat ter wereld?", options: ["Monaco", "Vaticaanstad", "San Marino"], correct: 1, exp: "Vaticaanstad."},
+                {q: "Wat meet je met een barokmeter (barometer)?", options: ["Luchtdruk", "Luchtvochtigheid", "Windrichting"], correct: 0, exp: "Luchtdruk."},
+                {q: "Welke rivier stroomt door Antwerpen?", options: ["De Maas", "De Schelde", "De IJzer"], correct: 1, exp: "De Schelde."},
+                {q: "Wat is het klimaat in België van type?", options: ["Gematigd zeeklimaat", "Woestijnklimaat", "Tropisch klimaat"], correct: 0, exp: "Gematigd zeeklimaat."},
+                {q: "Hoe noemen we een kaart die de natuurlijke kenmerken toont (rivieren, reliëf)?", options: ["Natuurkundige kaart", "Politieke kaart", "Stratenplan"], correct: 0, exp: "Natuurkundige kaart."},
+                {q: "Wat is de hoogste berg van Europa?", options: ["De Mont Blanc", "De Mount Everest", "De Vaalserberg"], correct: 0, exp: "De Mont Blanc (of Elbroes in bredere zin, Mont Blanc in West-Europa)."}
             ],
             nederlands: [
                 {q: "Welke tijdvorm is 'zij speelden'?", options: ["OTTT", "OVT", "VVT"], correct: 1, exp: "Onvoltooid verleden tijd."},
@@ -216,7 +234,17 @@
                 {q: "Wat is de betekenis van het woord 'introductie'?", options: ["Afsluiting", "Inleiding / kennismaking", "Reclame"], correct: 1, exp: "Inleiding of kennismaking."},
                 {q: "Welk voorzetsel past: 'Hij wacht ... de bus'?", options: ["op", "aan", "met"], correct: 0, exp: "Wachten op."},
                 {q: "Wat is de juiste spelling van het meervoud van 'aardbei'?", options: ["Aardbeiën", "Aardbeien", "Aardbeys"], correct: 1, exp: "Aardbeien."},
-                {q: "Wat is een gepast eindteken voor een vraagzin?", options: ["Een punt (.)", "Een vraagteken (?)", "Een uitroepteken (!)"], correct: 1, exp: "Een vraagteken."}
+                {q: "Wat is een gepast eindteken voor een vraagzin?", options: ["Een punt (.)", "Een vraagteken (?)", "Een uitroepteken (!)"], correct: 1, exp: "Een vraagteken."},
+                {q: "Wat is de persoonsvorm in de zin: 'De hond blaft naar de kat.'?", options: ["De hond", "blaft", "de kat"], correct: 1, exp: "Blaft is de persoonsvorm."},
+                {q: "Wat is een synoniem voor 'intelligent'?", options: ["Dom", "Slim", "Groot"], correct: 1, exp: "Slim."},
+                {q: "Hoe schrijf je de voltooid deelwoord van 'bezoeken'?", options: ["Bezocht", "Gebezocht", "Bezoekd"], correct: 0, exp: "Bezocht."},
+                {q: "Welk woord is een telwoord in: 'Er staan drie tafels.'?", options: ["Er", "Drie", "Tafels"], correct: 1, exp: "Drie is een telwoord."},
+                {q: "Wat is de juiste spelling: 'het bureau' meervoud?", options: ["bureau's", "bureaus", "bureaum's"], correct: 0, exp: "Bureau's."},
+                {q: "Wat is het meervoud van 'stad'?", options: ["Stads", "Steden", "Stedens"], correct: 1, exp: "Steden."},
+                {q: "Wat betekent het woord 'chronologisch'?", options: ["In volgorde van tijd", "In alfabetische volgorde", "Willekeurig"], correct: 0, exp: "In tijdsuurorde."},
+                {q: "Wat is de verleden tijd van 'weten' (ik ...)?", options: ["Wist", "Weette", "Geweet"], correct: 0, exp: "Ik wist."},
+                {q: "Welk woord is een persoonlijk voornaamwoord?", options: ["Hij", "Lopen", "Mooi"], correct: 0, exp: "Hij is een persoonlijk voornaamwoord."},
+                {q: "Hoe schrijf je de juiste vorm: 'Hij ... gisteren naar school gefietst.'?", options: ["is", "heeft"], correct: 0, exp: "Met 'gaan/fietsen' i.c.m. beweging gebruik je 'is'."}
             ],
             frans: [
                 {q: "Hoe vertaal je 'de vader'?", options: ["Le père", "La mère", "Le frère"], correct: 0, exp: "Le père."},
@@ -238,7 +266,17 @@
                 {q: "Wat betekent 'la maison'?", options: ["Het huis", "De school", "De auto"], correct: 0, exp: "Het huis."},
                 {q: "Hoe vertaal je 'tien' (getal 10)?", options: ["Huit", "Neuf", "Dix"], correct: 2, exp: "Dix."},
                 {q: "Wat is de betekenis van 'content'?", options: ["Blij / tevreden", "Boos", "Moe"], correct: 0, exp: "Blij / tevreden."},
-                {q: "Hoe zeg je 'goedenavond'?", options: ["Bonjour", "Bonsoir", "Bonne nuit"], correct: 1, exp: "Bonsoir."}
+                {q: "Hoe zeg je 'goedenavond'?", options: ["Bonjour", "Bonsoir", "Bonne nuit"], correct: 1, exp: "Bonsoir."},
+                {q: "Wat betekent 'le chat'?", options: ["De kat", "De hond", "De muis"], correct: 0, exp: "De kat."},
+                {q: "Wat is de vertaling van 'vijftien' (15)?", options: ["Douze", "Quinze", "Vingt"], correct: 1, exp: "Quinze."},
+                {q: "Hoe vervoeg je 'être' bij 'nous'?", options: ["sommes", "êtes", "sont"], correct: 0, exp: "Nous sommes."},
+                {q: "Wat betekent 'jaune'?", options: ["Geel", "Groen", "Wit"], correct: 0, exp: "Jaune = geel."},
+                {q: "Hoe vertaal je 'de school'?", options: ["L'école", "La classe", "Le professeur"], correct: 0, exp: "L'école."},
+                {q: "Wat is 'ik ben' in het Frans?", options: ["Je suis", "Tu es", "Il est"], correct: 0, exp: "Je suis."},
+                {q: "Wat betekent 'un ami'?", options: ["Een vriend", "Een vijand", "Een familielid"], correct: 0, exp: "Un ami = een vriend."},
+                {q: "Hoe zeg je 'alsjeblieft' (formeel / beleefd)?", options: ["S'il vous plaît", "Merci", "Pardon"], correct: 0, exp: "S'il vous plaît."},
+                {q: "Wat is het getal 'vingt'?", options: ["10", "20", "30"], correct: 1, exp: "Vingt = 20."},
+                {q: "Hoe vertaal je 'groot' (mannelijk)?", options: ["Grand", "Petit", "Noir"], correct: 0, exp: "Grand."}
             ],
             engels: [
                 {q: "Hoe vertaal je 'bibliotheek'?", options: ["Library", "Bookshop", "Lobby"], correct: 0, exp: "Library."},
@@ -260,7 +298,17 @@
                 {q: "Wat betekent 'pen'?", options: ["Pen / balpen", "Potlood", "Gum"], correct: 0, exp: "Pen."},
                 {q: "Wat is de ontkenning bij 'I like apples'?", options: ["I not like apples", "I don't like apples", "I no like apples"], correct: 1, exp: "I don't like apples."},
                 {q: "Hoe vertaal je 'vriend'?", options: ["Enemy", "Friend", "Family"], correct: 1, exp: "Friend."},
-                {q: "Wat betekent 'water'?", options: ["Melk", "Water", "Sap"], correct: 1, exp: "Water."}
+                {q: "Wat betekent 'water'?", options: ["Melk", "Water", "Sap"], correct: 1, exp: "Water."},
+                {q: "Wat is de verleden tijd van 'have'?", options: ["Has", "Had", "Having"], correct: 1, exp: "Had."},
+                {q: "Hoe vertaal je 'deur'?", options: ["Door", "Window", "Wall"], correct: 0, exp: "Door."},
+                {q: "Wat is de juiste vorm: 'He ... a new bike.'", options: ["have", "has", "having"], correct: 1, exp: "He has."},
+                {q: "Wat betekent 'cat'?", options: ["Kat", "Hond", "Paard"], correct: 0, exp: "Cat = kat."},
+                {q: "Hoe vertaal je 'familie'?", options: ["Family", "Friends", "Parents"], correct: 0, exp: "Family."},
+                {q: "Wat is het meervoud van 'man'?", options: ["Mans", "Men", "Mensen"], correct: 1, exp: "Men."},
+                {q: "Hoe zeg je 'tot ziens' in het Engels?", options: ["Hello", "Goodbye", "Please"], correct: 1, exp: "Goodbye."},
+                {q: "Wat betekent 'book'?", options: ["Boek", "Schrift", "Tas"], correct: 0, exp: "Book = boek."},
+                {q: "Hoe vertaal je 'koffie'?", options: ["Tea", "Coffee", "Milk"], correct: 1, exp: "Coffee."},
+                {q: "Wat is de juiste vraagvorm: '... you speak English?'", options: ["Do", "Does", "Are"], correct: 0, exp: "Do you speak English?"}
             ],
             geschiedenis: [
                 {q: "Wat is het verschil tussen een overblijfsel en een getuigenis?", options: ["Overblijfsel is bewust, getuigenis onbewust", "Overblijfsel is onbewust spoor, getuigenis bewust nagelaten", "Geen verschil"], correct: 1, exp: "Overblijfsel is onbewust (bijv. potscherf), getuigenis is bewust (brief/dagboek)."},
@@ -277,12 +325,22 @@
                 {q: "Wat ontdekten mensen in de steentijd-revolutie (landbouwrevolutie)?", options: ["Hoe ze zelf voedsel konden verbouwen en dieren tam maken", "Hoe ze auto's moesten maken", "Elektriciteit"], correct: 0, exp: "Landbouw en veeteelt."},
                 {q: "Wat is een mondelinge bron?", options: ["Een opgegraven pot", "Een legende of getuigenis die is verteld", "Een wetboek"], correct: 1, exp: "Gesproken verhalen / getuigenissen."},
                 {q: "Wat is archeologie?", options: ["Het opgraven en bestuderen van oude resten uit de bodem", "Het bestuderen van sterren", "Het schrijven van boeken"], correct: 0, exp: "Opgravingen doen."},
-                {q: "Wat is een tijdlijn?", options: ["Een hulpmiddel om de tijd en gebeurtenissen schematisch voor te stellen", "Een meetlat voor kaarten", "Een klok"], correct: 0, exp: "Een visuele lijn van de tijd."},
+                {q: "Wat is een tijdlijn?", options: ["Een hulpmiddel om de tijd en gebeurtenissen schematisch voor te stellen", "Een meetlat voor kaarten", "Een klok"], correct: 0, exp: "Een visuelle lijn van de tijd."},
                 {q: "Welke historische periode volgt op de Prehistorie?", options: ["De Oudheid", "De Middeleeuwen", "De Nieuwste Tijd"], correct: 0, exp: "De Oudheid."},
                 {q: "Wat betekent 'n.Chr.'?", options: ["Na Christus", "Nieuwe Chronologie", "Na Categorie"], correct: 0, exp: "Na Christus."},
                 {q: "Wat deden jagers-verzamelaars voor hun voedsel?", options: ["Akkerbouw", "Jagen op dieren en wilde planten/vruchten verzamelen", "Supermarkt"], correct: 1, exp: "Jagen en verzamelen."},
                 {q: "Wat is een museum?", options: ["Een plaats waar historische bronnen worden bewaard en tentoongesteld", "Een school", "Een fabriek"], correct: 0, exp: "Plaats voor erfgoed en tentoonstellingen."},
-                {q: "Waarom gebruiken historici bronnen?", options: ["Om te weten wat er vroeger is gebeurd", "Om sprookjes te verzinnen", "Om rekenen te oefenen"], correct: 0, exp: "Om het verleden te onderzoeken en te bewijzen."}
+                {q: "Waarom gebruiken historici bronnen?", options: ["Om te weten wat er vroeger is gebeurd", "Om sprookjes te verzinnen", "Om rekenen te oefenen"], correct: 0, exp: "Om het verleden te onderzoeken en te bewijzen."},
+                {q: "Welke periode volgt na de Middeleeuwen?", options: ["De Moderne Tijd", "De Oudheid", "De Prehistorie"], correct: 0, exp: "De Moderne Tijd."},
+                {q: "Wat is een feodale maatschappij (leenstelsel)?", options: ["Een systeem van trouw in ruil voor grond (leen) in de Middeleeuwen", "Een democratie", "Een republiek"], correct: 0, exp: "Leenstelsel in de Middeleeuwen."},
+                {q: "Wie was Julius Caesar?", options: ["Een Romeins veldheer en dictator", "Een Griekse filosoof", "Een Egyptische farao"], correct: 0, exp: "Julius Caesar was Romeins."},
+                {q: "Wat is het Romeinse Rijk bekend om?", options: ["Wegen, aquaducten en wetten", "Eerste computers", "Ruimtevaart"], correct: 0, exp: "Infrastructuur en wetgeving."},
+                {q: "Wat betekent 'nomadisch' leven?", options: ["Rondzwerven achter kudden en voedsel aan", "Vast wonen in een stad", "In een klooster leven"], correct: 0, exp: "Rondtrekken."},
+                {q: "Wat is een historisch artefact?", options: ["Door mensen gemaakt voorwerp uit het verleden", "Een plant", "Een steen in de natuur"], correct: 0, exp: "Door mensen gemaakt voorwerp."},
+                {q: "Wat was de rol van monniken in de Middeleeuwen?", options: ["Handschriften kopiëren en boeken bewaren", "Handel drijven op zee", "Oorlog voeren"], correct: 0, exp: "Kopiëren in abdijen."},
+                {q: "Wanneer was de Val van het Romeinse Rijk (West-Romeinse Rijk)?", options: ["476 n.Chr.", "1789", "1914"], correct: 0, exp: "In het jaar 476."},
+                {q: "Wat is een bron van de 2e hand (secundaire bron)?", options: ["Een boek geschreven door een historicus achteraf", "Een getuigenis uit die tijd", "Een potscherf"], correct: 0, exp: "Secundaire bron is naderhand geschreven."},
+                {q: "Waarom was vuur zo belangrijk voor vroege mensen?", options: ["Voor warmte, bescherming en koken van voedsel", "Om auto's te starten", "Om te telefoneren"], correct: 0, exp: "Warmte, koken en bescherming."}
             ]
         };
 
@@ -306,12 +364,12 @@
             document.getElementById('oefeningen').classList.remove('hidden');
             
             const titles = {
-                wiskunde: "Wiskunde Oefeningen (20)",
-                aardrijkskunde: "Aardrijkskunde Oefeningen (20)",
-                nederlands: "Nederlands Oefeningen (20)",
-                frans: "Frans Oefeningen (20)",
-                engels: "Engels Oefeningen (20)",
-                geschiedenis: "Geschiedenis Oefeningen (20)"
+                wiskunde: "Wiskunde Oefeningen (30+)",
+                aardrijkskunde: "Aardrijkskunde Oefeningen (30+)",
+                nederlands: "Nederlands Oefeningen (30+)",
+                frans: "Frans Oefeningen (30+)",
+                engels: "Engels Oefeningen (30+)",
+                geschiedenis: "Geschiedenis Oefeningen (30+)"
             };
 
             document.getElementById('quiz-title').innerText = titles[subject];
@@ -354,7 +412,6 @@
 
             const isCorrect = (selectedIdx === qData.correct);
 
-            // Bewaar antwoord voor admin log
             studentAnswersRecord.push({
                 question: qData.q,
                 selected: selectedOpt,
