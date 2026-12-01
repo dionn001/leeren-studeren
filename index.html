@@ -14,14 +14,24 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
+    <!-- Maintenance Screen (Onderhoudsmodus) -->
+    <div id="maintenance-screen" class="fixed inset-0 bg-slate-900 text-white z-[100] hidden flex items-center justify-center p-4">
+        <div class="max-w-md w-full text-center bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700">
+            <div class="text-5xl mb-4">🛠️</div>
+            <h2 class="text-2xl font-bold mb-2">Maintenance Mode</h2>
+            <p class="text-slate-300 text-sm mb-6">De website is tijdelijk gesloten voor onderhoud. Probeer het later opnieuw!</p>
+            <button onclick="openAdminModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition">🔐 Admin Panel</button>
+        </div>
+    </div>
+
     <!-- Header -->
     <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3">
                 <span class="text-2xl font-bold">🎯 Mega ExamenTrainer 1A</span>
             </div>
-            <nav class="hidden md:flex space-x-6 text-sm font-medium items-center">
-                <span id="user-display" class="text-indigo-200"></span>
+            <nav class="flex space-x-4 md:space-x-6 text-sm font-medium items-center">
+                <span id="user-display" class="text-indigo-200 hidden md:inline"></span>
                 <button onclick="openAdminModal()" class="bg-indigo-700 hover:bg-indigo-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition">🔐 Admin Panel</button>
             </nav>
         </div>
@@ -29,7 +39,8 @@
 
     <!-- Stap 0: Naam Ingeven Scherm -->
     <div id="login-screen" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center relative">
+            <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-slate-400 hover:text-indigo-600 font-medium">🔐 Admin Panel</button>
             <div class="text-4xl mb-3">👋</div>
             <h2 class="text-2xl font-bold text-slate-800 mb-2">Welkom bij de ExamenTrainer!</h2>
             <p class="text-slate-600 text-sm mb-6">Geef je voor- en achternaam in om te starten met oefenen:</p>
@@ -137,16 +148,16 @@
     </main>
 
     <!-- Admin Panel Modal -->
-    <div id="admin-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[110] hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center mb-4 border-b pb-3">
-                <h3 class="text-lg font-bold text-slate-800">🔐 Admin Panel - Resultaten van Vrienden</h3>
+                <h3 class="text-lg font-bold text-slate-800">🔐 Admin Panel</h3>
                 <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">×</button>
             </div>
             
             <!-- Login voor Admin -->
             <div id="admin-login-box" class="py-6 text-center">
-                <p class="text-sm text-slate-600 mb-3">Geef het admin-wachtwoord in om de resultaten te bekijken:</p>
+                <p class="text-sm text-slate-600 mb-3">Geef het admin-wachtwoord in:</p>
                 <input type="password" id="admin-pwd-input" placeholder="Wachtwoord" class="px-4 py-2 border rounded-xl w-64 mb-3 text-sm text-center">
                 <br>
                 <button onclick="checkAdminPassword()" class="bg-indigo-600 text-white px-6 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-700 transition">Inloggen</button>
@@ -155,7 +166,16 @@
 
             <!-- Dashboard / Resultatenlijst -->
             <div id="admin-dashboard" class="hidden flex-grow overflow-y-auto space-y-4">
-                <div class="flex justify-between items-center">
+                <!-- Maintenance Mode Toggle -->
+                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl flex justify-between items-center">
+                    <div>
+                        <span class="font-bold text-amber-900 text-sm block">🛠️ Maintenance Mode</span>
+                        <span id="maintenance-status-text" class="text-xs text-amber-700">Status: Uitgeschakeld (Site is online)</span>
+                    </div>
+                    <button id="toggle-maintenance-btn" onclick="toggleMaintenanceMode()" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition">Zet Aan</button>
+                </div>
+
+                <div class="flex justify-between items-center pt-2">
                     <span class="text-xs font-semibold text-slate-500 uppercase">Opgeslagen scores van leerlingen</span>
                     <button onclick="clearAllScores()" class="text-xs bg-rose-100 text-rose-700 hover:bg-rose-200 px-3 py-1.5 rounded-lg font-medium transition">Wis alle resultaten</button>
                 </div>
@@ -178,6 +198,40 @@
         let score = 0;
         let studentAnswersRecord = [];
 
+        // Controleer bij laden of Maintenance Mode aan staat
+        window.addEventListener('DOMContentLoaded', () => {
+            updateMaintenanceUI();
+        });
+
+        function updateMaintenanceUI() {
+            const isMaintenance = localStorage.getItem('maintenance_mode') === 'true';
+            const screen = document.getElementById('maintenance-screen');
+            const statusText = document.getElementById('maintenance-status-text');
+            const toggleBtn = document.getElementById('toggle-maintenance-btn');
+
+            if (isMaintenance) {
+                screen.classList.remove('hidden');
+                if (statusText) statusText.innerText = "Status: Ingeschakeld (Site is gesloten)";
+                if (toggleBtn) {
+                    toggleBtn.innerText = "Zet Uit";
+                    toggleBtn.className = "bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition";
+                }
+            } else {
+                screen.classList.add('hidden');
+                if (statusText) statusText.innerText = "Status: Uitgeschakeld (Site is online)";
+                if (toggleBtn) {
+                    toggleBtn.innerText = "Zet Aan";
+                    toggleBtn.className = "bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-xs font-semibold transition";
+                }
+            }
+        }
+
+        function toggleMaintenanceMode() {
+            const current = localStorage.getItem('maintenance_mode') === 'true';
+            localStorage.setItem('maintenance_mode', (!current).toString());
+            updateMaintenanceUI();
+        }
+
         function startSession() {
             const nameInput = document.getElementById('student-name-input').value.trim();
             if (!nameInput) {
@@ -185,7 +239,9 @@
                 return;
             }
             currentStudentName = nameInput;
-            document.getElementById('user-display').innerText = `👤 ${currentStudentName}`;
+            const userDisplay = document.getElementById('user-display');
+            userDisplay.innerText = `👤 ${currentStudentName}`;
+            userDisplay.classList.remove('hidden');
             document.getElementById('login-screen').classList.add('hidden');
         }
 
@@ -193,19 +249,19 @@
             wiskunde: `
                 <h3 class="text-lg font-bold text-indigo-700">📐 Wiskunde 1A - Volledige Samenvatting</h3>
                 <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Getallenleer & Verzamelingen:</strong> $\\mathbb{N}$ = natuurlijke getallen (0, 1, 2...), $\\mathbb{Z}$ = gehele getallen (...-2, -1, 0, 1...). Een priemgetal heeft exact 2 delers (1 en zichzelf).</li>
+                    <li><strong>Getallenleer & Verzamelingen:</strong> ℕ = natuurlijke getallen (0, 1, 2...), ℤ = gehele getallen (...-2, -1, 0, 1...). Een priemgetal heeft exact 2 delers (1 en zichzelf).</li>
                     <li><strong>Volgorde van bewerkingen (HMWVDOA):</strong> 1. Haakjes, 2. Machten en vierkantswortels, 3. Vermenigvuldigen en delen (van links naar rechts), 4. Optellen en aftrekken (van links naar rechts).</li>
-                    <li><strong>Tekens bij vermenigvuldigen/delen:</strong> Twee gelijke tekens geven $+$ (bijv. $-3 \\times -4 = +12$). Twee verschillende tekens geven $-$ (bijv. $-3 \\times 4 = -12$).</li>
-                    <li><strong>Meetkunde & Hoeken:</strong> Scherpe hoek ($<90^\\circ$), rechte hoek ($90^\\circ$), stompe hoek ($90^\\circ$ tot $180^\\circ$), gestrekte hoek ($180^\\circ$). Som van de hoeken in een driehoek = $180^\\circ$, in een vierhoek = $360^\\circ$.</li>
-                    <li><strong>Breuken & Procenten:</strong> Gelijknamig maken voor optellen/aftrekken. Teller $\\times$ teller en noemer $\\times$ noemer bij vermenigvuldigen.</li>
+                    <li><strong>Tekens bij vermenigvuldigen/delen:</strong> Twee gelijke tekens geven + (bijv. -3 × -4 = +12). Twee verschillende tekens geven - (bijv. -3 × 4 = -12).</li>
+                    <li><strong>Meetkunde & Hoeken:</strong> Scherpe hoek (<90°), rechte hoek (90°), stompe hoek (90° tot 180°), gestrekte hoek (180°). Som van de hoeken in een driehoek = 180°, in een vierhoek = 360°.</li>
+                    <li><strong>Breuken & Procenten:</strong> Gelijknamig maken voor optellen/aftrekken. Teller × teller en noemer × noemer bij vermenigvuldigen.</li>
                 </ul>
             `,
             aardrijkskunde: `
                 <h3 class="text-lg font-bold text-emerald-700">🌍 Aardrijkskunde 1A - Volledige Samenvatting</h3>
                 <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Oriëntatie & Coördinaten:</strong> De evenaar ($0^\\circ$ breedte) verdeelt Noord en Zuid. De nulmeridiaan van Greenwich ($0^\\circ$ lengte) verdeelt Oost en West. Parallellen lopen horizontaal, meridianen verticaal.</li>
-                    <li><strong>Kaartvaardigheden:</strong> De <em>legende</em> verklaart tekens en kleuren. De <em>breukschaal</em> (bijv. 1:50.000) geeft aan hoeveel centimeter in werkelijkheid overeenkomt met 1 cm op de kaart ($50.000\\text{ cm} = 500\\text{ m}$).</li>
-                    <li><strong>Reliëf (De 4 H's):</strong> Hoogteligging, Hoogteverschil, Helling en Horizon. Laagland ($<200\\text{ m}$), middelland ($200-2000\\text{ m}$), hoogland ($>2000\\text{ m}$). Hoogtelijnen verbinden punten met gelijke hoogte.</li>
+                    <li><strong>Oriëntatie & Coördinaten:</strong> De evenaar (0° breedte) verdeelt Noord en Zuid. De nulmeridiaan van Greenwich (0° lengte) verdeelt Oost en West. Parallellen lopen horizontaal, meridianen verticaal.</li>
+                    <li><strong>Kaartvaardigheden:</strong> De <em>legende</em> verklaart tekens en kleuren. De <em>breukschaal</em> (bijv. 1:50.000) geeft aan hoeveel centimeter in werkelijkheid overeenkomt met 1 cm op de kaart (50.000 cm = 500 m).</li>
+                    <li><strong>Reliëf (De 4 H's):</strong> Hoogteligging, Hoogteverschil, Helling en Horizon. Laagland (<200 m), middelland (200-2000 m), hoogland (>2000 m). Hoogtelijnen verbinden punten met gelijke hoogte.</li>
                     <li><strong>Weer en Klimaat:</strong> Weer is de toestand op één moment; klimaat is het gemiddelde weer over 30 jaar. België heeft een gematigd zeeklimaat.</li>
                 </ul>
             `,
@@ -611,6 +667,7 @@
         // Admin Panel Functies
         function openAdminModal() {
             document.getElementById('admin-modal').classList.remove('hidden');
+            updateMaintenanceUI();
         }
 
         function closeAdminModal() {
@@ -621,9 +678,10 @@
 
         function checkAdminPassword() {
             const pwd = document.getElementById('admin-pwd-input').value;
-            if (pwd === '2013') {
+            if (pwd === '1869') {
                 document.getElementById('admin-login-box').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
+                updateMaintenanceUI();
                 renderAdminScores();
             } else {
                 document.getElementById('admin-error').classList.remove('hidden');
