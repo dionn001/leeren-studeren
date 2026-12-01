@@ -49,7 +49,7 @@
             </p>
             <div class="space-y-3">
                 <button onclick="openAdminModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3.5 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-900/30">
-                    🔐 Admin Inloggen & Oefenen
+                    🔐 Admin Inloggen &amp; Oefenen
                 </button>
             </div>
         </div>
@@ -66,7 +66,7 @@
                     <span class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent block leading-none">
                         Mega ExamenTrainer 1A
                     </span>
-                    <span class="text-[11px] text-slate-400">December 2026 • Ultimate Edition</span>
+                    <span class="text-[11px] text-slate-400">December 2026 &bull; Ultimate Edition</span>
                 </div>
             </div>
             <nav class="flex space-x-3 md:space-x-4 text-sm font-medium items-center">
@@ -106,7 +106,7 @@
     <!-- ===================================================================== -->
     <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-10 px-4 text-center border-b border-slate-800/60">
         <div class="max-w-3xl mx-auto">
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Diepgaande Samenvattingen & Multi-Level Oefeningen</h1>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Diepgaande Samenvattingen &amp; Multi-Level Oefeningen</h1>
             <p class="text-slate-400 text-sm md:text-base">
                 Lees uitgebreide theorie per vak en daag jezelf uit in 4 verschillende moeilijkheidsgraden!
             </p>
@@ -132,7 +132,7 @@
                             <span class="text-2xl">🌿</span>
                             <span class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-800/60 px-2 py-0.5 rounded-full font-semibold">4 Levels</span>
                         </div>
-                        <h3 class="font-bold text-emerald-400 text-base mb-1">Biotoopstudie & Natuurw.</h3>
+                        <h3 class="font-bold text-emerald-400 text-base mb-1">Biotoopstudie &amp; Natuurw.</h3>
                         <p class="text-xs text-slate-400 mb-4">Biotische/abiotische factoren, voedselketens, fotosynthese en biodiversiteit.</p>
                     </div>
                     <div class="flex space-x-2">
@@ -247,14 +247,14 @@
             <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
                 <h2 id="level-selector-title" class="text-xl font-bold text-white">Kies je niveau</h2>
                 <button onclick="resetToSelection()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">
-                    ← Terug
+                    &larr; Terug
                 </button>
             </div>
             <p class="text-slate-400 text-sm mb-6">Selecteer de moeilijkheidsgraad waarmee je wilt oefenen:</p>
             <div class="space-y-3">
                 <button onclick="startQuizWithLevel('makkelijk')" class="w-full bg-emerald-950/60 border border-emerald-700/60 hover:bg-emerald-900 text-emerald-300 p-4 rounded-2xl font-bold transition flex items-center justify-between">
                     <span>🟢 Makkelijk</span>
-                    <span class="text-xs font-normal text-slate-400">Basisvragen & opwarming</span>
+                    <span class="text-xs font-normal text-slate-400">Basisvragen &amp; opwarming</span>
                 </button>
                 <button onclick="startQuizWithLevel('gemiddeld')" class="w-full bg-blue-950/60 border border-blue-700/60 hover:bg-blue-900 text-blue-300 p-4 rounded-2xl font-bold transition flex items-center justify-between">
                     <span>🟡 Gemiddeld</span>
@@ -278,7 +278,7 @@
             <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
                 <h2 id="summary-title" class="text-xl font-bold text-white">Samenvatting</h2>
                 <button onclick="closeSummary()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">
-                    ← Terug naar overzicht
+                    &larr; Terug naar overzicht
                 </button>
             </div>
             <div id="summary-content" class="text-slate-300 space-y-6 text-sm md:text-base leading-relaxed">
@@ -319,7 +319,7 @@
                 <div id="options-container" class="space-y-3"></div>
                 <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-sm font-medium"></div>
                 <button id="next-question-btn" onclick="nextQuestion()" class="hidden mt-6 w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-xl font-semibold transition shadow-lg shadow-emerald-600/20">
-                    Volgende vraag →
+                    Volgende vraag &rarr;
                 </button>
             </div>
         </section>
@@ -332,8 +332,8 @@
     <div id="admin-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] flex flex-col">
             <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                <h3 class="text-lg font-bold text-white">🔐 Admin Panel & Onderhoudsbeheer</h3>
-                <button onclick="closeAdminModal()" class="text-slate-500 hover:text-white text-2xl font-bold transition">×</button>
+                <h3 class="text-lg font-bold text-white">🔐 Admin Panel &amp; Onderhoudsbeheer</h3>
+                <button onclick="closeAdminModal()" class="text-slate-500 hover:text-white text-2xl font-bold transition">&times;</button>
             </div>
             
             <!-- Admin Login Scherm -->
@@ -355,7 +355,7 @@
                         <span class="text-xs text-slate-400">Je hebt volledige toegang tot alle vakken, zelfs tijdens onderhoud.</span>
                     </div>
                     <button onclick="closeAdminModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shrink-0">
-                        Ga direct oefenen →
+                        Ga direct oefenen &rarr;
                     </button>
                 </div>
 
@@ -384,16 +384,13 @@
     <!-- FOOTER                                                                -->
     <!-- ===================================================================== -->
     <footer class="bg-slate-950 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 Mega ExamenTrainer 1A • Ultimate Multi-Level Edition.</p>
+        <p>&copy; 2026 Mega ExamenTrainer 1A &bull; Ultimate Multi-Level Edition.</p>
     </footer>
 
     <!-- ===================================================================== -->
     <!-- JAVASCRIPT LOGICA & UITGEBREIDE CONTENT                               -->
     <!-- ===================================================================== -->
     <script>
-        // =====================================================================
-        // JOUW FIREBASE REALTIME DATABASE URL IS HIERINGEVULD
-        // =====================================================================
         const FIREBASE_URL = "https://examentrainer-default-rtdb.europe-west1.firebasedatabase.app";
 
         let currentStudentName = "";
@@ -405,18 +402,23 @@
         let studentAnswersRecord = [];
         window.isAdminLoggedIn = false;
         let globalMaintenanceActive = false;
+        let isTogglingMaintenance = false; // Voorkomt dat de status direct overschreven wordt
 
         window.addEventListener('DOMContentLoaded', () => {
             fetchLiveMaintenanceStatus();
-            setInterval(fetchLiveMaintenanceStatus, 3000);
+            setInterval(fetchLiveMaintenanceStatus, 4000);
         });
 
         async function fetchLiveMaintenanceStatus() {
+            if (isTogglingMaintenance) return; // Niet fetchen tijdens het omzetten
+
             try {
                 const response = await fetch(`${FIREBASE_URL}/settings/maintenance.json`);
                 const data = await response.json();
-                globalMaintenanceActive = (data === true);
-                renderMaintenanceUI();
+                if (data !== null) {
+                    globalMaintenanceActive = (data === true);
+                    renderMaintenanceUI();
+                }
             } catch (err) {
                 console.warn("Kon live onderhoudsstatus niet ophalen:", err);
             }
@@ -454,9 +456,9 @@
         }
 
         async function toggleMaintenanceMode() {
+            isTogglingMaintenance = true;
             const newState = !globalMaintenanceActive;
             globalMaintenanceActive = newState;
-            localStorage.setItem('maintenance_mode', newState.toString());
             renderMaintenanceUI();
 
             try {
@@ -467,6 +469,8 @@
                 });
             } catch (err) {
                 alert("Fout bij opslaan naar server. Controleer je internetverbinding.");
+            } finally {
+                setTimeout(() => { isTogglingMaintenance = false; }, 1000);
             }
         }
 
@@ -558,7 +562,7 @@
             wiskunde: `
                 <div class="space-y-6">
                     <div class="bg-indigo-950/40 border border-indigo-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-indigo-400 mb-3">1. Getallenverzamelingen & Bewerkingen</h3>
+                        <h3 class="text-xl font-bold text-indigo-400 mb-3">1. Getallenverzamelingen &amp; Bewerkingen</h3>
                         <p class="leading-relaxed mb-3">Wiskunde bouwt op logische structuren. We onderscheiden de natuurlijke getallen (ℕ) en de gehele getallen (ℤ) die ook negatieve getallen omvatten.</p>
                         <p class="text-xs text-indigo-300/80">Belangrijke vuistregel bij negatieve getallen: min maal min is plus.</p>
                     </div>
@@ -574,7 +578,7 @@
                     </div>
 
                     <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-indigo-400 mb-3">3. Meetkunde & Formules</h3>
+                        <h3 class="text-xl font-bold text-indigo-400 mb-3">3. Meetkunde &amp; Formules</h3>
                         <p class="text-sm">De som van de binnenhoeken van een driehoek is altijd exact <strong>180°</strong>. Oppervlakte van een rechthoek is lengte $\times$ breedte, en van een driehoek $(\text{basis}\times\text{hoogte})/2$.</p>
                     </div>
                 </div>
@@ -587,7 +591,7 @@
                     </div>
 
                     <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-teal-400 mb-3">2. Schaalberekening & Reliëf</h3>
+                        <h3 class="text-xl font-bold text-teal-400 mb-3">2. Schaalberekening &amp; Reliëf</h3>
                         <p class="leading-relaxed mb-3">Een kaartschaal van 1:50.000 betekent dat 1 centimeter op de kaart gelijk staat aan 50.000 cm (of 500 meter) in werkelijkheid.</p>
                         <p class="text-xs text-teal-300">Hoogtelijnen verbinden punten van gelijke hoogte; dicht bij elkaar liggende lijnen wijzen op een steile helling.</p>
                     </div>
@@ -614,7 +618,7 @@
                     </div>
 
                     <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-rose-400 mb-3">2. Regelmatige -ER werkwoorden & Ontkenning</h3>
+                        <h3 class="text-xl font-bold text-rose-400 mb-3">2. Regelmatige -ER werkwoorden &amp; Ontkenning</h3>
                         <p class="text-sm">Verwijder -er en voeg de uitgangen toe (-e, -es, -e, -ons, -ez, -ent). Maak zinnen ontkennend met <strong>ne ... pas</strong>.</p>
                     </div>
                 </div>
@@ -635,7 +639,7 @@
             geschiedenis: `
                 <div class="space-y-6">
                     <div class="bg-purple-950/40 border border-purple-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-purple-400 mb-3">1. Bronnenonderzoek & Standplaatsgebondenheid</h3>
+                        <h3 class="text-xl font-bold text-purple-400 mb-3">1. Bronnenonderzoek &amp; Standplaatsgebondenheid</h3>
                         <p class="leading-relaxed mb-3">Historici onderscheiden <strong>overblijfselen</strong> (onbewuste sporen) en <strong>getuigenissen</strong> (bewuste boodschappen). Houd altijd rekening met standplaatsgebondenheid.</p>
                     </div>
 
@@ -693,7 +697,7 @@
                 {q: "Wat is bioaccumulatie van gifstoffen?", options: ["Gifstoffen verdwijnen vanzelf in water", "De ophoping van giftige stoffen die in hogere trofische niveaus in concentratie stijgen", "Het genezen van zieke dieren", "De afbraak van plastic"], correct: 1, exp: "Roofvogels bovenaan de piramide krijgen de hoogste gifdosis binnen."},
                 {q: "Wat is het stikstofbindingseffect van knolletjesbacteriën bij vlinderbloemige planten?", options: ["Ze nemen zuurstof op", "Ze zetten stikstofgas uit de lucht om in bruikbare nitraten voor de plant", "Ze doden schadelijke insecten", "Ze maken glucose"], correct: 1, exp: "Ze voorzien de plant van onmisbare stikstof."},
                 {q: "Wat is een 'keystone species' (sleutelsoort)?", options: ["Een soort met een onevenredig groot effect op het ecosysteem in verhouding tot haar abundantie", "Het grootste zoogdier in een bos", "Elke plantensoort", "Een uitgestorven dier"], correct: 0, exp: "Als een sleutelsoort verdwijnt, stort het ecosysteem in."},
-                {q: "Wat is het Albedo-effect in klimaatstudies?", options: ["De windsnelheid in de bergen", "Het vermogen van aardoppervlakken om zonnestraling te weerkaatsen", "De diepte van de oceanen", "De temperatuur van de grond"], correct: 1, exp: "IJs en sneeuw hebben een hoog albedo (weerkaatsing)."},
+                {q: "What is het Albedo-effect in klimaatstudies?", options: ["De windsnelheid in de bergen", "Het vermogen van aardoppervlakken om zonnestraling te weerkaatsen", "De diepte van de oceanen", "De temperatuur van de grond"], correct: 1, exp: "IJs en sneeuw hebben een hoog albedo (weerkaatsing)."},
                 {q: "Wat is een endemische soort?", options: ["Een soort die overal ter wereld voorkomt", "Een soort die uitsluitend in één specifiek, begrenzend geografisch gebied leeft", "Een huisdier", "Een ziekmakende bacterie"], correct: 1, exp: "Denk aan unieke diersoorten op Galapagos of Madagaskar."},
                 {q: "Wat is metapopulatie-dynamiek?", options: ["De constante beweging van wolken", "Het proces van uitsterven en herkolonisatie van lokale populaties in versnipperde habitats", "De evolutie van vissen naar zoogdieren", "Het smelten van poolijs"], correct: 1, exp: "Verschillende kleine deelpopulaties die onderling uitwisselen."}
             ],
@@ -835,7 +839,7 @@
             qData.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
                 btn.className = "w-full text-left bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-emerald-500 p-4 rounded-xl transition text-sm font-medium text-white flex items-center justify-between group";
-                btn.innerHTML = `<span>${opt}</span> <span class="text-slate-600 group-hover:text-emerald-400">→</span>`;
+                btn.innerHTML = `<span>${opt}</span> <span class="text-slate-600 group-hover:text-emerald-400">&rarr;</span>`;
                 btn.onclick = () => checkAnswer(idx, opt);
                 optionsContainer.appendChild(btn);
             });
@@ -985,7 +989,7 @@
                     detailsHtml = `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer font-medium text-emerald-400 hover:underline">Bekijk antwoorden (${res.details.length} vragen)</summary><ul class="mt-2 space-y-1.5 pl-3 border-l-2 border-emerald-800 max-h-60 overflow-y-auto">`;
                     res.details.forEach((d, i) => {
                         const icon = d.isCorrect ? '✅' : '❌';
-                        detailsHtml += `<li>${icon} <strong>V${i+1}:</strong> ${d.question} — Gekozen: <em>${d.selected}</em> (Juist: ${d.correctAnswer})</li>`;
+                        detailsHtml += `<li>${icon} <strong>V${i+1}:</strong> ${d.question} &mdash; Gekozen: <em>${d.selected}</em> (Juist: ${d.correctAnswer})</li>`;
                     });
                     detailsHtml += `</ul></details>`;
                 }
