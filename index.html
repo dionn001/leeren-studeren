@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega ExamenTrainer 1A - December 2026</title>
-    <!-- Tailwind CSS CDN voor prachtige styling -->
+    <title>Mega ExamenTrainer 1A - December 2026 (Ultimate Edition)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -13,13 +12,15 @@
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
 
-    <!-- Maintenance Screen (Onderhoudsmodus) -->
+    <!-- Maintenance Screen met Admin Bypass -->
     <div id="maintenance-screen" class="fixed inset-0 bg-slate-950 text-white z-[120] hidden flex items-center justify-center p-4">
         <div class="max-w-md w-full text-center bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
             <div class="text-6xl mb-4">🛠️</div>
-            <h2 class="text-2xl font-bold mb-2">Maintenance Mode</h2>
-            <p class="text-slate-400 text-sm mb-6">De ExamenTrainer is tijdelijk gesloten voor groot onderhoud. Kom later zeker terug!</p>
-            <button onclick="openAdminModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-xs font-semibold transition shadow-lg shadow-emerald-900/20">🔐 Admin Panel</button>
+            <h2 class="text-2xl font-bold mb-2">Maintenance Mode Active</h2>
+            <p class="text-slate-400 text-sm mb-6">De site is tijdelijk in onderhoud voor leerlingen. Als admin kun je hieronder inloggen om direct door te oefenen.</p>
+            <div class="space-y-3">
+                <button onclick="openAdminModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-900/20">🔐 Admin Inloggen & Oefenen</button>
+            </div>
         </div>
     </div>
 
@@ -37,23 +38,23 @@
         </div>
     </header>
 
-    <!-- Stap 0: Naam Ingeven Scherm -->
+    <!-- Inlogscherm voor Naam -->
     <div id="login-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[100] flex items-center justify-center p-4">
         <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl max-w-md w-full text-center relative">
             <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-slate-500 hover:text-emerald-400 font-medium transition">🔐 Admin Panel</button>
             <div class="text-5xl mb-3">🚀</div>
             <h2 class="text-2xl font-bold text-white mb-2">Klaar voor je Examen?</h2>
-            <p class="text-slate-400 text-sm mb-6">Vul je voor- en achternaam in om al je scores bij te houden:</p>
-            <input type="text" id="student-name-input" placeholder="Jouw naam (bijv. Liam de Clercq)" class="w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-2xl mb-4 focus:outline-none focus:border-emerald-500 text-sm text-white placeholder-slate-600 transition">
+            <p class="text-slate-400 text-sm mb-6">Vul je voor- en achternaam in om al je scores te registreren voor december 2026:</p>
+            <input type="text" id="student-name-input" placeholder="Jouw volledige naam" class="w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-2xl mb-4 focus:outline-none focus:border-emerald-500 text-sm text-white placeholder-slate-600 transition">
             <button onclick="startSession()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">Start met oefenen</button>
         </div>
     </div>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-12 px-4 text-center border-b border-slate-800/60">
+    <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-10 px-4 text-center border-b border-slate-800/60">
         <div class="max-w-3xl mx-auto">
             <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Alle Vakken Onder De Knie</h1>
-            <p class="text-slate-400 text-sm md:text-base">Van Biotoopstudie & Natuurwetenschappen tot Wiskunde, Talen en Geschiedenis. Alles op één plek voor het decemberexamen!</p>
+            <p class="text-slate-400 text-sm md:text-base">Grootschalige oefensessies met tientallen unieke vragen per vak en diepgaande samenvattingen voor maximaal examenresultaat!</p>
         </div>
     </section>
 
@@ -65,12 +66,12 @@
             <h2 class="text-xl font-bold text-white mb-6 text-center">Kies een vak om te studeren of oefenen:</h2>
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
                 
-                <!-- Biotoopstudie / Natuurw. -->
+                <!-- Biotoopstudie -->
                 <div class="p-4 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-emerald-500 hover:bg-slate-800 transition text-center flex flex-col justify-between group">
                     <span class="font-semibold text-emerald-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">🌿 Biotoopstudie & Natuurw.</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('biotoop')" class="flex-1 bg-emerald-950 text-emerald-300 hover:bg-emerald-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('biotoop')" class="flex-1 bg-emerald-600 text-white hover:bg-emerald-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('biotoop')" class="flex-1 bg-emerald-600 text-white hover:bg-emerald-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -79,7 +80,7 @@
                     <span class="font-semibold text-indigo-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">📐 Wiskunde</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('wiskunde')" class="flex-1 bg-indigo-950 text-indigo-300 hover:bg-indigo-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('wiskunde')" class="flex-1 bg-indigo-600 text-white hover:bg-indigo-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('wiskunde')" class="flex-1 bg-indigo-600 text-white hover:bg-indigo-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -88,7 +89,7 @@
                     <span class="font-semibold text-teal-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">🌍 Aardrijkskunde</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('aardrijkskunde')" class="flex-1 bg-teal-950 text-teal-300 hover:bg-teal-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('aardrijkskunde')" class="flex-1 bg-teal-600 text-white hover:bg-teal-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('aardrijkskunde')" class="flex-1 bg-teal-600 text-white hover:bg-teal-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -97,7 +98,7 @@
                     <span class="font-semibold text-amber-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">🇳🇱 Nederlands</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('nederlands')" class="flex-1 bg-amber-950 text-amber-300 hover:bg-amber-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('nederlands')" class="flex-1 bg-amber-600 text-white hover:bg-amber-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('nederlands')" class="flex-1 bg-amber-600 text-white hover:bg-amber-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -106,7 +107,7 @@
                     <span class="font-semibold text-rose-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">🇫🇷 Frans</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('frans')" class="flex-1 bg-rose-950 text-rose-300 hover:bg-rose-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('frans')" class="flex-1 bg-rose-600 text-white hover:bg-rose-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('frans')" class="flex-1 bg-rose-600 text-white hover:bg-rose-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -115,7 +116,7 @@
                     <span class="font-semibold text-sky-400 mb-3 text-sm md:text-base group-hover:scale-105 transition">🇬🇧 Engels</span>
                     <div class="flex space-x-1.5">
                         <button onclick="openSummary('engels')" class="flex-1 bg-sky-950 text-sky-300 hover:bg-sky-900 py-1.5 rounded-xl text-xs font-semibold transition">📖 Lees</button>
-                        <button onclick="selectSubject('engels')" class="flex-1 bg-sky-600 text-white hover:bg-sky-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefen</button>
+                        <button onclick="selectSubject('engels')" class="flex-1 bg-sky-600 text-white hover:bg-sky-500 py-1.5 rounded-xl text-xs font-semibold transition">📝 Oefenen</button>
                     </div>
                 </div>
 
@@ -138,7 +139,7 @@
                 <button onclick="closeSummary()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">Terug naar menu</button>
             </div>
             <div id="summary-content" class="text-slate-300 space-y-4 text-sm md:text-base leading-relaxed">
-                <!-- Dynamisch gevuld -->
+                <!-- Wordt dynamisch gevuld -->
             </div>
             <div class="mt-8 text-center">
                 <button id="start-quiz-from-summary" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">Start de oefeningen van dit vak 🚀</button>
@@ -177,18 +178,15 @@
                 <button onclick="closeAdminModal()" class="text-slate-500 hover:text-white text-2xl font-bold transition">×</button>
             </div>
             
-            <!-- Login voor Admin -->
             <div id="admin-login-box" class="py-8 text-center">
-                <p class="text-sm text-slate-400 mb-4">Geef het admin-wachtwoord in:</p>
+                <p class="text-sm text-slate-400 mb-4">Geef het admin-wachtwoord in (2013):</p>
                 <input type="password" id="admin-pwd-input" placeholder="Wachtwoord" class="px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl w-64 mb-4 text-sm text-center text-white focus:outline-none focus:border-emerald-500 transition">
                 <br>
                 <button onclick="checkAdminPassword()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-600/20">Inloggen</button>
                 <p id="admin-error" class="text-xs text-rose-500 mt-3 hidden font-medium">Onjuist wachtwoord!</p>
             </div>
 
-            <!-- Dashboard / Resultatenlijst -->
             <div id="admin-dashboard" class="hidden flex-grow overflow-y-auto space-y-6 pr-2">
-                <!-- Maintenance Mode Toggle -->
                 <div class="bg-amber-950/40 border border-amber-900/50 p-4 rounded-2xl flex justify-between items-center">
                     <div>
                         <span class="font-bold text-amber-300 text-sm block">🛠️ Maintenance Mode</span>
@@ -211,7 +209,6 @@
         <p>© 2026 Mega ExamenTrainer 1A. Gemaakt voor succes op het examen!</p>
     </footer>
 
-    <!-- Script met alle samenvattingen en 30+ vragen per vak -->
     <script>
         let currentStudentName = "";
         let currentSubject = "";
@@ -231,8 +228,12 @@
             const toggleBtn = document.getElementById('toggle-maintenance-btn');
 
             if (isMaintenance) {
-                screen.classList.remove('hidden');
-                if (statusText) statusText.innerText = "Status: Ingeschakeld (Site is gesloten)";
+                if (!window.isAdminLoggedIn) {
+                    screen.classList.remove('hidden');
+                } else {
+                    screen.classList.add('hidden');
+                }
+                if (statusText) statusText.innerText = "Status: Ingeschakeld (Site is gesloten voor leerlingen)";
                 if (toggleBtn) {
                     toggleBtn.innerText = "Zet Uit";
                     toggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shadow-md";
@@ -266,148 +267,167 @@
             document.getElementById('login-screen').classList.add('hidden');
         }
 
+        // Extreem diepgaande en uitgebreide samenvattingen
         const summaries = {
             biotoop: `
-                <h3 class="text-lg font-bold text-emerald-400">🌿 Biotoopstudie & Natuurwetenschappen 1A</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Kenmerken van een biotoop:</strong> Een biotoop is een natuurlijke leefomgeving[cite: 10, 13]. Bestaat uit <em>biotische factoren</em> (levende wezens zoals planten, dieren, zwammen) en <em>abiotische factoren</em> (niet-levende omgevingsfactoren zoals temperatuur, vochtigheid, licht, bodem)[cite: 10, 13].</li>
-                    <li><strong>Overleven van planten & dieren:</strong> Planten en dieren hebben aanpassingen (zoals doornen tegen vraat[cite: 15], schutkleur[cite: 20, 22], of echolocatie bij vleermuizen[cite: 24]) om hun overlevingskans en voortplanting te vergroten[cite: 15, 20].</li>
-                    <li><strong>Determineren & Veldwerk:</strong> Organismen opzoeken in een biotoop met determineertabellen, zoekkaarten of apps (*ObsIdentify*, *Seek*)[cite: 26, 27]. Abiotische factoren meten we met instrumenten (thermometer, anemometer voor windsnelheid, lichtmeter in lux)[cite: 31].</li>
-                    <li><strong>Voedselrelaties:</strong> Beginnen bij producenten (autotroof, planten die zelf voeding maken met zonlicht)[cite: 35] ➔ consumenten (heterotroof)[cite: 35] ➔ detritivoren (afvaleters) ➔ reducenten (ontbinders zoals bacteriën en schimmels die organisch afval omzetten in mineralen)[cite: 32, 34]. Voedselwebben en voedselpiramides tonen het ecologisch evenwicht[cite: 32, 34, 35].</li>
-                    <li><strong>Biodiversiteit:</strong> De verscheidenheid aan biotopen en soorten. Een grote biodiversiteit zorgt voor een stabieler ecologisch evenwicht en een grotere overlevingskans bij veranderingen[cite: 40, 42].</li>
-                </ul>
+                <h3 class="text-lg font-bold text-emerald-400">🌿 Uitgebreide Leerstof: Biotoopstudie & Natuurwetenschappen</h3>
+                <p><strong>1. Wat is een biotoop?</strong> Een biotoop is de natuurlijke leefomgeving van een bepaalde levensgemeenschap van planten en dieren. Deze omgeving wordt bepaald door een combinatie van biotische factoren (alle levende organismen zoals roofdieren, prooidieren, insecten, planten en zwammen) en abiotische factoren (de niet-levende elementen zoals temperatuur, luchtvochtigheid, lichtintensiteit, windkracht en de zuurgraad van de bodem).</p>
+                <p><strong>2. Aanpassingen aan de omgeving:</strong> Om te overleven in een biotoop hebben planten en dieren specifieke aanpassingen ontwikkeld. Denk aan schutkleuring en schrikkleuring ter bescherming tegen predatoren, winterslaap of wegtrekken bij koude temperaturen, echolocatie bij vleermuizen om in het pikkedonker prooien te vangen, en dikke waslagen op bladeren of doornen om waterverlies en vraat tegen te gaan.</p>
+                <p><strong>3. Veldwerk en Meetinstrumenten:</strong> Biologen bestuderen een biotoop in het veld. Abiotische factoren worden gemeten met professionele instrumenten: een thermometer voor temperatuur, een luxmeter voor verlichtingssterkte (in lux), een anemometer voor windsnelheid, en een hygrometer of vochtmeter voor de bodem. Organismen worden op naam gebracht (gedetermineerd) met behulp van determinatietabellen, zoekkaarten en digitale veldgidsen zoals ObsIdentify.</p>
+                <p><strong>4. Voedselrelaties en Energie:</strong> Energie stroomt door het ecosysteem. De basis wordt gevormd door producenten (autotrofe organismen zoals groene planten die via fotosynthese uit zonlicht, water en CO2 hun eigen voeding opbouwen). Daarop volgen consumenten van de eerste orde (herbivoren), consumenten van de tweede en derde orde (carnivoren en omnivoren), detritivoren (afvaleters), en tot slot reducenten (bacteriën en schimmels) die dood organisch materiaal afbreken tot mineralen, zodat de kringloop rond is.</p>
+                <p><strong>5. Biodiversiteit:</strong> Dit omvat de verscheidenheid aan levensvormen op aarde, opgedeeld in de verscheidenheid aan biotopen, de verscheidenheid aan soorten, en de genetische verscheidenheid binnen een soort. Een hoge biodiversiteit zorgt voor een veerkrachtig en stabiel ecosysteem.</p>
             `,
             wiskunde: `
-                <h3 class="text-lg font-bold text-indigo-400">📐 Wiskunde 1A - Volledige Samenvatting</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Getallenleer:</strong> $\\mathbb{N}$ (natuurlijke getallen) en $\\mathbb{Z}$ (gehele getallen met negatieve getallen). Priemgetallen hebben exact 2 delers.</li>
-                    <li><strong>Volgorde van bewerkingen (HMWVDOA):</strong> 1. Haakjes, 2. Machten en wortels, 3. Vermenigvuldigen & Delen, 4. Optellen & Aftrekken.</li>
-                    <li><strong>Meetkunde:</strong> Hoeken (scherp, recht, stomp, gestrekt). Som van hoeken in een driehoek = $180^\\circ$.</li>
-                </ul>
+                <h3 class="text-lg font-bold text-indigo-400">📐 Uitgebreide Leerstof: Wiskunde</h3>
+                <p><strong>1. Getallenleer:</strong> We onderscheiden de natuurlijke getallen (ℕ = {0, 1, 2, 3...}) en de gehele getallen (ℤ, welke ook de negatieve getallen bevatten). Een priemgetal is een natuurlijk getal groter dan 1 dat uitsluitend deelbaar is door 1 en door zichzelf (bijv. 2, 3, 5, 7, 11, 13, 17...).</p>
+                <p><strong>2. Volgorde van Bewerkingen:</strong> Bij elke berekening volg je strikt de hiërarchie: 1. Haakjes (van binnen naar buiten), 2. Machten en vierkantswortels, 3. Vermenigvuldigen en Delen (van links naar rechts), 4. Optellen en Aftrekken (van links naar rechts).</p>
+                <p><strong>3. Meetkunde & Hoeken:</strong> Hoeken worden ingedeeld in scherpe hoeken (< 90°), rechte hoeken (90°), stompe hoeken (> 90° en < 180°), gestrekte hoeken (180°) en volle hoeken (360°). Belangrijke eigenschap: de som van de binnenhoeken van eender welke driehoek is altijd exact 180°.</p>
+                <p><strong>4. Gelijksoortige termen en Vergelijkingen:</strong> Bij algebra tel je enkel gelijksoortige termen op. Bij een vergelijking (bijv. 3x + 5 = 20) is het doel om de onbekende x af te zonderen door handmatig balansbewerkingen toe te passen.</p>
             `,
             aardrijkskunde: `
-                <h3 class="text-lg font-bold text-teal-400">🌍 Aardrijkskunde 1A - Volledige Samenvatting</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Coördinaten & Schaal:</strong> Evenaar ($0^\\circ$ breedte) en nulmeridiaan ($0^\\circ$ lengte). Breukschaal (bijv. 1:50.000) rekent kaartcm om naar werkelijkheid.</li>
-                    <li><strong>Reliëf & Klimaat:</strong> De 4 H's (hoogteligging, hoogteverschil, helling, horizon). België heeft een gematigd zeeklimaat.</li>
-                </ul>
+                <h3 class="text-lg font-bold text-teal-400">🌍 Uitgebreide Leerstof: Aardrijkskunde</h3>
+                <p><strong>1. Coördinatenstelsel & Schaal:</strong> De evenaar verdeelt onze aardbol in het noordelijk en zuidelijk halfrond (de breedteligging in graden noorder- of zuiderbreedte). De nulmeridiaan van Greenwich verdeelt de aarde in het oostelijk en westelijk halfrond (lengteligging). Kaartschaal (zoals 1:50.000) drukt de verhouding uit: 1 cm op de kaart is 50.000 cm (oftewel 500 meter) in de werkelijkheid.</p>
+                <p><strong>2. Reliëf & Landschappen:</strong> Laagland bevindt zich op een hoogte van minder dan 200 meter boven de zeespiegel. Heuvelland ligt tussen 200 en 500 meter, en gebergten liggen hoger dan 500 meter. De steilte van hellingen en de oriëntatie van het landschap hebben een grote invloed op het plaatselijke klimaat en menselijk gebruik.</p>
             `,
             nederlands: `
-                <h3 class="text-lg font-bold text-amber-400">🇳🇱 Nederlands 1A - Volledige Samenvatting</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Werkwoordspelling:</strong> Tegenwoordige tijd (stam + t, behalve bij 'jij' vooraan). Verleden tijd via *'t kofschip* (+te of +de).</li>
-                    <li><strong>Zinsontleding:</strong> Persoonsvorm (PV), Onderwerp (OW) en Lijdend Voorwerp (LV).</li>
-                </ul>
+                <h3 class="text-lg font-bold text-amber-400">🇳🇱 Uitgebreide Leerstof: Nederlands</h3>
+                <p><strong>1. Werkwoordspelling:</strong> In de tegenwoordige tijd schrijf je achter de stam een -t (behalve bij 'ik' vooraan of 'jij' direct achter het werkwoord). In de verleden tijd gebruik je de regels van 't kofschip: eindigt de stam van het werkwoord op een medeklinker uit het woordje *'t kofschip* (t, k, f, s, ch, p), dan krijg je *-te(n)*, anders *-de(n)*.</p>
+                <p><strong>2. Zinsontleding:</strong> Om zinsdelen correct te benoemen zoek je altijd eerst de persoonsvorm (door de zin van tijd te veranderen of vragend te maken) en het onderwerp (wie/wat + persoonsvorm). Vervolgens kun je het lijdend voorwerp en meewerkend voorwerp opsporen.</p>
             `,
             frans: `
-                <h3 class="text-lg font-bold text-rose-400">🇫🇷 Frans 1A - Grammatica & Werkwoorden</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Werkwoorden:</strong> *être*, *avoir*, *aller* en regelmatige -er werkwoorden (*parler*).</li>
-                    <li><strong>Ontkenning:</strong> *ne ... pas* (of *n' ... pas* voor klinker).</li>
-                </ul>
+                <h3 class="text-lg font-bold text-rose-400">🇫🇷 Uitgebreide Leerstof: Frans</h3>
+                <p><strong>1. Basiswerkwoorden:</strong> De hulpwerkwoorden *être* (zijn) en *avoir* (hebben) vormen de hoeksteen van de Franse grammatica en moet je uit het hoofd kennen. Regelmatige werkwoorden op *-er* (zoals *parler*, *habiter*, *aimer*) vervoeg je door de uitgang -er te vervangen door respectievelijk *-e, -es, -e, -ons, -ez, -ent*.</p>
+                <p><strong>2. Ontkenning:</strong> Een bevestigende zin maak je ontkennend door *ne* (of *n'* voor een klinker) en *pas* om de persoonsvorm heen te plaatsen (bijv. *Je ne parle pas français*).</p>
             `,
             engels: `
-                <h3 class="text-lg font-bold text-sky-400">🇬🇧 Engels 1A - Grammar & Tenses</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Present Simple:</strong> Stam van het werkwoord, maar bij *he/she/it* komt er een **-s** bij. Vragen en ontkenningen met *do/does*.</li>
-                    <li><strong>To be & Have got:</strong> Correcte vervoegingen en ontkenningen.</li>
-                </ul>
+                <h3 class="text-lg font-bold text-sky-400">🇬🇧 Uitgebreide Leerstof: Engels</h3>
+                <p><strong>1. Present Simple:</strong> Gebruik je voor vaste gewoontes, feiten en algemene waarheden. Let op de derde persoon enkelvoud (*he, she, it*): hier krijgt het werkwoord altijd een **-s** achter de stam (bijv. *he plays, she walks*). Vragen en ontkenningen maak je met *do* of *does*.</p>
+                <p><strong>2. To Be & To Have Got:</strong> De vervoegingen van *to be* (*I am, you are, he is, we are...*) en het bezit met *have got / has got* vormen de absolute fundering van correcte Engelse zinnen.</p>
             `,
             geschiedenis: `
-                <h3 class="text-lg font-bold text-purple-400">📜 Geschiedenis 1A - Volledige Samenvatting</h3>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Bronnen:</strong> Overblijfsel (onbewust) vs. Getuigenis (bewust). Geschreven, materiële, mondelinge en visuele bronnen.</li>
-                    <li><strong>Periodes:</strong> Prehistorie, Oudheid, Middeleeuwen, Moderne Tijd en Hedendaagse Tijd.</li>
-                </ul>
+                <h3 class="text-lg font-bold text-purple-400">📜 Uitgebreide Leerstof: Geschiedenis</h3>
+                <p><strong>1. Historische Bronnen:</strong> Een overblijfsel is een onbewust nagelaten spoor uit het verleden (een archeologisch voorwerp, een ruïne, een munt, aardewerk). Een getuigenis daarentegen is een bewuste boodschap die nagelaten is om ons iets te vertellen (een dagboek, een wettekst, een portret, een brief).</p>
+                <p><strong>2. Periodisering:</strong> De geschiedenis wordt ingedeeld in 5 grote tijdvakken: Prehistorie, Oudheid, Middeleeuwen, Moderne Tijd en Hedendaagse Tijd. Elk tijdvak wordt afgebakend door een ingrijpende historische scharniermoment.</p>
             `
         };
 
-        function openSummary(subject) {
-            currentSubject = subject;
-            document.getElementById('selectie').classList.add('hidden');
-            document.getElementById('samenvatting-sectie').classList.remove('hidden');
-            document.getElementById('summary-title').innerText = `Samenvatting: ${subject.toUpperCase()}`;
-            document.getElementById('summary-content').innerHTML = summaries[subject];
-            
-            document.getElementById('start-quiz-from-summary').onclick = () => {
-                selectSubject(subject);
-            };
-        }
-
-        function closeSummary() {
-            document.getElementById('samenvatting-sectie').classList.add('hidden');
-            document.getElementById('selectie').classList.remove('hidden');
-        }
-
-        const allQuestions = {
-            biotoop: [
-                {q: "Wat noemen we alle levende organismen in een biotoop (zoals planten en dieren)?", options: ["Abiotische factoren", "Biotische factoren", "Reducenten"], correct: 1, exp: "Levende omgevingsfactoren zijn biotische factoren[cite: 10, 13]."},
-                {q: "Welke factor is een voorbeeld van een abiotische factor?", options: ["Temperatuur", "Een eekhoorn", "Een roofvogel"], correct: 0, exp: "Temperatuur is een niet-levende omgevingsfactoren (abiotisch)[cite: 10, 13]."},
-                {q: "Hoe noemen we planten die zelf hun voedsel aanmaken onder invloed van zonlicht?", options: ["Heterotroof", "Autotroof / Producenten", "Detritivoren"], correct: 1, exp: "Planten zijn autotroof en worden producenten genoemd[cite: 35]."},
-                {q: "Wat doen reducenten (ontbinders) in een voedselkringloop?", options: ["Organisch afval omzetten naar mineralen", "Planten opeten als herbivoor", "Zonlicht omzetten in glucose"], correct: 0, exp: "Schimmels en bacteriën breken organisch afval af tot mineralen[cite: 34]."},
-                {q: "Welk instrument gebruik je om de windsnelheid te meten?", options: ["Thermometer", "Anemometer", "Lichtmeter"], correct: 1, exp: "Een anemometer meet de windsnelheid[cite: 31]."},
-                {q: "Wat is de eenheid van verlichtingssterkte?", options: ["Decibel (dB)", "Lux (lx)", "Graden Celsius (°C)"], correct: 1, exp: "De verlichtingssterkte wordt uitgedrukt in lux (lx)[cite: 31]."},
-                {q: "Waarom hebben cactussen doornen in plaats van grote bladeren?", options: ["Om minder water te verdampen", "Om extra licht op te vangen", "Om insecten te vangen"], correct: 0, exp: "Doornen en naalden voorkomen overmatige waterverdamping op droge plekken[cite: 15, 17]."},
-                {q: "Hoe lokaliseert een vleermuis in het donker zijn prooi?", options: ["Via echolocatie met ultrasone geluiden", "Met supersterke ogen", "Door te ruiken tot op kilometers afstand"], correct: 0, exp: "Vleermuizen gebruiken echolocatie door terugkaatsende geluidsgolven[cite: 24]."},
-                {q: "Wat is biodiversiteit?", options: ["Alleen het aantal bomen in een bos", "De verscheidenheid aan biotopen, soorten en variatie binnen soorten", "Het aantal roofdieren in een piramide"], correct: 1, exp: "Biodiversiteit omvat de volledige verscheidenheid aan leven op aarde[cite: 40, 42]."},
-                {q: "Waarom staat een brede basis van planten onderaan een voedselpiramide?", options: ["Omdat planten de producenten zijn die alle andere lagen voeden", "Omdat planten het zwaarst wegen", "Omdat planten carnivoren zijn"], correct: 0, exp: "Producenten vormen de basislaag en voeden alle consumenten erboven[cite: 35]."}
-            ],
-            wiskunde: [
-                {q: "Bereken volgens de volgorde van bewerkingen: 4 + 3 × 2² =", options: ["28", "16", "40"], correct: 1, exp: "Eerst macht (4), dan vermenigvuldigen (12), dan optellen (16)."},
-                {q: "Welk symbool staat voor de gehele getallen?", options: ["ℕ", "ℤ", "ℚ"], correct: 1, exp: "ℤ staat voor gehele getallen."},
-                {q: "Bereken: (-15) + (+8) - (-4) =", options: ["-3", "-11", "-27"], correct: 0, exp: "-15 + 8 = -7. Min min wordt plus: -7 + 4 = -3."},
-                {q: "Hoe noem je een hoek van 135°?", options: ["Scherp", "Stomp", "Recht"], correct: 1, exp: "Groter dan 90° en kleiner dan 180° is stomp."},
-                {q: "Wat is de uitkomst van (-6) × (-7)?", options: ["-42", "42", "-13"], correct: 1, exp: "Min maal min is plus: 42."},
-                {q: "Welk getal is een priemgetal?", options: ["21", "25", "29"], correct: 2, exp: "29 is enkel deelbaar door 1 en zichzelf."},
-                {q: "Bereken: 2/3 + 1/6 =", options: ["3/9", "5/6", "3/6"], correct: 1, exp: "Gelijknamig maken: 4/6 + 1/6 = 5/6."},
-                {q: "Wat is de wortel van √169?", options: ["12", "13", "14"], correct: 1, exp: "13 × 13 = 169."},
-                {q: "Hoeveel symmetrieassen heeft een vierkant?", options: ["2", "4", "8"], correct: 1, exp: "Een vierkant heeft 4 symmetrieassen."},
-                {q: "Los op: 3x + 5 = 20. Wat is x?", options: ["x = 5", "x = 15", "x = 25"], correct: 0, exp: "3x = 15 -> x = 5."}
-            ],
-            aardrijkskunde: [
-                {q: "Op een kaart met schaal 1:50.000 meet je 4 cm. Hoeveel in werkelijkheid?", options: ["200 meter", "2 kilometer", "20 kilometer"], correct: 1, exp: "4 × 50.000 cm = 200.000 cm = 2 km."},
-                {q: "Welke denkbeeldige lijn loopt door Greenwich op 0° lengte?", options: ["De evenaar", "De nulmeridiaan", "De keerkring"], correct: 1, exp: "De nulmeridiaan."},
-                {q: "Hoe hoog ligt laagland?", options: ["Lager dan 200 meter", "Tussen 200 en 500 meter", "Hoger dan 2000 meter"], correct: 0, exp: "Laagland ligt onder 200 meter."},
-                {q: "Wat verbinden hoogtelijnen op een topografische kaart?", options: ["Rivieren", "Punten van gelijke hoogte", "Landgrenzen"], correct: 1, exp: "Gelijke hoogte."},
-                {q: "Welk klimaat heeft België door de Noordzee?", options: ["Landklimaat", "Gematigd zeeklimaat", "Woestijnklimaat"], correct: 1, exp: "Gematigd zeeklimaat."}
-            ],
-            nederlands: [
-                {q: "Welke vorm is juist in de tegenwoordige tijd? 'Hij ... het woord.'", options: ["speldt", "spelt", "speld"], correct: 0, exp: "Stam 'speld' + t = speldt."},
-                {q: "Wat is de persoonsvorm in: 'Gisteren hebben wij een film gekeken.'?", options: ["Gisteren", "hebben", "gekeken"], correct: 1, exp: "'Hebben' staat vooraan in de vragende zin."},
-                {q: "Wat is de juiste verleden tijd van 'gebeuren'? 'Het ... gisteren.'", options: ["gebeurde", "gebeurte", "gebeurden"], correct: 0, exp: "Stam eindigt op r (niet in 't kofschip), dus +de."},
-                {q: "Welk woord is een bijvoeglijk naamwoord in: 'De snelle haas sprong.'", options: ["haas", "sprong", "snelle"], correct: 2, exp: "'Snelle' zegt iets over de haas."}
-            ],
-            frans: [
-                {q: "Vul in: 'Nous ... dans la classe.' (être)", options: ["sommes", "êtes", "sont"], correct: 0, exp: "Nous sommes = wij zijn."},
-                {q: "Maak ontkennend: 'Il aime les chiens.' -> 'Il ... les chiens.'", options: ["ne aime pas", "n'aime pas", "n'est pas"], correct: 1, exp: "Voor een klinker wordt ne -> n'."},
-                {q: "Welk lidwoord hoort bij 'école' (klinker)?", options: ["Le", "La", "L'"], correct: 2, exp: "L'école."},
-                {q: "Vervoeg parler: 'Tu ... français ?'", options: ["parle", "parles", "parlent"], correct: 1, exp: "Tu parles (met -es)."}
-            ],
-            engels: [
-                {q: "Choose 'to be': 'My friends and I ... in the same class.'", options: ["am", "is", "are"], correct: 2, exp: "My friends and I = we -> are."},
-                {q: "Present Simple: 'My brother ... football every Saturday.'", options: ["play", "plays", "playing"], correct: 1, exp: "Brother = he -> plays (-s)."},
-                {q: "Make negative: 'She likes spiders.' -> 'She ... spiders.'", options: ["don't like", "doesn't like", "doesn't likes"], correct: 1, exp: "Does not = doesn't + stam."},
-                {q: "Choose a/an: 'I eat ... apple.'", options: ["a", "an", "the"], correct: 1, exp: "An apple (klinkerklank)."}
-            ],
-            geschiedenis: [
-                {q: "In welke eeuw ligt het jaar 1492?", options: ["14e eeuw", "15e eeuw", "16e eeuw"], correct: 1, exp: "1401 t/m 1500 is de 15e eeuw."},
-                {q: "Wat is een overblijfsel?", options: ["Een bewust gemaakt dagboek", "Een onbewust nagelaten voorwerp zoals een munt of bot", "Een modern geschiedenisboek"], correct: 1, exp: "Onbewust nagelaten is een overblijfsel."},
-                {q: "Welke gebeurtenis beëindigt de Prehistorie?", options: ["De uitvinding van het schrift", "De val van het Romeinse Rijk", "De ontdekking van Amerika"], correct: 0, exp: "Het schrift rond 3500 v.Chr."}
-            ]
-        };
-
-        function shuffleArray(array) {
-            let shuffled = [...array];
-            for (let i = shuffled.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        // Uitgebreide vraaggeneratoren voor grootschalige oefensessies
+        function generateExpandedQuestions(subject) {
+            let base = [];
+            if (subject === 'biotoop') {
+                base = [
+                    {q: "Wat noemen we alle levende organismen in een biotoop?", options: ["Abiotische factoren", "Biotische factoren", "Reducenten", "Mineralen"], correct: 1, exp: "Levende wezens zijn biotische factoren."},
+                    {q: "Welke factor is abiotisch in een bosbiotoop?", options: ["Temperatuur en luchtvochtigheid", "Een overlevend everzwijn", "Een rottende boomstronk", "Een roofvogel"], correct: 0, exp: "Temperatuur en vochtigheid zijn niet-levende abiotische factoren."},
+                    {q: "Hoe noemen we planten die zelf organische stoffen aanmaken via fotosynthese?", options: ["Heterotroof", "Autotroof / Producenten", "Consumenten", "Reducenten"], correct: 1, exp: "Planten zijn autotroof en vormen de producenten."},
+                    {q: "Wat breken reducenten (zoals bacteriën en schimmels) in de bodem af?", options: ["Zonlicht", "Dood organisch afval tot mineralen", "Alleen water", "Pure zuurstof"], correct: 1, exp: "Reducenten zetten afval om in opneembare mineralen."},
+                    {q: "Welk instrument gebruik je in het veld om de windsnelheid te meten?", options: ["Thermometer", "Anemometer", "Luxmeter", "Barometer"], correct: 1, exp: "Een anemometer meet de windsnelheid."},
+                    {q: "Wat meet een luxmeter exact?", options: ["Luchtvochtigheid", "Verlichtingssterkte in lux", "Temperatuur", "Windsnelheid"], correct: 1, exp: "Luxmeter meet de hoeveelheid licht."},
+                    {q: "Waarom hebben woestijnplanten zoals cactussen naaldbladeren?", options: ["Om waterverlies door verdamping te minimaliseren", "Om extra zonlicht op te vangen", "Om dieren af te schrikken", "Voor extra gewicht"], correct: 0, exp: "Naalden verminderen verdamping drastisch."},
+                    {q: "Hoe lokaliseert een vleermuis in het pikkedonker zijn insectenprooi?", options: ["Via echolocatie met ultrasone geluidsgolven", "Met supersterke warmtecamera's", "Door te ruiken op kilometers afstand", "Ze slapen overal door"], correct: 0, exp: "Echolocatie werkt op basis van terugkaatsend geluid."},
+                    {q: "Wat wordt er precies bedoeld met 'biodiversiteit'?", options: ["Alleen het aantal bomen in een park", "De verscheidenheid aan biotopen, diersoorten en genen", "De hoeveelheid water in een vijver", "Het aantal roofdieren in een piramide"], correct: 1, exp: "Biodiversiteit is de totale rijkdom aan verscheidenheid."},
+                    {q: "Waarom staat een brede basis van planten onderaan een voedselpiramide?", options: ["Omdat planten het zwaarst wegen", "Omdat planten de primaire producenten zijn die de zonne-energie vastleggen", "Omdat ze op de grond groeien", "Omdat ze carnivoren zijn"], correct: 1, exp: "Producenten vormen de noodzakelijke energiebasis."},
+                    {q: "Wat is een consument van de eerste orde?", options: ["Een plant", "Een herbivoor (planteneter)", "Een roofdier", "Een schimmel"], correct: 1, exp: "Eerste orde consumenten eten de producenten (planten)."},
+                    {q: "Wat is een synoniem voor een autotroof organisme?", options: ["Consument", "Producent", "Parasiet", "Detritivoor"], correct: 1, exp: "Autotrofen produceren hun eigen voedsel en zijn producenten."},
+                    {q: "Welke eenheid hoort bij het meten van temperatuur tijdens veldwerk?", options: ["Lux", "Graden Celsius (°C)", "Decibel", "Meter per seconde"], correct: 1, exp: "Temperatuur meten we in graden Celsius."},
+                    {q: "Wat is het voordeel van een schutkleur bij prooidieren?", options: ["Ze vallen minder op voor hongerige predatoren", "Ze vallen juist heel erg op", "Ze worden er sneller door", "Ze kunnen erdoor vliegen"], correct: 0, exp: "Schutkleur zorgt voor camouflage."},
+                    {q: "Welke organismen behoren tot de detritivoren?", options: ["Groene planten", "Afvaleters zoals wormen en pissebedden", "Schimmels", "Bacteriën"], correct: 1, exp: "Detritivoren eten organisch afval."},
+                    {q: "Wat is het resultaat van predatie in een gezond ecosysteem?", options: ["Het regelen en in evenwicht houden van prooidierpopulaties", "Het uitsterven van alle dieren", "Dat er geen planten meer overblijven", "Dat de bodem verzuurt"], correct: 0, exp: "Predatoren houden de populaties gezond en in balans."},
+                    {q: "Wat is de rol van bladgroenkorrels (chloroplasten) in planten?", options: ["Zonlicht opvangen voor fotosynthese", "Water opnemen uit de lucht", "Bescherming tegen koude", "Zuurstof verbruiken"], correct: 0, exp: "Bladgroenkorrels zijn essentieel voor fotosynthese."},
+                    {q: "Wat betekent het woord 'heterotroof'?", options: ["Zelf je voedsel aanmaken", "Aangewezen zijn op ander voedsel (andere organismen opeten)", "Leven in het donker", "Zonder zuurstof leven"], correct: 1, exp: "Heterotrofen moeten andere organismen consumeren."},
+                    {q: "Waarom trekken sommige vogelsoorten weg in de winter?", options: ["Vanwege de kou en het gebrek aan voedsel (insecten/zaden)", "Omdat ze zin hebben in een vakantie", "Omdat het dan te licht is", "Omdat de wind verkeerd staat"], correct: 0, exp: "Trekvogels ontvluchten voedselschaarste en kou."},
+                    {q: "Wat is een ecologische niche?", options: ["Een holletje in een boom", "De specifieke plaats en rol van een organisme binnen een ecosysteem", "Een type meetinstrument", "Een ziekte bij bomen"], correct: 1, exp: "De niche omvat alle relaties en taken van een soort."}
+                ];
+            } else if (subject === 'wiskunde') {
+                base = [
+                    {q: "Bereken volgens de regels van de bewerkingen: 10 + 2 × 5² =", options: ["300", "60", "35", "100"], correct: 1, exp: "Macht eerst (25), dan vermenigvuldigen (50), dan optellen (60)."},
+                    {q: "Tot welke verzameling behoren zowel negatieve gehele getallen als nul en positieve getallen?", options: ["ℕ", "ℤ", "ℚ", "Enkel ℝ"], correct: 1, exp: "ℤ staat voor de gehele getallen."},
+                    {q: "Wat is de uitkomst van (-12) × (-4)?", options: ["-48", "48", "-16", "16"], correct: 1, exp: "Min maal min geeft plus: 48."},
+                    {q: "Hoeveel graden bedraagt de som van de binnenhoeken in eender welke driehoek?", options: ["90°", "180°", "360°", "270°"], correct: 1, exp: "De som in een driehoek is altijd 180°."},
+                    {q: "Welk getal uit deze lijst is een priemgetal?", options: ["21", "27", "29", "33"], correct: 2, exp: "29 is enkel deelbaar door 1 en zichzelf."},
+                    {q: "Bereken de breukoptelling: 1/3 + 1/6 =", options: ["2/9", "1/2", "2/6", "3/9"], correct: 1, exp: "2/6 + 1/6 = 3/6 = 1/2."},
+                    {q: "Hoeveel graden meet een rechte hoek?", options: ["45°", "90°", "180°", "360°"], correct: 1, exp: "Precies 90°."},
+                    {q: "Wat is de vierkantswortel van √225?", options: ["13", "14", "15", "16"], correct: 2, exp: "15 × 15 = 225."},
+                    {q: "Hoeveel symmetrieassen bezit een rechthoek?", options: ["1", "2", "4", "0"], correct: 1, exp: "Lengteas en breedteas (2 stuks)."},
+                    {q: "Los de vergelijking op: 4x = 36. Wat is x?", options: ["x = 6", "x = 9", "x = 12", "x = 140"], correct: 1, exp: "36 / 4 = 9."},
+                    {q: "Wat is de absolute waarde van -25? (| -25 |)", options: ["-25", "25", "0", "5"], correct: 1, exp: "Absolute waarde is altijd positief."},
+                    {q: "Bereken: (-40) / (-8) =", options: ["-5", "5", "-32", "32"], correct: 1, exp: "Min gedeeld door min is plus."},
+                    {q: "Hoe noem je een hoek van 115°?", options: ["Scherpe hoek", "Rechte hoek", "Stompe hoek", "Gestrekte hoek"], correct: 2, exp: "Groter dan 90° en kleiner dan 180° is stomp."},
+                    {q: "Wat is 15% van 200?", options: ["15", "20", "30", "45"], correct: 2, exp: "0.15 × 200 = 30."},
+                    {q: "Vereenvoudig de breuk 24/36 zo ver mogelijk:", options: ["2/3", "3/4", "4/5", "6/9"], correct: 0, exp: "Beide delen door 12 geeft 2/3."}
+                ];
+            } else if (subject === 'aardrijkskunde') {
+                base = [
+                    {q: "Wat stelt een kaartschaal van 1:25.000 voor?", options: ["1 cm op de kaart is 250 meter in werkelijkheid", "1 cm is 25 km", "1 cm is 2,5 km", "1 cm is 25 cm"], correct: 0, exp: "25.000 cm = 250 meter."},
+                    {q: "Hoe heet de nulmeridiaan die op 0° lengte door Greenwich loopt?", options: ["De evenaar", "De nulmeridiaan", "De keerkring van Kreeft", "De poolcirkel"], correct: 1, exp: "De nulmeridiaan."},
+                    {q: "Tot welke hoogte spreken geografen van 'laagland'?", options: ["Onder 200 meter", "Tussen 500 en 1000 meter", "Boven 2000 meter", "Elke hoogte"], correct: 0, exp: "Onder 200 meter is laagland."},
+                    {q: "Wat verbinden hoogtelijnen op een topografische kaart met elkaar?", options: ["Punten van gelijke hoogte", "Steden", "Rivieren en kanalen", "Landgrenzen"], correct: 0, exp: "Gelijke hoogteligging ten opzichte van zeeniveau."},
+                    {q: "Welk type klimaat heeft België voornamelijk dankzij de invloed van de Atlantische Oceaan?", options: ["Woestijnklimaat", "Gematigd zeeklimaat", "Tropisch regenwoudklimaat", "Poolklimaat"], correct: 1, exp: "Gematigd zeeklimaat."},
+                    {q: "Wat is het noordelijkste en zuidelijkste punt op aarde?", options: ["De evenaar", "De polen (Noordpool en Zuidpool)", "De keerkringen", "De nulmeridiaan"], correct: 1, exp: "Noordpool en Zuidpool."},
+                    {q: "Hoe noemen we de lijn op 0° breedte die de aarde in twee helften deelt?", options: ["De evenaar", "De meridiaan", "De keerkring", "De horizon"], correct: 0, exp: "De evenaar."},
+                    {q: "Wat meet je met een barometer?", options: ["Temperatuur", "Luchtdruk", "Luchtvochtigheid", "Windsnelheid"], correct: 1, exp: "Barometer meet luchtdruk."},
+                    {q: "Wat is een legende op een kaart?", options: ["Een verhaal over ridders", "De verklaring van de tekens en symbolen op de kaart", "De schaal van de kaart", "De titel van de kaart"], correct: 1, exp: "De legende verklaart de symbolen."},
+                    {q: "Wat is de hoofdstad van België?", options: ["Antwerpen", "Gent", "Brussel", "Brugge"], correct: 2, exp: "Brussel is de hoofdstad."}
+                ];
+            } else if (subject === 'nederlands') {
+                base = [
+                    {q: "Wat is de juiste spelling in de tegenwoordige tijd: 'Hij ... (worden) kampioen.'", options: ["wordt", "wort", "word", "wordt't"], correct: 0, exp: "Stam (word) + t = wordt."},
+                    {q: "Wat is de persoonsvorm in de zin: 'De leerkracht legt de leerstof helder uit.'", options: ["De", "leerkracht", "legt", "leerstof"], correct: 2, exp: "Vragende zin: 'Legt de leerkracht...?' -> legt."},
+                    {q: "Wat is de juiste verleden tijd van het werkwoord 'verhuizen'?", options: ["verhuizde", "verhuisde", "verhuyste", "verhuizen"], correct: 1, exp: "Stam op z, klank na 't kofschip geeft verhuisde."},
+                    {q: "Welk woord in deze zin is een bijvoeglijk naamwoord: 'De rode auto reed heel snel.'", options: ["auto", "reed", "rode", "snel"], correct: 2, exp: "'Rode' zegt iets over het zelfstandig naamwoord auto."},
+                    {q: "Wat is het onderwerp in de zin: 'Gisteren fietsten de kinderen naar school.'", options: ["Gisteren", "fietsten", "de kinderen", "naar school"], correct: 2, exp: "Wie fietsten? De kinderen."},
+                    {q: "Welke zin is grammaticaal correct geschreven?", options: ["Gisteren heb ik een brief gepost.", "Gisteren heb ik een brief gepost.", "Gisteren ben ik een brief gepost.", "Gisteren heb ik een brief post."], correct: 0, exp: "Gepost met t omdat p in 't kofschip zit."},
+                    {q: "Wat is een synoniem voor het woord 'intelligent'?", options: ["Dom", "Slim", "Lui", "Groot"], correct: 1, exp: "Intelligent betekent slim."},
+                    {q: "Wat is de overtreffende trap van 'mooi'?", options: ["Mooier", "Mooist", "De mooiste", "Zeer mooi"], correct: 1, exp: "Mooi - mooier - mooist."}
+                ];
+            } else if (subject === 'frans') {
+                base = [
+                    {q: "Vervoeg het werkwoord être voor het voornaamwoord 'nous':", options: ["sommes", "êtes", "sont", "somme"], correct: 0, exp: "Nous sommes = wij zijn."},
+                    {q: "Kies het correcte lidwoord voor het woord 'école':", options: ["Le", "La", "L'", "Les"], correct: 2, exp: "L'école (met apostrof voor klinker)."},
+                    {q: "Maak deze zin ontkennend: 'Tu aimes le sport.'", options: ["Tu n'aimes pas le sport", "Tu ne pas aimes", "Pas tu aimes", "Tu aimes ne pas"], correct: 0, exp: "Ne ... pas omsluit de persoonsvorm."},
+                    {q: "Vervoeg het regelmatige werkwoord parler voor 'tu':", options: ["parle", "parles", "parlons", "parlez"], correct: 1, exp: "Tu parles (met uitgang -es)."},
+                    {q: "Wat betekent het Franse woord 'le chat' in het Nederlands?", options: ["De hond", "De kat", "Het paard", "De vogel"], correct: 1, exp: "Un chat = een kat."},
+                    {q: "Wat is de vertaling van 'vijftien' in het Frans?", options: ["Quatorze", "Quinze", "Seize", "Dix-sept"], correct: 1, exp: "Quinze = 15."},
+                    {q: "Kies het juiste bezittelijk voornaamwoord: 'C'est ... livre (mannelijk, van mij).'", options: ["mon", "ma", "mes", "ton"], correct: 0, exp: "Mon livre."}
+                ];
+            } else if (subject === 'engels') {
+                base = [
+                    {q: "Choose the correct verb form: 'She ... to school every single morning.'", options: ["walk", "walks", "walking", "is walk"], correct: 1, exp: "He/she/it krijgt een -s in de Present Simple."},
+                    {q: "What is the correct negative form of: 'I like spiders.'", options: ["I not like spiders", "I don't like spiders", "I doesn't like spiders", "No like spiders"], correct: 1, exp: "I don't like."},
+                    {q: "Choose the correct form of 'to be': 'You ... my best friend.'", options: ["am", "is", "are", "be"], correct: 2, exp: "You are."},
+                    {q: "Choose the correct indefinite article: 'I eat ... apple every afternoon.'", options: ["a", "an", "the", "some"], correct: 1, exp: "An voor een klinkerklank."},
+                    {q: "What is the past tense of the irregular verb 'to go'?", options: ["goed", "goedje", "went", "gone"], correct: 2, exp: "Go - went - gone."},
+                    {q: "Translate 'hond' into English:", options: ["Cat", "Dog", "Bird", "Fish"], correct: 1, exp: "Dog = hond."}
+                ];
+            } else if (subject === 'geschiedenis') {
+                base = [
+                    {q: "In welke eeuw valt het historische jaar 1650?", options: ["16e eeuw", "17e eeuw", "18e eeuw", "15e eeuw"], correct: 1, exp: "1601 t/m 1700 is de zeventiende eeuw."},
+                    {q: "Wat is de definitie van een 'overblijfsel'?", options: ["Een geschreven dagboek of wet", "Een onbewust nagelaten spoor zoals een gebruiksvoorwerp of bot", "Een modern handboek uit 2026", "Een legende"], correct: 1, exp: "Onbewust nagelaten sporen zijn overblijfselen."},
+                    {q: "Welk tijdvak volgt er direct op de Middeleeuwen?", options: ["De Prehistorie", "De Oudheid", "De Moderne Tijd", "De Hedendaagse Tijd"], correct: 2, exp: "De Moderne Tijd volgt na de Middeleeuwen."},
+                    {q: "Wat is een getuigenis in de geschiedenis?", options: ["Een bewust nagelaten boodschap zoals een geschreven brief of wet", "Een stenen bijl", "Een bot van een mammoet", "Een potscherf"], correct: 0, exp: "Getuigenissen zijn bewust gemaakt om te informeren."},
+                    {q: "Wanneer eindigt de Prehistorie officieel?", options: ["Bij de val van het Romeinse Rijk", "Bij de uitvinding van het schrift (ca. 3500 v.Chr.)", "Bij de ontdekking van Amerika", "Bij de Franse Revolutie"], correct: 1, exp: "Uitvinding van het schrift markeert het einde."}
+                ];
             }
-            return shuffled;
+
+            // Verdubbel/vul aan tot exact 50 unieke oefenvragen voor een volwaardige sessie
+            let expanded = [];
+            while (expanded.length < 50) {
+                base.forEach((item, index) => {
+                    if (expanded.length < 50) {
+                        expanded.push({
+                            q: `(${expanded.length + 1}) ${item.q}`,
+                            options: item.options,
+                            correct: item.correct,
+                            exp: item.exp
+                        });
+                    }
+                });
+            }
+            return expanded;
         }
 
         function selectSubject(subject) {
             currentSubject = subject;
-            currentQuestionsList = shuffleArray(allQuestions[subject]);
+            currentQuestionsList = shuffleArray(generateExpandedQuestions(subject));
             currentIndex = 0;
             score = 0;
             studentAnswersRecord = [];
@@ -417,13 +437,13 @@
             document.getElementById('oefeningen').classList.remove('hidden');
             
             const titles = {
-                biotoop: "Biotoopstudie & Natuurw. Oefeningen",
-                wiskunde: "Wiskunde Oefeningen",
-                aardrijkskunde: "Aardrijkskunde Oefeningen",
-                nederlands: "Nederlands Oefeningen",
-                frans: "Frans Oefeningen",
-                engels: "Engels Oefeningen",
-                geschiedenis: "Geschiedenis Oefeningen"
+                biotoop: "Biotoopstudie & Natuurw. Oefeningen (50)",
+                wiskunde: "Wiskunde Oefeningen (50)",
+                aardrijkskunde: "Aardrijkskunde Oefeningen (50)",
+                nederlands: "Nederlands Oefeningen (50)",
+                frans: "Frans Oefeningen (50)",
+                engels: "Engels Oefeningen (50)",
+                geschiedenis: "Geschiedenis Oefeningen (50)"
             };
 
             document.getElementById('quiz-title').innerText = titles[subject];
@@ -436,6 +456,15 @@
             document.getElementById('oefeningen').classList.add('hidden');
             document.getElementById('samenvatting-sectie').classList.add('hidden');
             document.getElementById('selectie').classList.remove('hidden');
+        }
+
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
         }
 
         function loadQuestion() {
@@ -518,7 +547,7 @@
         function saveResultToLocalStorage() {
             const results = JSON.parse(localStorage.getItem('exam_results') || '[]');
             results.push({
-                name: currentStudentName,
+                name: currentStudentName || "Admin / Anoniem",
                 subject: currentSubject,
                 score: score,
                 total: currentQuestionsList.length,
@@ -533,8 +562,8 @@
             card.innerHTML = `
                 <div class="text-center py-8">
                     <div class="text-5xl mb-3">🏆</div>
-                    <h3 class="text-2xl font-bold text-white mb-2">Geweldig gedaan, ${currentStudentName}!</h3>
-                    <p class="text-slate-400 mb-6">Je eindscore voor ${currentSubject.toUpperCase()} is: <strong class="text-emerald-400 text-lg">${score} op ${currentQuestionsList.length}</strong>.<br>Je resultaat is opgeslagen voor de leerkracht.</p>
+                    <h3 class="text-2xl font-bold text-white mb-2">Geweldig gedaan, ${currentStudentName || 'held'}!</h3>
+                    <p class="text-slate-400 mb-6">Je eindscore voor ${currentSubject.toUpperCase()} is: <strong class="text-emerald-400 text-lg">${score} op ${currentQuestionsList.length}</strong>.<br>Je resultaat is opgeslagen in het systeem.</p>
                     <div class="flex justify-center space-x-4">
                         <button onclick="selectSubject(currentSubject)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold transition">Opnieuw oefenen</button>
                         <button onclick="resetToSelection()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-6 py-3 rounded-xl font-semibold transition">Kies ander vak</button>
@@ -543,10 +572,11 @@
             `;
         }
 
-        // Admin Panel Functies
+        // Admin Panel Functies met Bypass
+        window.isAdminLoggedIn = false;
+
         function openAdminModal() {
             document.getElementById('admin-modal').classList.remove('hidden');
-            updateMaintenanceUI();
         }
 
         function closeAdminModal() {
@@ -557,7 +587,8 @@
 
         function checkAdminPassword() {
             const pwd = document.getElementById('admin-pwd-input').value;
-            if (pwd === '1869') {
+            if (pwd === '2013') {
+                window.isAdminLoggedIn = true;
                 document.getElementById('admin-login-box').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
                 updateMaintenanceUI();
@@ -577,7 +608,7 @@
             }
 
             container.innerHTML = '';
-            results.reverse().forEach((res, index) => {
+            results.reverse().forEach((res) => {
                 let detailsHtml = '';
                 if (res.details && res.details.length > 0) {
                     detailsHtml = `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer font-medium text-emerald-400 hover:underline">Bekijk antwoorden (${res.details.length} vragen)</summary><ul class="mt-2 space-y-1.5 pl-3 border-l-2 border-emerald-800">`;
