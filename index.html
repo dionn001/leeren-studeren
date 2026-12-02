@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega ExamenTrainer 1A - December 2026 (Ultimate 2000+ Lines Edition)</title>
+    <title>Mega ExamenTrainer 1A - December 2026 (Pro Interactive Edition)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -35,6 +35,14 @@
         .glow-effect {
             box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
         }
+        .pulse-streak {
+            animation: pulseStreak 0.5s ease-in-out;
+        }
+        @keyframes pulseStreak {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); color: #34d399; }
+            100% { transform: scale(1); }
+        }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
@@ -47,8 +55,8 @@
             <div class="text-6xl mb-4">🛠️</div>
             <h2 class="text-2xl font-bold mb-2">Maintenance Mode Actief</h2>
             <p class="text-slate-400 text-sm mb-6">
-                De oefenomgeving is tijdelijk gesloten voor leerlingen wegens onderhoud of updates.
-                Ben jij de beheerder? Log dan hieronder in met het admin-wachtwoord om toch door te oefenen.
+                De oefenomgeving is tijdelijk gesloten voor leerlingen wegens onderhoud.
+                Ben jij de beheerder? Log dan hieronder in om toch door te oefenen.
             </p>
             <div class="space-y-3">
                 <button onclick="openAdminModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3.5 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-900/30">
@@ -71,7 +79,7 @@
                     <span class="text-lg font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent block leading-none">
                         Mega ExamenTrainer 1A
                     </span>
-                    <span class="text-[11px] text-slate-400">December 2026 • Ultimate 2000+ Edition</span>
+                    <span class="text-[11px] text-slate-400">December 2026 • Pro Interactive Edition</span>
                 </div>
             </div>
             <nav class="flex space-x-3 md:space-x-4 text-sm font-medium items-center">
@@ -97,7 +105,7 @@
             <div class="text-5xl mb-3">🚀</div>
             <h2 class="text-2xl font-bold text-white mb-2">Klaar voor je Examen?</h2>
             <p class="text-slate-400 text-sm mb-6">
-                Vul je voor- en achternaam in om je voortgang en scores op te slaan in het systeem:
+                Vul je voor- en achternaam in om je voortgang en scores op te slaan:
             </p>
             <input type="text" id="student-name-input" placeholder="Jouw volledige naam (bijv. Dion)" onkeydown="if(event.key==='Enter') startSession()" class="w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-2xl mb-4 focus:outline-none focus:border-emerald-500 text-sm text-white placeholder-slate-600 transition">
             <button onclick="startSession()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">
@@ -112,11 +120,11 @@
     <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-12 px-4 text-center border-b border-slate-800/60">
         <div class="max-w-3xl mx-auto">
             <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-800/50 px-3 py-1 rounded-full inline-block mb-3">
-                Officieel Examenprogramma 2026
+                Live Interactive Mode 2026
             </span>
             <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Kies je vak én specifieke les</h1>
             <p class="text-slate-400 text-sm md:text-base">
-                Oefen gericht per les of hoofdstuk, bekijk uitgebreide samenvattingen en train eindeloos met onbeperkte vragen.
+                Oefen gericht per les of hoofdstuk met ingebouwde timer en streak-systeem!
             </p>
         </div>
     </section>
@@ -129,7 +137,7 @@
         <!-- VAKKEN KIEZEN GRID -->
         <section id="selectie" class="bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl fade-in">
             <h2 class="text-xl font-bold text-white mb-2 text-center">Beschikbare Vakken & Modules:</h2>
-            <p class="text-xs text-slate-400 text-center mb-6">Elk vak bevat 4 diepgaande lessen met in totaal 40 unieke vragen en antwoorduitleg.</p>
+            <p class="text-xs text-slate-400 text-center mb-6">Elk vak bevat 4 diepgaande lessen met in totaal 40 unieke vragen.</p>
             
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 
@@ -258,10 +266,8 @@
                     ← Terug
                 </button>
             </div>
-            <p class="text-slate-400 text-sm mb-6">Selecteer welk hoofdstuk of welke les je wilt oefenen (10 vragen per les, of alle 40):</p>
-            <div id="lesson-buttons-container" class="space-y-3">
-                <!-- Dynamisch gevuld -->
-            </div>
+            <p class="text-slate-400 text-sm mb-6">Selecteer welk hoofdstuk of welke les je wilt oefenen:</p>
+            <div id="lesson-buttons-container" class="space-y-3"></div>
         </section>
 
         <!-- ================================================================= -->
@@ -271,12 +277,10 @@
             <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
                 <h2 id="summary-title" class="text-xl font-bold text-white">Samenvatting</h2>
                 <button onclick="closeSummary()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">
-                    ← Terug naar overzicht
+                    ← Terug
                 </button>
             </div>
-            <div id="summary-content" class="text-slate-300 space-y-6 text-sm md:text-base leading-relaxed">
-                <!-- Dynamische inhoud -->
-            </div>
+            <div id="summary-content" class="text-slate-300 space-y-6 text-sm md:text-base leading-relaxed"></div>
             <div class="mt-8 pt-6 border-t border-slate-800 text-center">
                 <button id="start-quiz-from-summary" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">
                     Kies een les om te oefenen 🚀
@@ -285,7 +289,7 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- QUIZ SECTIE                                                       -->
+        <!-- QUIZ SECTIE (MET LIVE TIMER & STREAK)                             -->
         <!-- ================================================================= -->
         <section id="oefeningen" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl hidden fade-in">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-slate-800 pb-4">
@@ -295,26 +299,27 @@
                 </div>
                 <div class="flex gap-2">
                     <button onclick="openLessonSelector(currentSubject)" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3.5 py-2 rounded-xl font-medium transition">
-                        Andere les kiezen
+                        Andere les
                     </button>
                     <button onclick="resetToSelection()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3.5 py-2 rounded-xl font-medium transition">
-                        Ander vak kiezen
+                        Hoofdmenu
                     </button>
                 </div>
             </div>
 
-            <!-- Voortgangsbalk -->
+            <!-- Voortgangsbalk & Timer -->
+            <div class="flex justify-between items-center text-xs text-slate-400 mb-2 font-medium">
+                <span id="question-counter">Vraag 1 van 10</span>
+                <span id="timer-display" class="text-emerald-400 font-bold">⏱️ 15s</span>
+            </div>
             <div class="w-full bg-slate-800 h-2 rounded-full mb-6 overflow-hidden">
                 <div id="progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
 
             <div id="quiz-card" class="bg-slate-950 p-6 md:p-8 rounded-2xl border border-slate-800">
                 <div class="flex justify-between items-center mb-4">
-                    <span id="question-counter" class="text-xs font-semibold text-slate-400">Vraag 1</span>
-                    <div class="flex items-center gap-2">
-                        <span id="round-tracker" class="text-xs font-semibold text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">Ronde 1</span>
-                        <span id="score-tracker" class="text-xs font-semibold text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-800">Score: 0</span>
-                    </div>
+                    <span id="streak-counter" class="text-xs font-semibold text-amber-400 bg-amber-950/60 px-3 py-1 rounded-full border border-amber-800/60">🔥 Streak: 0</span>
+                    <span id="score-tracker" class="text-xs font-semibold text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-800">Score: 0</span>
                 </div>
                 <h3 id="question-text" class="text-lg md:text-xl font-semibold text-white mb-6">Vraag...</h3>
                 <div id="options-container" class="space-y-3"></div>
@@ -353,10 +358,10 @@
                 <div class="bg-emerald-950/30 border border-emerald-800/50 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
                     <div>
                         <span class="font-bold text-emerald-300 text-sm block">✅ Ingelogd als Beheerder</span>
-                        <span class="text-xs text-slate-400">Je hebt volledige toegang tot alle vakken, zelfs tijdens onderhoud.</span>
+                        <span class="text-xs text-slate-400">Je hebt volledige toegang tot alle modules.</span>
                     </div>
                     <button onclick="closeAdminModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shrink-0">
-                        Ga direct oefenen →
+                        Sluiten →
                     </button>
                 </div>
 
@@ -375,18 +380,14 @@
     <!-- FOOTER                                                                -->
     <!-- ===================================================================== -->
     <footer class="bg-slate-950 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 Mega ExamenTrainer 1A • Ultimate 2000+ Edition.</p>
+        <p>© 2026 Mega ExamenTrainer 1A • Pro Interactive Edition.</p>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT LOGICA & 40 UNIEKE VRAGEN PER VAK (UITGEBREID)             -->
+    <!-- JAVASCRIPT LOGICA & INTERACTIEVE FUNCTIES                             -->
     <!-- ===================================================================== -->
     <script>
-        // =====================================================================
-        // ONDERHOUDSMODUS INSTELLEN: ZET OP true OM TE SLUITEN, false OM TE OPENEN
-        // =====================================================================
         const MAINTENANCE_MODE = false; 
-
         const FIREBASE_URL = "https://examentrainer-default-rtdb.europe-west1.firebasedatabase.app";
 
         let currentStudentName = "";
@@ -395,9 +396,12 @@
         let currentQuestionsList = [];
         let currentIndex = 0;
         let score = 0;
+        let streak = 0;
         let roundScore = 0;
         let roundCount = 1;
         let studentAnswersRecord = [];
+        let questionTimer = null;
+        let timeLeft = 15;
         window.isAdminLoggedIn = false;
 
         const lessonNames = {
@@ -445,35 +449,19 @@
             ]
         };
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderMaintenanceUI();
-        });
+        window.addEventListener('DOMContentLoaded', () => { renderMaintenanceUI(); });
 
         function renderMaintenanceUI() {
             const screen = document.getElementById('maintenance-screen');
             const adminBadge = document.getElementById('admin-badge');
-
-            if (window.isAdminLoggedIn) {
-                adminBadge.classList.remove('hidden');
-            }
-
-            if (MAINTENANCE_MODE === true) {
-                if (!window.isAdminLoggedIn) {
-                    screen.classList.remove('hidden');
-                } else {
-                    screen.classList.add('hidden');
-                }
-            } else {
-                screen.classList.add('hidden');
-            }
+            if (window.isAdminLoggedIn) adminBadge.classList.remove('hidden');
+            if (MAINTENANCE_MODE && !window.isAdminLoggedIn) screen.classList.remove('hidden');
+            else screen.classList.add('hidden');
         }
 
         function startSession() {
             const nameInput = document.getElementById('student-name-input').value.trim();
-            if (!nameInput) {
-                alert("Vul alstublieft je naam in om door te gaan!");
-                return;
-            }
+            if (!nameInput) { alert("Vul alstublieft je naam in om door te gaan!"); return; }
             currentStudentName = nameInput;
             const userDisplay = document.getElementById('user-display');
             userDisplay.innerText = `👤 ${currentStudentName}`;
@@ -517,63 +505,13 @@
         }
 
         const summaries = {
-            biotoop: `
-                <div class="space-y-4">
-                    <div class="bg-emerald-950/40 border border-emerald-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-emerald-400 mb-3">Biotoopstudie & Natuurwetenschappen</h3>
-                        <p class="mb-2"><strong>Biotische factoren:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p>
-                        <p class="mb-2"><strong>Abiotische factoren:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem, wind).</p>
-                        <p><strong>Voedselketen:</strong> Producenten (planten) → Consumenten (herbivoren, carnivoren, omnivoren) → Reducenten (bacteriën en schimmels).</p>
-                    </div>
-                </div>`,
-            wiskunde: `
-                <div class="space-y-4">
-                    <div class="bg-indigo-950/40 border border-indigo-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-indigo-400 mb-3">Wiskunde</h3>
-                        <p class="mb-2"><strong>Volgorde van bewerkingen:</strong> 1. Haakjes → 2. Machten en wortels → 3. Vermenigvuldigen en delen (van links naar rechts) → 4. Optellen en aftrekken.</p>
-                        <p><strong>Meetkunde:</strong> Som van hoeken in een driehoek = 180°. Oppervlakte rechthoek = lengte × breedte.</p>
-                    </div>
-                </div>`,
-            aardrijkskunde: `
-                <div class="space-y-4">
-                    <div class="bg-teal-950/40 border border-teal-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-teal-400 mb-3">Aardrijkskunde</h3>
-                        <p class="mb-2"><strong>Coördinaten:</strong> De evenaar (0° breedte) en de nulmeridiaan door Greenwich (0° lengte).</p>
-                        <p><strong>Schaal:</strong> 1:25.000 betekent dat 1 cm op de kaart gelijk is aan 25.000 cm (250 meter) in werkelijkheid.</p>
-                    </div>
-                </div>`,
-            nederlands: `
-                <div class="space-y-4">
-                    <div class="bg-amber-950/40 border border-amber-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-amber-400 mb-3">Nederlands</h3>
-                        <p class="mb-2"><strong>Werkwoordspelling:</strong> Tegenwoordige tijd: stam + t bij hij/zij/het. Verleden tijd: gebruik <em>'t kofschip (x)</em> op de stam van de infinitief.</p>
-                        <p><strong>Zinsontleding:</strong> Persoonsvorm vind je door de zin vragend te maken.</p>
-                    </div>
-                </div>`,
-            frans: `
-                <div class="space-y-4">
-                    <div class="bg-rose-950/40 border border-rose-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-rose-400 mb-3">Frans</h3>
-                        <p class="mb-2"><strong>Onregelmatige werkwoorden:</strong> <em>Être</em> (je suis, tu es, il est, nous sommes, vous êtes, ils sont) en <em>Avoir</em> (j'ai, tu as, il a, nous avons, vous avez, ils ont).</p>
-                        <p><strong>Ontkenning:</strong> <em>ne ... pas</em> rond de persoonsvorm (bijv. <em>Je ne parle pas</em>).</p>
-                    </div>
-                </div>`,
-            engels: `
-                <div class="space-y-4">
-                    <div class="bg-sky-950/40 border border-sky-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-sky-400 mb-3">Engels</h3>
-                        <p class="mb-2"><strong>Present Simple vs Continuous:</strong> Gewoontes = Present Simple (+s bij he/she/it). Nu bezig = Present Continuous (am/is/are + verb-ing).</p>
-                        <p><strong>Voorzetsels van tijd:</strong> <em>in</em> (maanden/jaren), <em>on</em> (dagen), <em>at</em> (kloktijden).</p>
-                    </div>
-                </div>`,
-            geschiedenis: `
-                <div class="space-y-4">
-                    <div class="bg-purple-950/40 border border-purple-800/60 p-6 rounded-2xl">
-                        <h3 class="text-xl font-bold text-purple-400 mb-3">Geschiedenis</h3>
-                        <p class="mb-2"><strong>Eeuwen berekenen:</strong> Neem de eerste twee cijfers van het jaartal en tel er 1 bij op (bijv. 1492 = 15e eeuw). Eindigt het op 00, dan tel je er niets bij op (800 = 8e eeuw).</p>
-                        <p><strong>Bronnen:</strong> Overblijfselen (onbewust) vs. Getuigenissen (bewuste boodschap).</p>
-                    </div>
-                </div>`
+            biotoop: `<div class="bg-emerald-950/40 border border-emerald-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-emerald-400 mb-3">Biotoopstudie & Natuurwetenschappen</h3><p class="mb-2"><strong>Biotische factoren:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p><p class="mb-2"><strong>Abiotische factoren:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem, wind).</p><p><strong>Voedselketen:</strong> Producenten → Consumenten → Reducenten.</p></div>`,
+            wiskunde: `<div class="bg-indigo-950/40 border border-indigo-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-indigo-400 mb-3">Wiskunde</h3><p class="mb-2"><strong>Volgorde:</strong> 1. Haakjes → 2. Machten/wortels → 3. Vermenigvuldigen/delen → 4. Optellen/aftrekken.</p><p><strong>Meetkunde:</strong> Driehoek = 180°.</p></div>`,
+            aardrijkskunde: `<div class="bg-teal-950/40 border border-teal-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-teal-400 mb-3">Aardrijkskunde</h3><p class="mb-2"><strong>Coördinaten:</strong> Evenaar (0°) en Nulmeridiaan (Greenwich).</p><p><strong>Schaal:</strong> 1:25.000 (1 cm = 250 meter).</p></div>`,
+            nederlands: `<div class="bg-amber-950/40 border border-amber-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-amber-400 mb-3">Nederlands</h3><p class="mb-2"><strong>Spelling:</strong> Gebruik <em>'t kofschip</em> voor de verleden tijd.</p></div>`,
+            frans: `<div class="bg-rose-950/40 border border-rose-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-rose-400 mb-3">Frans</h3><p class="mb-2"><strong>Hulpwerkwoorden:</strong> Être (zijn) en Avoir (hebben).</p></div>`,
+            engels: `<div class="bg-sky-950/40 border border-sky-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-sky-400 mb-3">Engels</h3><p class="mb-2"><strong>Tijden:</strong> Present Simple (gewoontes) vs Present Continuous (nu).</p></div>`,
+            geschiedenis: `<div class="bg-purple-950/40 border border-purple-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-purple-400 mb-3">Geschiedenis</h3><p class="mb-2"><strong>Eeuwen:</strong> Jaartal 1492 = 15e eeuw.</p></div>`
         };
 
         const questionDatabase = {
@@ -588,7 +526,6 @@
                 {q: "Wat is biodiversiteit?", options: ["De variatie aan leven in de natuur", "Alleen het aantal bomen", "De hoeveelheid regen", "De windsnelheid"], correct: 0, exp: "Biodiversiteit omvat alle soorten planten, dieren en ecosystemen."},
                 {q: "Wat is een herbivoor?", options: ["Vleeseter", "Planteneter", "Alleseter", "Afvaleter"], correct: 1, exp: "Herbivoren eten uitsluitend plantaardig materiaal."},
                 {q: "Waarmee meet je de luchtvochtigheid?", options: ["Hygrometer", "Barometer", "Thermometer", "Anemometer"], correct: 0, exp: "Een hygrometer meet de relatieve luchtvochtigheid."},
-                
                 {q: "Wat is het begin van elke voedselketen op het land?", options: ["Een roofdier", "Een groene plant (producent)", "Een bacterie", "Een insect"], correct: 1, exp: "Groene planten leggen zonne-energie vast."},
                 {q: "Hoe noem je een dier dat zowel planten als dieren eet?", options: ["Herbivoor", "Carnivoor", "Omnivoor", "Detritivoor"], correct: 2, exp: "Een omnivoor (alleseter) eet zowel plantaardig als dierlijk voedsel."},
                 {q: "Wat is een carnivoor?", options: ["Planteneter", "Vleeseter", "Schimmel", "Producent"], correct: 1, exp: "Carnivoren eten andere dieren."},
@@ -598,8 +535,7 @@
                 {q: "Welke bodemdieren helpen bij het verteren van dode bladeren?", options: ["Regenwormen en pissebedden", "Mollen en konijnen", "Kikkers en padden", "Vogels en vleermuizen"], correct: 0, exp: "Afvaleters (detritivoren) verkleinen dood organisch materiaal."},
                 {q: "Hoe noem je een groep organismen van dezelfde soort in een bepaald gebied?", options: ["Biotoop", "Populatie", "Ecosysteem", "Voedselweb"], correct: 1, exp: "Alle eekhoorns in één bos vormen samen een populatie."},
                 {q: "Wat is humus in de bodem?", options: ["Fijn zand", "Donkere, vruchtbare laag van verteerde planten- en dierenresten", "Kleine steentjes", "Grondwater"], correct: 1, exp: "Humus houdt water en voedingsstoffen goed vast."},
-                {q: "Welk symbool gebruiken we om een voedselrelatie aan te geven?", options: ["Een gelijkteken (=)", "Een pijl (→) van gegeten organisme naar eter", "Een kruisje (×)", "Een stippellijn"], correct: 1, exp: "De pijl geeft de energiestroom weer (bijv. gras → konijn)."},
-                
+                {q: "Welk symbool gebruiken we om een voedselrelatie aan te geven?", options: ["Een gelijkteken (=)", "Een pijl (→) van gegeten organisme naar eter", "Een kruisje (×)", "Een stippellijn"], correct: 1, exp: "De pijl geeft de energiestroom weer."},
                 {q: "Welk gas nemen planten op uit de lucht voor fotosynthese?", options: ["Zuurstof", "Koolstofdioxide (CO2)", "Stikstof", "Helium"], correct: 1, exp: "Planten zetten CO2 en water met zonlicht om in glucose en zuurstof."},
                 {q: "Welk gas geven planten af bij fotosynthese?", options: ["Koolstofdioxide", "Zuurstof (O2)", "Methaan", "Koolmonoxide"], correct: 1, exp: "Zuurstof is het bijproduct van fotosynthese."},
                 {q: "Hoe heet de groene kleurstof in bladeren?", options: ["Hemoglobine", "Bladgroen (chlorofyl)", "Melanine", "Caroteen"], correct: 1, exp: "Chlorofyl vangt zonlicht op."},
@@ -610,16 +546,15 @@
                 {q: "Welke laag in het bos vangt het meeste zonlicht op?", options: ["Moslaag", "Kruidlaag", "Struiklaag", "Boomlaag"], correct: 3, exp: "De kruinen van de bomen vormen de hoogste laag."},
                 {q: "Wat zijn voorjaarsbloeiers zoals het bosanemoontje?", options: ["Planten die bloeien voordat bomen bladeren krijgen", "Planten die alleen in de winter groeien", "Planten zonder wortels", "Giftige paddenstoelen"], correct: 0, exp: "Ze profiteren van het zonlicht in het vroege voorjaar."},
                 {q: "Welke van deze is een abiotische factor in een vijver?", options: ["Waterpest", "Zuurstofgehalte van het water", "Kikkervisjes", "Kroos"], correct: 1, exp: "Opgeloste zuurstof is een chemische, niet-levende factor."},
-                
                 {q: "Waarom trekt de boerenzwaluw in de herfst naar het zuiden?", options: ["Omdat hij niet tegen koude nachten kan", "Omdat er in de winter hier geen vliegende insecten zijn", "Om te overwinteren in het water", "Omdat hij bang is voor sneeuw"], correct: 1, exp: "Voedselgebrek is de belangrijkste reden voor vogeltrek."},
                 {q: "Wat is een winterslaap?", options: ["De hele winter wakker blijven en meer eten", "Lichaamstemperatuur en hartslag sterk verlagen om energie te sparen", "Naar Afrika vliegen", "Alleen overdag slapen"], correct: 1, exp: "Egels en vleermuizen houden een echte winterslaap."},
-                {q: "Hoe noem je een dier dat in de winter af en toe wakker wordt om te eten (zoals een eekhoorn)?", options: ["Winterslaap", "Winterrust", "Zomerrust", "Trekgedrag"], correct: 1, exp: "Bij winterrust daalt de lichaamstemperatuur nauwelijks."},
+                {q: "Hoe noem je een dier dat in de winter af en toe wakker wordt om te eten?", options: ["Winterslaap", "Winterrust", "Zomerrust", "Trekgedrag"], correct: 1, exp: "Bij winterrust daalt de lichaamstemperatuur nauwelijks."},
                 {q: "Welke aanpassing heeft een mol voor het leven onder de grond?", options: ["Grote oren en scherpe ogen", "Graafpoten en een fluweelachtige vacht", "Zwemvliezen", "Lange achterpoten om te springen"], correct: 1, exp: "Brede voorpoten met klauwen zijn ideaal om gangen te graven."},
                 {q: "Wat is camouflage?", options: ["Een dier dat heel hard kan rennen", "Een schutkleur of vorm waardoor een dier niet opvalt", "Een winterslaap houden", "Giftige stekels hebben"], correct: 1, exp: "Camouflage beschermt prooidieren en helpt roofdieren bij het jagen."},
                 {q: "Wat is mimicry?", options: ["Een ongevaarlijk dier dat lijkt op een gevaarlijk dier", "Een dier dat van kleur verandert in de winter", "Een dier dat in groepen leeft", "Een plant die vliegen eet"], correct: 0, exp: "Bijvoorbeeld een zweefvlieg die op een wesp lijkt."},
                 {q: "Welke invloed heeft de mens positief op een biotoop?", options: ["Bossen kappen voor snelwegen", "Natuurreservaten aanleggen en ecoducten bouwen", "Plastic in zee gooien", "Overbemesting van akkers"], correct: 1, exp: "Ecoducten verbinden versnipperde natuurgebieden."},
-                {q: "Wat is een exoot?", options: ["Een diersoort die hier al duizenden jaren leeft", "Een soort die door de mens in een nieuw gebied is terechtgekomen", "Een uitgestorven dinosaurus", "Een huisdier"], correct: 1, exp: "Bijvoorbeeld de halsbandparkiet of Amerikaanse rivierkreeft."},
-                {q: "Wat meet een barometer?", options: ["Windsnelheid", "Luchtdruk", "Neerslag", "Lichtsterkte"], correct: 1, exp: "Luchtdruk wordt uitgedrukt in hectopascal (hPa)."},
+                {q: "Wat is een exoot?", options: ["Een diersoort die hier al duizenden jaren leeft", "Een soort die door de mens in een nieuw gebied is terechtgekomen", "Een uitgestorven dinosaurus", "Een huisdier"], correct: 1, exp: "Bijvoorbeeld de halsbandparkiet."},
+                {q: "What meet een barometer?", options: ["Windsnelheid", "Luchtdruk", "Neerslag", "Lichtsterkte"], correct: 1, exp: "Luchtdruk wordt uitgedrukt in hectopascal (hPa)."},
                 {q: "Wat is een ecosysteem?", options: ["Alleen de dieren in een bos", "De biotoop en de levensgemeenschap samen", "Alleen de bodemsoort", "Een weersvoorspelling"], correct: 1, exp: "Ecosysteem = niet-levende omgeving + alle levende organismen."}
             ],
             wiskunde: [
@@ -627,270 +562,252 @@
                 {q: "Hoeveel is 3 tot de macht 3 (3³)?", options: ["9", "27", "12", "18"], correct: 1, exp: "3 × 3 × 3 = 27."},
                 {q: "Hoeveel is -5 × -6?", options: ["-30", "30", "-11", "11"], correct: 1, exp: "Negatief maal negatief is positief: 30."},
                 {q: "Hoeveel is -8 + 12?", options: ["-4", "4", "20", "-20"], correct: 1, exp: "-8 + 12 = 4."},
-                {q: "Wat is de uitkomst van: (6 + 4) × 3 - 5?", options: ["13", "25", "30", "15"], correct: 1, exp: "Eerst haakjes: 10 × 3 - 5 = 30 - 5 = 25."},
+                {q: "Wat is de uitkomst van: (6 + 4) × 3 - 5?", options: ["13", "25", "30", "15"], correct: 1, exp: "Eerst haakjes: 10 × 3 - 5 = 25."},
                 {q: "Hoeveel is -12 - 7?", options: ["-5", "-19", "19", "5"], correct: 1, exp: "Je gaat vanaf -12 nog 7 verder omlaag: -19."},
-                {q: "Hoeveel is 2⁴ (2 tot de 4e macht)?", options: ["8", "16", "6", "32"], correct: 1, exp: "2 × 2 × 2 × 2 = 16."},
+                {q: "Hoeveel is 2⁴?", options: ["8", "16", "6", "32"], correct: 1, exp: "2 × 2 × 2 × 2 = 16."},
                 {q: "Wat is de wortel van 144 (√144)?", options: ["11", "12", "14", "16"], correct: 1, exp: "12 × 12 = 144."},
-                {q: "Wat is 5⁰ (5 tot de macht 0)?", options: ["0", "1", "5", "50"], correct: 1, exp: "Elk getal (behalve 0) tot de macht 0 is gelijk aan 1."},
+                {q: "Wat is 5⁰?", options: ["0", "1", "5", "50"], correct: 1, exp: "Elk getal tot de macht 0 is gelijk aan 1."},
                 {q: "Bereken: 24 ÷ (2 + 4) × 2", options: ["2", "8", "16", "4"], correct: 1, exp: "24 ÷ 6 × 2 = 4 × 2 = 8."},
-                
                 {q: "Wat is 3/4 geschreven als percentage?", options: ["70%", "75%", "80%", "65%"], correct: 1, exp: "3 ÷ 4 = 0,75 = 75%."},
                 {q: "Wat is 15% van 200?", options: ["20", "25", "30", "35"], correct: 2, exp: "10% is 20, 5% is 10, samen 30."},
-                {q: "Vereenvoudig de breuk 16/24:", options: ["3/4", "2/3", "4/5", "5/8"], correct: 1, exp: "Deel teller en noemer door 8: 16÷8 / 24÷8 = 2/3."},
-                {q: "Wat is 2/5 + 1/5?", options: ["3/10", "3/5", "2/25", "1/5"], correct: 1, exp: "Gelijknamige breuken: tel de tellers op (2+1)/5 = 3/5."},
-                {q: "Wat is 1/2 + 1/4?", options: ["2/6", "3/4", "2/4", "1/8"], correct: 1, exp: "1/2 = 2/4. Dus 2/4 + 1/4 = 3/4."},
-                {q: "Wat is 20% van 150?", options: ["15", "30", "25", "20"], correct: 1, exp: "10% is 15, dus 20% is 30."},
-                {q: "Hoeveel is 0,4 × 0,3?", options: ["1,2", "0,12", "0,012", "0,7"], correct: 1, exp: "4 × 3 = 12, met 2 cijfers achter de komma: 0,12."},
-                {q: "Welke breuk is het grootst?", options: ["1/3", "2/5", "1/4", "3/10"], correct: 1, exp: "2/5 = 0,40; 1/3 = 0,33; 3/10 = 0,30; 1/4 = 0,25."},
-                {q: "Een broek van € 60 krijgt 25% korting. Wat kost de broek nu?", options: ["€ 35", "€ 45", "€ 40", "€ 50"], correct: 1, exp: "25% van 60 = 15 euro korting. 60 - 15 = € 45."},
+                {q: "Vereenvoudig de breuk 16/24:", options: ["3/4", "2/3", "4/5", "5/8"], correct: 1, exp: "Deel door 8: 2/3."},
+                {q: "Wat is 2/5 + 1/5?", options: ["3/10", "3/5", "2/25", "1/5"], correct: 1, exp: "Tel de tellers op: 3/5."},
+                {q: "Wat is 1/2 + 1/4?", options: ["2/6", "3/4", "2/4", "1/8"], correct: 1, exp: "2/4 + 1/4 = 3/4."},
+                {q: "Wat is 20% van 150?", options: ["15", "30", "25", "20"], correct: 1, exp: "30."},
+                {q: "Hoeveel is 0,4 × 0,3?", options: ["1,2", "0,12", "0,012", "0,7"], correct: 1, exp: "0,12."},
+                {q: "Welke breuk is het grootst?", options: ["1/3", "2/5", "1/4", "3/10"], correct: 1, exp: "2/5 = 0,40."},
+                {q: "Een broek van € 60 krijgt 25% korting. Wat kost deze nu?", options: ["€ 35", "€ 45", "€ 40", "€ 50"], correct: 1, exp: "60 - 15 = € 45."},
                 {q: "Welk getal is een priemgetal?", options: ["9", "15", "17", "21"], correct: 2, exp: "17 is alleen deelbaar door 1 en zichzelf."},
-                
-                {q: "Los op: 2x + 5 = 13. Wat is x?", options: ["x = 3", "x = 4", "x = 5", "x = 6"], correct: 1, exp: "2x = 13 - 5 = 8, dus x = 4."},
+                {q: "Los op: 2x + 5 = 13. Wat is x?", options: ["x = 3", "x = 4", "x = 5", "x = 6"], correct: 1, exp: "2x = 8, dus x = 4."},
                 {q: "Los op: 3x - 4 = 11. Wat is x?", options: ["x = 3", "x = 5", "x = 7", "x = 4"], correct: 1, exp: "3x = 15, dus x = 5."},
                 {q: "Wat is de waarde van x in: x / 4 = 7?", options: ["x = 11", "x = 28", "x = 3", "x = 1,75"], correct: 1, exp: "x = 7 × 4 = 28."},
-                {q: "Wat is het gemiddelde van de getallen 6, 8, 10 en 12?", options: ["8", "9", "10", "8,5"], correct: 1, exp: "(6 + 8 + 10 + 12) ÷ 4 = 36 ÷ 4 = 9."},
-                {q: "Hoeveel is -36 ÷ 4?", options: ["9", "-9", "-8", "8"], correct: 1, exp: "Negatief gedeeld door positief is negatief: -9."},
-                {q: "Hoeveel meter is 2,5 kilometer?", options: ["250 m", "2500 m", "25.000 m", "25 m"], correct: 1, exp: "1 km = 1000 m, dus 2,5 × 1000 = 2500 m."},
-                {q: "Hoeveel liter is 3500 ml?", options: ["0,35 L", "3,5 L", "35 L", "350 L"], correct: 1, exp: "1000 ml = 1 liter, dus 3500 ÷ 1000 = 3,5 L."},
-                {q: "Wat is de grootst gemene deler (GGD) van 18 en 24?", options: ["3", "6", "12", "2"], correct: 1, exp: "6 is het grootste getal waardoor je zowel 18 als 24 kunt delen."},
-                {q: "Wat is het kleinst gemeen veelvoud (KGV) van 4 en 6?", options: ["24", "12", "8", "18"], correct: 1, exp: "Veelvouden van 4: 4, 8, 12. Veelvouden van 6: 6, 12."},
-                {q: "Hoeveel minuten zijn 2,25 uur?", options: ["125 min", "135 min", "145 min", "225 min"], correct: 1, exp: "2 uur = 120 min + 0,25 uur (15 min) = 135 minuten."},
-                
-                {q: "Wat is de oppervlakte van een rechthoek met lengte 8 cm en breedte 5 cm?", options: ["26 cm²", "40 cm²", "13 cm²", "20 cm²"], correct: 1, exp: "Oppervlakte = lengte × breedte = 8 × 5 = 40 cm²."},
-                {q: "Wat is de som van de hoeken in een driehoek?", options: ["90°", "180°", "360°", "270°"], correct: 1, exp: "De binnenhoeken van een driehoek zijn samen altijd 180°."},
-                {q: "Wat is de omtrek van een vierkant met zijde 7 cm?", options: ["49 cm", "28 cm", "14 cm", "21 cm"], correct: 1, exp: "Omtrek = 4 × zijde = 4 × 7 = 28 cm."},
-                {q: "Hoeveel graden is een rechte hoek?", options: ["45°", "90°", "180°", "360°"], correct: 1, exp: "Een rechte hoek is altijd 90°."},
-                {q: "Wat is de som van de hoeken in een vierhoek?", options: ["180°", "270°", "360°", "90°"], correct: 2, exp: "Een vierhoek bestaat uit twee driehoeken: 2 × 180° = 360°."},
-                {q: "Wat is de oppervlakte van een driehoek met basis 10 cm en hoogte 6 cm?", options: ["60 cm²", "30 cm²", "16 cm²", "20 cm²"], correct: 1, exp: "Oppervlakte driehoek = (basis × hoogte) ÷ 2 = (10 × 6) ÷ 2 = 30 cm²."},
+                {q: "Wat is het gemiddelde van 6, 8, 10 en 12?", options: ["8", "9", "10", "8,5"], correct: 1, exp: "36 ÷ 4 = 9."},
+                {q: "Hoeveel is -36 ÷ 4?", options: ["9", "-9", "-8", "8"], correct: 1, exp: "-9."},
+                {q: "Hoeveel meter is 2,5 kilometer?", options: ["250 m", "2500 m", "25.000 m", "25 m"], correct: 1, exp: "2500 m."},
+                {q: "Hoeveel liter is 3500 ml?", options: ["0,35 L", "3,5 L", "35 L", "350 L"], correct: 1, exp: "3,5 L."},
+                {q: "Wat is de GGD van 18 en 24?", options: ["3", "6", "12", "2"], correct: 1, exp: "6."},
+                {q: "Wat is het KGV van 4 en 6?", options: ["24", "12", "8", "18"], correct: 1, exp: "12."},
+                {q: "Hoeveel minuten zijn 2,25 uur?", options: ["125 min", "135 min", "145 min", "225 min"], correct: 1, exp: "120 + 15 = 135 min."},
+                {q: "Oppervlakte rechthoek met lengte 8 en breedte 5?", options: ["26 cm²", "40 cm²", "13 cm²", "20 cm²"], correct: 1, exp: "8 × 5 = 40 cm²."},
+                {q: "Som van hoeken in een driehoek?", options: ["90°", "180°", "360°", "270°"], correct: 1, exp: "Altijd 180°."},
+                {q: "Omtrek vierkant met zijde 7 cm?", options: ["49 cm", "28 cm", "14 cm", "21 cm"], correct: 1, exp: "4 × 7 = 28 cm."},
+                {q: "Hoeveel graden is een rechte hoek?", options: ["45°", "90°", "180°", "360°"], correct: 1, exp: "90°."},
+                {q: "Som van hoeken in een vierhoek?", options: ["180°", "270°", "360°", "90°"], correct: 2, exp: "360°."},
+                {q: "Oppervlakte driehoek (basis 10, hoogte 6)?", options: ["60 cm²", "30 cm²", "16 cm²", "20 cm²"], correct: 1, exp: "(10 × 6) ÷ 2 = 30 cm²."},
                 {q: "Hoeveel is √81 + √16?", options: ["97", "13", "15", "11"], correct: 1, exp: "9 + 4 = 13."},
-                {q: "Wat is een stompe hoek?", options: ["Kleiner dan 90°", "Tussen 90° en 180°", "Precies 180°", "Groter dan 180°"], correct: 1, exp: "Een stompe hoek ligt tussen 90° en 180°."},
-                {q: "Bereken: 3 + 2 × 5²", options: ["125", "53", "103", "28"], correct: 1, exp: "Eerst macht: 5² = 25. Dan 2 × 25 = 50. Dan 3 + 50 = 53."},
-                {q: "Wat is de omtrek van een cirkel met diameter 10 cm (π ≈ 3,14)?", options: ["31,4 cm", "78,5 cm", "15,7 cm", "62,8 cm"], correct: 0, exp: "Omtrek = diameter × π = 10 × 3,14 = 31,4 cm."}
+                {q: "Wat is een stompe hoek?", options: ["Kleiner dan 90°", "Tussen 90° en 180°", "Precies 180°", "Groter dan 180°"], correct: 1, exp: "Tussen 90° en 180°."},
+                {q: "Bereken: 3 + 2 × 5²", options: ["125", "53", "103", "28"], correct: 1, exp: "3 + 2 × 25 = 53."},
+                {q: "Omtrek cirkel met diameter 10 cm (π ≈ 3,14)?", options: ["31,4 cm", "78,5 cm", "15,7 cm", "62,8 cm"], correct: 0, exp: "10 × 3,14 = 31,4 cm."}
             ],
             aardrijkskunde: [
-                {q: "Hoe heet de hoofdbreedtecirkel op 0 graden?", options: ["Nulmeridiaan", "Evenaar", "Kreeftskeerkring", "Steenbokskeerkring"], correct: 1, exp: "De evenaar verdeelt de aarde in het noordelijk en zuidelijk halfrond."},
-                {q: "Wat betekent een schaal van 1:25.000 op een kaart?", options: ["1 cm = 25 km", "1 cm = 250 m", "1 cm = 2,5 km", "1 cm = 25 m"], correct: 1, exp: "25.000 cm = 250 meter."},
-                {q: "Door welke stad loopt de nulmeridiaan?", options: ["Parijs", "Londen (Greenwich)", "Brussel", "New York"], correct: 1, exp: "De nulmeridiaan loopt door het observatorium van Greenwich in Londen."},
-                {q: "Op welk halfrond ligt België?", options: ["Noordelijk en Oostelijk halfrond", "Zuidelijk en Westelijk halfrond", "Noordelijk en Westelijk halfrond", "Zuidelijk en Oostelijk halfrond"], correct: 0, exp: "België ligt ten noorden van de evenaar en ten oosten van de nulmeridiaan."},
-                {q: "Wat is de afstand in werkelijkheid als 4 cm op een kaart met schaal 1:50.000 wordt gemeten?", options: ["200 meter", "2 kilometer", "20 kilometer", "500 meter"], correct: 1, exp: "4 × 50.000 cm = 200.000 cm = 2000 m = 2 km."},
-                {q: "Wat geeft de legenda op een kaart aan?", options: ["De schaal van de kaart", "De betekenis van de kleuren en symbolen", "De windrichting", "De datum van de kaart"], correct: 1, exp: "De legenda verklaart alle tekens op de kaart."},
-                {q: "Wat is de lengtegraad?", options: ["De afstand ten noorden of zuiden van de evenaar", "De afstand ten oosten of westen van de nulmeridiaan", "De hoogte boven zeeniveau", "De diepte van de oceaan"], correct: 1, exp: "Lengtegraden lopen van pool tot pool (Oosterlengte en Westerlengte)."},
-                {q: "Wat is een overzichtskaart?", options: ["Een kaart van één enkele straat", "Een kaart van een groot gebied (zoals een land of werelddeel) met weinig details", "Een kaart met alleen fietspaden", "Een weerkaart"], correct: 1, exp: "Overzichtskaarten hebben een kleine schaal (bijv. 1:10.000.000)."},
-                {q: "Wat betekent een grote schaal (bijv. 1:5.000)?", options: ["Je ziet de hele wereld", "Je ziet een klein gebied met heel veel details (zoals een stadsplan)", "De kaart is heel groot op papier", "Er staan geen gebouwen op"], correct: 1, exp: "Bij een grote schaal is er weinig verkleind, dus zie je veel details."},
-                {q: "Welke lijn ligt op 23,5° Noorderbreedte?", options: ["Evenaar", "Kreeftskeerkring", "Steenbokskeerkring", "Noordpoolcirkel"], correct: 1, exp: "Op 21 juni staat de zon loodrecht boven de Kreeftskeerkring."},
-                
-                {q: "Wat verbinden hoogtelijnen op een kaart?", options: ["Plaatsen met dezelfde temperatuur", "Punten met gelijke hoogte", "Plaatsen met evenveel regen", "De kortste zeeroutes"], correct: 1, exp: "Hoogtelijnen geven het reliëf aan."},
-                {q: "Hoe herken je een steile helling op een hoogtekaart?", options: ["De hoogtelijnen liggen ver uit elkaar", "De hoogtelijnen liggen heel dicht bij elkaar", "De kaart is blauw gekleurd", "Er staan geen lijnen"], correct: 1, exp: "Dicht bij elkaar liggende hoogtelijnen betekenen een snelle stijging."},
-                {q: "Wat is het hoogste punt van België?", options: ["Kluisberg", "Signaal van Botrange", "Kemmelberg", "Mont Blanc"], correct: 1, exp: "Het Signaal van Botrange in de Hoge Venen is 694 meter hoog."},
-                {q: "Wat gebeurt er met de temperatuur als je hoger de bergen ingaat?", options: ["Het wordt warmer", "Het wordt kouder (ongeveer 0,6°C per 100 meter)", "De temperatuur blijft gelijk", "Het regent nooit meer"], correct: 1, exp: "Hoe hoger je komt, hoe ijler en kouder de lucht wordt."},
-                {q: "Wat is erosie?", options: ["Het opbouwen van bergen", "Het afslijten van gesteente en bodem door water, wind en ijs", "Het planten van bomen", "Het bevriezen van meren"], correct: 1, exp: "Rivieren en gletsjers slijten dalen uit door erosie."},
-                {q: "Hoe heet het gebergte op de grens tussen Frankrijk en Spanje?", options: ["De Alpen", "De Pyreneeën", "De Ardennen", "De Oeral"], correct: 1, exp: "De Pyreneeën vormen de natuurlijke grens tussen Frankrijk en Spanje."},
-                {q: "Wat is een geiser?", options: ["Een warme bron die op gezette tijden heet water en stoom omhoog spuit", "Een grote gletsjer", "Een diepe zeetrog", "Een zandstorm"], correct: 0, exp: "Geisers komen voor in vulkanische gebieden zoals IJsland."},
-                {q: "Wat is een schiereiland?", options: ["Een eiland dat helemaal los ligt in zee", "Een stuk land dat aan drie kanten door water is omgeven", "Een meer in een bos", "Een bergketen"], correct: 1, exp: "Bijvoorbeeld Italië of Spanje/Portugal (Iberisch Schiereiland)."},
-                {q: "Wat is een polder?", options: ["Een hooggebergte", "Een laaggelegen gebied omringd door dijken waar het waterpeil geregeld wordt", "Een droge vlakte in Afrika", "Een vulkanisch eiland"], correct: 1, exp: "Polders zijn drooggelegde of ingedijkte gebieden."},
-                {q: "Wat is het verschil tussen weer en klimaat?", options: ["Weer is op één moment/plaats, klimaat is het gemiddelde over 30 jaar", "Klimaat verandert elk uur", "Er is geen verschil", "Weer gaat alleen over regen"], correct: 0, exp: "Het weer verandert dagelijks; het klimaat is het langjarig gemiddelde."},
-                
-                {q: "Welke windrichting zit er precies tussen Noord en Oost?", options: ["Zuidoost", "Noordoost", "Noordwest", "Zuidwest"], correct: 1, exp: "Noordoost ligt tussen noord en oost."},
-                {q: "Welk klimaat heerst er in België en Nederland?", options: ["Landklimaat", "Gematigd zeeklimaat", "Toendraklimaat", "Middellands Zeeklimaat"], correct: 1, exp: "Door de Noordzee hebben we zachte winters en koele zomers."},
-                {q: "Hoe noemen we langdurige weersomstandigheden in een groot gebied over 30 jaar?", options: ["Weer", "Klimaat", "Seizoen", "Temperatuur"], correct: 1, exp: "Het klimaat is het gemiddelde weer over een periode van minstens 30 jaar."},
-                {q: "Welke windrichting komt overeen met 180 graden op een kompas?", options: ["Noord", "Oost", "Zuid", "West"], correct: 2, exp: "Noord = 0°, Oost = 90°, Zuid = 180°, West = 270°."},
-                {q: "Welke windrichting ligt tegenover Noordwest?", options: ["Noordoost", "Zuidoost", "Zuidwest", "Zuid"], correct: 1, exp: "Noord tegenover Zuid, West tegenover Oost -> Zuidoost."},
-                {q: "Waarom is het rond de evenaar het hele jaar warm?", options: ["Omdat daar veel vulkanen zijn", "Omdat de zonnestralen daar het hele jaar bijna loodrecht invallen", "Omdat er geen wind waait", "Omdat de aarde daar dichter bij de maan staat"], correct: 1, exp: "Loodrechte zonnestralen verwarmen een kleiner oppervlak veel sterker."},
-                {q: "Welke zee ligt ten noorden van België?", options: ["Middellandse Zee", "Oostzee", "Noordzee", "Zwarte Zee"], correct: 2, exp: "De Belgische kust ligt aan de Noordzee."},
-                {q: "Wat zijn fossiele brandstoffen?", options: ["Zonne- en windenergie", "Aardolie, aardgas en steenkool", "Hout en stro", "Waterkracht"], correct: 1, exp: "Fossiele brandstoffen zijn miljoenen jaren geleden ontstaan uit resten van planten en dieren."},
-                {q: "Wat is een estuarium?", options: ["Een droge rivierbedding", "Een trechtervormige monding van een rivier in zee", "Een bergmeer", "Een ondergrondse bron"], correct: 1, exp: "Bij een estuarium (zoals de Westerschelde) heb je getijdenwerking."},
-                {q: "Wat is een delta?", options: ["Een vertakte riviermonding met veel eilandjes", "Een diepe kloof in de bergen", "Een soort woestijn", "Een bevroren zee"], correct: 0, exp: "In een delta splitst een rivier zich in meerdere armen voordat hij in zee stroomt."},
-                
-                {q: "Welk continent ligt volledig op het zuidelijk halfrond en is tevens een land?", options: ["Afrika", "Australië", "Zuid-Amerika", "Azië"], correct: 1, exp: "Australië is zowel een land als een continent."},
-                {q: "Wat is het grootste werelddeel qua oppervlakte?", options: ["Afrika", "Europa", "Azië", "Noord-Amerika"], correct: 2, exp: "Azië is het grootste continent."},
-                {q: "Welke oceaan ligt tussen Europa en Noord-Amerika?", options: ["Stille Oceaan", "Indische Oceaan", "Atlantische Oceaan", "Noordelijke IJszee"], correct: 2, exp: "De Atlantische Oceaan ligt tussen Europa/Afrika en Amerika."},
-                {q: "Wat is de hoofdstad van België?", options: ["Antwerpen", "Brussel", "Gent", "Brugge"], correct: 1, exp: "Brussel is de hoofdstad van België."},
-                {q: "Welke rivier stroomt door Antwerpen?", options: ["De Maas", "De Schelde", "De Rijn", "De Leie"], correct: 1, exp: "De Schelde stroomt langs Antwerpen naar de Noordzee."},
-                {q: "Welk land grenst NIET aan België?", options: ["Nederland", "Frankrijk", "Duitsland", "Zwitserland"], correct: 3, exp: "België grenst aan Nederland, Duitsland, Luxemburg en Frankrijk."},
-                {q: "Wat is verstedelijking (urbanisatie)?", options: ["Mensen die van de stad naar het platteland verhuizen", "Steeds meer mensen die in steden gaan wonen", "Het kappen van bossen", "Het aanleggen van dijken"], correct: 1, exp: "Urbanisatie is de groei van steden."},
-                {q: "Wat is een bovenloop van een rivier?", options: ["Het deel waar de rivier in zee stroomt", "Het begin van de rivier hoog in de bergen", "Het breedste stuk in het laagland", "Een kanaal"], correct: 1, exp: "In de bovenloop stroomt het water snel en steil naar beneden."},
-                {q: "Hoe heet de langste rivier van Afrika?", options: ["De Amazone", "De Nijl", "De Rijn", "De Donau"], correct: 1, exp: "De Nijl stroomt door o.a. Egypte naar de Middellandse Zee."},
-                {q: "Wat is bevolkingsdichtheid?", options: ["Het totaal aantal mensen op aarde", "Het gemiddeld aantal inwoners per vierkante kilometer (inw./km²)", "De gemiddelde leeftijd van mensen", "Het aantal steden in een land"], correct: 1, exp: "Je deelt het aantal inwoners door de oppervlakte in km²."}
+                {q: "Hoe heet de hoofdbreedtecirkel op 0 graden?", options: ["Nulmeridiaan", "Evenaar", "Kreeftskeerkring", "Steenbokskeerkring"], correct: 1, exp: "Evenaar."},
+                {q: "Wat betekent schaal 1:25.000?", options: ["1 cm = 25 km", "1 cm = 250 m", "1 cm = 2,5 km", "1 cm = 25 m"], correct: 1, exp: "25.000 cm = 250 meter."},
+                {q: "Door welke stad loopt de nulmeridiaan?", options: ["Parijs", "Londen (Greenwich)", "Brussel", "New York"], correct: 1, exp: "Greenwich."},
+                {q: "Op welk halfrond ligt België?", options: ["Noordelijk en Oostelijk", "Zuidelijk en Westelijk", "Noordelijk en Westelijk", "Zuidelijk en Oostelijk"], correct: 0, exp: "Noordelijk en oostelijk halfrond."},
+                {q: "Afstand in werkelijkheid bij 4 cm op schaal 1:50.000?", options: ["200 meter", "2 kilometer", "20 kilometer", "500 meter"], correct: 1, exp: "2 kilometer."},
+                {q: "Wat geeft de legenda aan?", options: ["De schaal", "De betekenis van kleuren en symbolen", "De windrichting", "De datum"], correct: 1, exp: "Legenda verklaart symbolen."},
+                {q: "Wat is de lengtegraad?", options: ["Afstand van evenaar", "Afstand van nulmeridiaan", "Hoogte", "Diepte"], correct: 1, exp: "Van pool tot pool."},
+                {q: "Wat is een overzichtskaart?", options: ["Straatplan", "Kaart van groot gebied met weinig details", "Fietspad", "Weerkaart"], correct: 1, exp: "Kleine schaal, groot gebied."},
+                {q: "Wat betekent grote schaal (bijv. 1:5.000)?", options: ["Hele wereld", "Klein gebied met veel details", "Groot papier", "Geen gebouwen"], correct: 1, exp: "Weinig verkleind, veel details."},
+                {q: "Welke lijn ligt op 23,5° Noorderbreedte?", options: ["Evenaar", "Kreeftskeerkring", "Steenbokskeerkring", "Noordpoolcirkel"], correct: 1, exp: "Kreeftskeerkring."},
+                {q: "Wat verbinden hoogtelijnen?", options: ["Temperatuur", "Gelijke hoogte", "Regen", "Zeeroutes"], correct: 1, exp: "Reliëf."},
+                {q: "Hoe herken je een steile helling?", options: ["Lijnen ver uit elkaar", "Lijnen heel dicht bij elkaar", "Blauwe kleur", "Geen lijnen"], correct: 1, exp: "Dicht bij elkaar."},
+                {q: "Hoogste punt van België?", options: ["Kluisberg", "Signaal van Botrange", "Kemmelberg", "Mont Blanc"], correct: 1, exp: "694 meter."},
+                {q: "Wat gebeurt er in de bergen met de temperatuur?", options: ["Warmer", "Kouder", "Gelijk", "Altijd regen"], correct: 1, exp: "Kouder naarmate je stijgt."},
+                {q: "Wat is erosie?", options: ["Opbouw", "Afslijten van gesteente door water/wind", "Bomen planten", "Bevriezen"], correct: 1, exp: "Afslijting."},
+                {q: "Gebergte op grens Frankrijk en Spanje?", options: ["Alpen", "Pyreneeën", "Ardennen", "Oeral"], correct: 1, exp: "Pyreneeën."},
+                {q: "Wat is een geiser?", options: ["Warme bron die water spuit", "Gletsjer", "Zeetrog", "Zandstorm"], correct: 0, exp: "Spuitende warmwaterbron."},
+                {q: "Wat is een schiereiland?", options: ["Eiland", "Land aan drie kanten omgeven door water", "Meer", "Gebergte"], correct: 1, exp: "Drie kanten water."},
+                {q: "Wat is een polder?", options: ["Gebergte", "Laaggelegen ingedijkt gebied", "Woestijn", "Eiland"], correct: 1, exp: "Polder."},
+                {q: "Verschil weer en klimaat?", options: ["Weer is kort, klimaat is gemiddelde over 30 jaar", "Geen verschil", "Klimaat verandert elk uur", "Weer is regen"], correct: 0, exp: "30 jaar gemiddelde."},
+                {q: "Tussen Noord en Oost?", options: ["Zuidoost", "Noordoost", "Noordwest", "Zuidwest"], correct: 1, exp: "Noordoost."},
+                {q: "Klimaat in België?", options: ["Landklimaat", "Gematigd zeeklimaat", "Toendra", "Middellands"], correct: 1, exp: "Gematigd zeeklimaat."},
+                {q: "Langdurige weersomstandigheden?", options: ["Weer", "Klimaat", "Seizoen", "Temperatuur"], correct: 1, exp: "Klimaat."},
+                {q: "180 graden op kompas?", options: ["Noord", "Oost", "Zuid", "West"], correct: 2, exp: "Zuid."},
+                {q: "Tegenover Noordwest?", options: ["Noordoost", "Zuidoost", "Zuidwest", "Zuid"], correct: 1, exp: "Zuidoost."},
+                {q: "Waarom rond evenaar warm?", options: ["Vulkanen", "Loodrechte zonnestralen", "Geen wind", "Dichter bij maan"], correct: 1, exp: "Loodrechte invalshoek."},
+                {q: "Zee ten noorden van België?", options: ["Middellandse Zee", "Oostzee", "Noordzee", "Zwarte Zee"], correct: 2, exp: "Noordzee."},
+                {q: "Fossiele brandstoffen?", options: ["Zon/wind", "Aardolie, aardgas, steenkool", "Hout", "Waterkracht"], correct: 1, exp: "Aardolie, gas, steenkool."},
+                {q: "Wat is een estuarium?", options: ["Rivierbedding", "Trechtervormige monding in zee", "Bergmeer", "Bron"], correct: 1, exp: "Trechtermonding."},
+                {q: "Wat is een delta?", options: ["Vertakte riviermonding", "Kloof", "Woestijn", "Bevroren zee"], correct: 0, exp: "Vertakkingen."},
+                {q: "Land en continent op zuidelijk halfrond?", options: ["Afrika", "Australië", "Zuid-Amerika", "Azië"], correct: 1, exp: "Australië."},
+                {q: "Grootste werelddeel?", options: ["Afrika", "Europa", "Azië", "Noord-Amerika"], correct: 2, exp: "Azië."},
+                {q: "Oceaan tussen Europa en Amerika?", options: ["Stille", "Indische", "Atlantische", "Noordelijke IJszee"], correct: 2, exp: "Atlantische Oceaan."},
+                {q: "Hoofdstad van België?", options: ["Antwerpen", "Brussel", "Gent", "Brugge"], correct: 1, exp: "Brussel."},
+                {q: "Rivier door Antwerpen?", options: ["Maas", "Schelde", "Rijn", "Leie"], correct: 1, exp: "Schelde."},
+                {q: "Land dat NIET aan België grenst?", options: ["Nederland", "Frankrijk", "Duitsland", "Zwitserland"], correct: 3, exp: "Zwitserland."},
+                {q: "Wat is verstedelijking?", options: ["Naar platteland", "Meer mensen in steden", "Bossen kappen", "Dijken bouwen"], correct: 1, exp: "Groei van steden."},
+                {q: "Bovenloop van een rivier?", options: ["Monding", "Begin hoog in bergen", "Laagland", "Kanaal"], correct: 1, exp: "Begin in bergen."},
+                {q: "Langste rivier van Afrika?", options: ["Amazone", "Nijl", "Rijn", "Donau"], correct: 1, exp: "Nijl."},
+                {q: "Bevolkingsdichtheid?", options: ["Totaal aantal", "Inwoners per km²", "Gemiddelde leeftijd", "Aantal steden"], correct: 1, exp: "Inw./km²."}
             ],
             nederlands: [
-                {q: "Welke zin is grammaticaal en qua spelling helemaal juist?", options: ["Hij word morgen twaalf jaar.", "Hij wordt morgen twaalf jaar.", "Hij wort morgen twaalf jaar.", "Hij wordend morgen twaalf jaar."], correct: 1, exp: "Wordt krijgt stam + t omdat het onderwerp 'hij' is."},
-                {q: "Wat is de verleden tijd van 'fietsen' (ik...)?", options: ["ik fietste", "ik fietsde", "ik fietsten", "ik gefietst"], correct: 0, exp: "De stam eindigt op t (zit in 't kofschip), dus + te: ik fietste."},
-                {q: "Hoe schrijf je het voltooid deelwoord van 'gebeuren'?", options: ["is gebeurd", "is gebeurt", "is gebeurende", "is gebeurden"], correct: 0, exp: "De r zit niet in 't kofschip, dus eindigt op een d: gebeurd."},
-                {q: "Welke vorm is juist: '___ jij morgen naar school?'", options: ["Fietst", "Fiets", "Fietsd", "Fietste"], correct: 1, exp: "Als 'jij' achter de persoonsvorm staat, vervalt de -t: fiets jij."},
-                {q: "Hoe schrijf je de verleden tijd van 'antwoorden' (hij...)?", options: ["hij antwoorde", "hij antwoordde", "hij antwoortte", "hij antwoordte"], correct: 1, exp: "De stam is 'antwoord' + de = antwoordde (dubbel d)."},
-                {q: "Welke zin is correct gespeld?", options: ["Ik vind dat heel leuk.", "Ik vindt dat heel leuk.", "Ik vin dat heel leuk.", "Ik vindd dat heel leuk."], correct: 0, exp: "Bij 'ik' gebruik je alleen de stam: vind."},
-                {q: "Wat is de stam van het werkwoord 'leven'?", options: ["lev", "leef", "leve", "leeft"], correct: 1, exp: "Haal -en weg (lev) en pas de klinker- en medeklinkerregels toe: leef."},
-                {q: "Welke vorm is juist: 'Het heeft de hele nacht ___.' (sneeuwen)", options: ["gesneeuwt", "gesneeuwd", "gesneeuwen", "sneeuwde"], correct: 1, exp: "De w zit niet in 't kofschip -> eindigt op d: gesneeuwd."},
-                {q: "Wat is de gebiedende wijs van 'lopen'?", options: ["Loop!", "Loopt!", "Lopen!", "Liep!"], correct: 0, exp: "De gebiedende wijs is tegenwoordig gewoon de stam: Loop!"},
-                {q: "Welke vorm is juist: 'Hij ___ zijn huiswerk gisteren.' (maken)", options: ["maakte", "maakde", "maakten", "gemaakt"], correct: 0, exp: "De k zit in 't kofschip -> + te: maakte."},
-                
-                {q: "Wat is de persoonsvorm in de zin: 'De jongen leest een spannend boek.'?", options: ["De jongen", "leest", "spannend", "boek"], correct: 1, exp: "Maak de zin vragend: 'Leest de jongen...?' -> leest."},
-                {q: "Wat is het lijdend voorwerp in: 'Marieke eet een lekkere appel.'?", options: ["Marieke", "eet", "een lekkere appel", "lekkere"], correct: 2, exp: "Wie of wat + gezegde + onderwerp? Wat eet Marieke? Een lekkere appel."},
-                {q: "Wat is het onderwerp in de zin: 'Gisteren hebben wij een mooie film gezien.'?", options: ["Gisteren", "wij", "een mooie film", "gezien"], correct: 1, exp: "Wie/wat + persoonsvorm? Wie hebben gezien? Wij."},
-                {q: "Wat is het werkwoordelijk gezegde in: 'De kat heeft de hele dag geslapen.'?", options: ["heeft", "geslapen", "heeft geslapen", "de kat"], correct: 2, exp: "Alle werkwoorden in de zin vormen samen het werkwoordelijk gezegde."},
-                {q: "Welk woord is een zelfstandig naamwoord?", options: ["Een woord voor een mens, dier, plant, ding of gevoel", "Een woord dat een actie beschrijft", "Een woord dat een getal aangeeft", "Een voegwoord"], correct: 0, exp: "Je kunt er meestal 'de', 'het' of 'een' voor zetten."},
-                {q: "Welk woord is een bijvoeglijk naamwoord?", options: ["Rennen", "Groot", "Tafel", "Onder"], correct: 1, exp: "Groot zegt iets over een zelfstandig naamwoord (bijv. een grote tafel)."},
-                {q: "Welk woord is een voorzetsel?", options: ["Lopen", "Onder", "Snelle", "Fiets"], correct: 1, exp: "Voorzetsels geven vaak een plaats of richting aan (in, op, onder, naast)."},
-                {q: "Welk woord is een persoonlijk voornaamwoord?", options: ["Mijn", "Jullie", "Deze", "Welke"], correct: 1, exp: "Ik, jij, hij, zij, wij, jullie, zij zijn persoonlijke voornaamwoorden."},
-                {q: "Welk woord is een bezittelijk voornaamwoord?", options: ["Hij", "Onze", "Wie", "Iemand"], correct: 1, exp: "Mijn, jouw, zijn, haar, onze, jullie, hun geven bezit aan."},
-                {q: "Wat is een bijwoord van tijd?", options: ["Morgen", "Hier", "Hard", "Misschien"], correct: 0, exp: "Morgen geeft aan wanneer iets gebeurt."},
-                
-                {q: "Welk woord is een bepaald lidwoord?", options: ["Een", "De", "Mijn", "Dit"], correct: 1, exp: "'De' en 'het' zijn bepaalde lidwoorden; 'een' is een onbepaald lidwoord."},
-                {q: "Wat is het juiste meervoud van 'cadeau'?", options: ["Cadeau's", "Cadeaus", "Cadous", "Cadeauen"], correct: 1, exp: "Woorden op -eau krijgen gewoon een -s zonder apostrof: cadeaus."},
-                {q: "Hoe schrijf je het meervoud van 'oma'?", options: ["Omas", "Oma's", "Omaas", "Omaen"], correct: 1, exp: "Na een lange klinker aan het eind (a, i, o, u, y) komt 's."},
-                {q: "Wat is de verkleinvorm van 'auto'?", options: ["Autotje", "Auto'tje", "Autootje", "Autotjes"], correct: 2, exp: "Na een enkele klinker verdubbelt de klinker in het verkleinwoord: autootje."},
-                {q: "Welke spelling is correct?", options: ["Onmiddelijk", "Onmiddellijk", "Onmidellijk", "Onmiddeluk"], correct: 1, exp: "Onmiddellijk schrijf je met dubbel d en dubbel l."},
-                {q: "Hoe schrijf je de meervoudsvorm van 'bacterie'?", options: ["Bacteries", "Bacteriën", "Bacterieën", "Bacterien"], correct: 1, exp: "Bij woorden op -ie met klemtoon op een andere lettergreep komt een trema op de e: bacteriën."},
-                {q: "Welke spelling is correct?", options: ["Koffieapparaat", "Koffie-apparaat", "Kofieapparaat", "Koffieaparaat"], correct: 0, exp: "Geen klinkerbotsing tussen e en a, dus gewoon aan elkaar: koffieapparaat."},
-                {q: "Wat is het meervoud van 'museum'?", options: ["Museums", "Musea", "Beide zijn goed", "Museumen"], correct: 2, exp: "Zowel museums als musea is correct Nederlands."},
-                {q: "Welk woord heeft een voorvoegsel?", options: ["Verhaal", "Boek", "Tafel", "Zon"], correct: 0, exp: "Ver- is een onbeklemtoond voorvoegsel."},
-                {q: "Wat is een telwoord?", options: ["Drie", "Veel", "Beide antwoorden zijn goed", "Geen van beide"], correct: 2, exp: "'Drie' is een bepaald telwoord, 'veel' is een onbepaald telwoord."},
-                
-                {q: "Welk woord is een synoniem voor 'intelligent'?", options: ["Dom", "Slim", "Lui", "Groot"], correct: 1, exp: "Synoniemen zijn woorden met dezelfde betekenis."},
-                {q: "Wat is een antoniem (tegenovergestelde) van 'optimistisch'?", options: ["Vrolijk", "Pessimistisch", "Positief", "Energiek"], correct: 1, exp: "Antoniemen hebben een tegengestelde betekenis."},
-                {q: "Wat is een samenstelling?", options: ["Een woord dat bestaat uit twee of meer zelfstandige woorden (bijv. voetbal)", "Een woord met een voorvoegsel", "Een heel lang bijvoeglijk naamwoord", "Een zin zonder werkwoord"], correct: 0, exp: "Voet + bal = voetbal."},
-                {q: "Welke zin bevat een vergelijking?", options: ["Hij is zo sterk als een beer.", "De zon schijnt fel.", "Ik ga naar huis.", "Het regent pijpenstelen."], correct: 0, exp: "Met 'als' of 'zoals' vergelijk je twee dingen met elkaar."},
-                {q: "Wat betekent het spreekwoord: 'De kat uit de boom kijken'?", options: ["Een dier redden", "Eerst rustig afwachten voordat je iets doet", "Heel hoog klimmen", "Boos worden"], correct: 1, exp: "Afwachtend toekijken hoe de situatie zich ontwikkelt."},
-                {q: "Welk woord is een voegwoord?", options: ["Omdat", "Tafel", "Mooi", "Gisteren"], correct: 0, exp: "Voegwoorden (en, maar, want, omdat, als) verbinden twee zinnen."},
-                {q: "Wat is de hoofdzin in: 'Ik blijf binnen, omdat het hard regent.'?", options: ["omdat het hard regent", "Ik blijf binnen", "het hard regent", "Ik blijf"], correct: 1, exp: "De hoofdzin kan zelfstandig staan; de bijzin begint met een onderschikkend voegwoord (omdat)."},
-                {q: "Wat betekent het voorzetsel 'ondanks'?", options: ["Vanwege", "Zonder dat iets het tegenhoudt (toch)", "Naast", "Tijdens"], correct: 1, exp: "Ondanks de regen gingen we toch fietsen."},
-                {q: "Welke zin heeft een juiste interpunctie?", options: ["Hij zei: \"Ik kom eraan!\"", "Hij zei \"Ik kom eraan!\"", "Hij zei: Ik kom eraan!", "Hij zei; \"Ik kom eraan!\""], correct: 0, exp: "Na een aankondigende zin volgt een dubbele punt en aanhalingstekens."},
-                {q: "Wat is de overtreffende trap van 'goed'?", options: ["Goeder", "Beter", "Best", "Goedst"], correct: 2, exp: "Goed - beter - best."}
+                {q: "Welke zin is juist?", options: ["Hij word morgen.", "Hij wordt morgen.", "Hij wort morgen.", "Hij wordend."], correct: 1, exp: "Wordt (stam + t)."},
+                {q: "Verleden tijd van 'fietsen' (ik)?", options: ["ik fietste", "ik fietsde", "ik fietsten", "ik gefietst"], correct: 0, exp: "Stam op t -> +te."},
+                {q: "Voltooid deelwoord van 'gebeuren'?", options: ["is gebeurd", "is gebeurt", "is gebeurende", "is gebeurden"], correct: 0, exp: "Eindigt op d."},
+                {q: "Welke vorm is juist: '___ jij morgen?'", options: ["Fietst", "Fiets", "Fietsd", "Fietste"], correct: 1, exp: "Jij achter persoonsvorm -> stam."},
+                {q: "Verleden tijd van 'antwoorden' (hij)?", options: ["hij antwoorde", "hij antwoordde", "hij antwoortte", "hij antwoordte"], correct: 1, exp: "Dubbel d."},
+                {q: "Welke zin is correct?", options: ["Ik vind dat leuk.", "Ik vindt dat leuk.", "Ik vin dat leuk.", "Ik vindd."], correct: 0, exp: "Stam bij ik."},
+                {q: "Stam van 'leven'?", options: ["lev", "leef", "leve", "leeft"], correct: 1, exp: "Leef."},
+                {q: "Voltooid deelwoord van 'sneeuwen'?", options: ["gesneeuwt", "gesneeuwd", "gesneeuwen", "sneeuwde"], correct: 1, exp: "Gesneeuwd."},
+                {q: "Gebiedende wijs van 'lopen'?", options: ["Loop!", "Loopt!", "Lopen!", "Liep!"], correct: 0, exp: "Loop!"},
+                {q: "Verleden tijd van 'maken' (hij)?", options: ["maakte", "maakde", "maakten", "gemaakt"], correct: 0, exp: "Maakte."},
+                {q: "Persoonsvorm in: 'De jongen leest een boek.'", options: ["De jongen", "leest", "spannend", "boek"], correct: 1, exp: "Leest."},
+                {q: "Lijdend voorwerp in: 'Marieke eet een appel.'", options: ["Marieke", "eet", "een appel", "lekkere"], correct: 2, exp: "Wat eet Marieke? Een appel."},
+                {q: "Onderwerp in: 'Wij hebben een film gezien.'", options: ["Gisteren", "wij", "film", "gezien"], correct: 1, exp: "Wie hebben gezien? Wij."},
+                {q: "Werkwoordelijk gezegde in: 'De kat heeft geslapen.'", options: ["heeft", "geslapen", "heeft geslapen", "kat"], correct: 2, exp: "Alle werkwoorden."},
+                {q: "Zelfstandig naamwoord?", options: ["Mens, dier, ding", "Actie", "Getal", "Voegwoord"], correct: 0, exp: "Kan 'de/het' voor."},
+                {q: "Bijvoeglijk naamwoord?", options: ["Rennen", "Groot", "Tafel", "Onder"], correct: 1, exp: "Zegt iets over zelfstandig naamwoord."},
+                {q: "Voorzetsel?", options: ["Lopen", "Onder", "Snelle", "Fiets"], correct: 1, exp: "Plaats of richting."},
+                {q: "Persoonlijk voornaamwoord?", options: ["Mijn", "Jullie", "Deze", "Welke"], correct: 1, exp: "Jullie."},
+                {q: "Bezittelijk voornaamwoord?", options: ["Hij", "Onze", "Wie", "Iemand"], correct: 1, exp: "Onze."},
+                {q: "Bijwoord van tijd?", options: ["Morgen", "Hier", "Hard", "Misschien"], correct: 0, exp: "Morgen."},
+                {q: "Bepaald lidwoord?", options: ["Een", "De", "Mijn", "Dit"], correct: 1, exp: "De / het."},
+                {q: "Meervoud van 'cadeau'?", options: ["Cadeau's", "Cadeaus", "Cadous", "Cadeauen"], correct: 1, exp: "Cadeaus."},
+                {q: "Meervoud van 'oma'?", options: ["Omas", "Oma's", "Omaas", "Omaen"], correct: 1, exp: "Oma's."},
+                {q: "Verkleinvorm van 'auto'?", options: ["Autotje", "Auto'tje", "Autootje", "Autotjes"], correct: 2, exp: "Autootje."},
+                {q: "Spelling?", options: ["Onmiddelijk", "Onmiddellijk", "Onmidellijk", "Onmiddeluk"], correct: 1, exp: "Onmiddellijk."},
+                {q: "Meervoud van 'bacterie'?", options: ["Bacteries", "Bacteriën", "Bacterieën", "Bacterien"], correct: 1, exp: "Bacteriën."},
+                {q: "Spelling?", options: ["Koffieapparaat", "Koffie-apparaat", "Kofieaparaat", "Koffieaparaat"], correct: 0, exp: "Koffieapparaat."},
+                {q: "Meervoud van 'museum'?", options: ["Museums", "Musea", "Beide goed", "Museumen"], correct: 2, exp: "Beide zijn goed."},
+                {q: "Woord met voorvoegsel?", options: ["Verhaal", "Boek", "Tafel", "Zon"], correct: 0, exp: "Ver-."},
+                {q: "Telwoord?", options: ["Drie", "Veel", "Beide goed", "Geen"], correct: 2, exp: "Beide goed."},
+                {q: "Synoniem voor 'intelligent'?", options: ["Dom", "Slim", "Lui", "Groot"], correct: 1, exp: "Slim."},
+                {q: "Antoniem van 'optimistisch'?", options: ["Vrolijk", "Pessimistisch", "Positief", "Energiek"], correct: 1, exp: "Pessimistisch."},
+                {q: "Wat is een samenstelling?", options: ["Twee woorden samen (voetbal)", "Voorvoegsel", "Lang woord", "Zin"], correct: 0, exp: "Voet + bal."},
+                {q: "Vergelijking?", options: ["Zo sterk als een beer", "Zon schijnt", "Naar huis", "Regent pijpenstelen"], correct: 0, exp: "Met 'als'."},
+                {q: "Betekenis: 'De kat uit de boom kijken'?", options: ["Dier redden", "Afwachten", "Klimmen", "Boos worden"], correct: 1, exp: "Afwachten."},
+                {q: "Voegwoord?", options: ["Omdat", "Tafel", "Mooi", "Gisteren"], correct: 0, exp: "Omdat."},
+                {q: "Hoofdzin in: 'Ik blijf, omdat het regent.'?", options: ["omdat het regent", "Ik blijf binnen", "het regent", "Ik blijf"], correct: 1, exp: "Ik blijf binnen."},
+                {q: "Betekenis 'ondanks'?", options: ["Vanwege", "Toch (zonder dat iets tegenhoudt)", "Naast", "Tijdens"], correct: 1, exp: "Ondanks."},
+                {q: "Juiste interpunctie?", options: ["Hij zei: \"Hallo!\"", "Hij zei \"Hallo!\"", "Hij zei: Hallo!", "Hij zei; \"Hallo!\""], correct: 0, exp: "Dubbele punt + aanhalingsteken."},
+                {q: "Overtreffende trap van 'goed'?", options: ["Goeder", "Beter", "Best", "Goedst"], correct: 2, exp: "Best."}
             ],
             frans: [
-                {q: "Wat is de juiste vorm van 'être' (zijn) bij 'je'?", options: ["suis", "es", "est", "sommes"], correct: 0, exp: "Je suis = ik ben."},
-                {q: "Wat is de juiste vorm van 'avoir' (hebben) bij 'tu'?", options: ["a", "as", "ont", "avez"], correct: 1, exp: "Tu as = jij hebt."},
-                {q: "Hoe vertaal je 'hij heeft' in het Frans?", options: ["il est", "il a", "il va", "il font"], correct: 1, exp: "'Il a' is hij heeft (van avoir)."},
-                {q: "Kies de juiste vorm: 'Vous ____ français.' (être)", options: ["sommes", "sont", "êtes", "es"], correct: 2, exp: "Vous êtes = jullie zijn / u bent."},
-                {q: "Kies de juiste vorm: 'Ils ____ un chien.' (avoir)", options: ["ont", "avez", "avons", "as"], correct: 0, exp: "Ils ont = zij hebben."},
-                {q: "Vertaal: 'zij (vrouwelijk enkelvoud) is'", options: ["il est", "elle est", "elles sont", "tu es"], correct: 1, exp: "Elle est = zij is."},
-                {q: "Vertaal: 'wij hebben'", options: ["nous avons", "nous sommes", "nous allons", "nous avez"], correct: 0, exp: "Nous avons = wij hebben."},
-                {q: "Welk werkwoord is onregelmatig in de tegenwoordige tijd?", options: ["parler", "aimer", "être", "regarder"], correct: 2, exp: "Être is een hulpwerkwoord en sterk onregelmatig."},
-                {q: "Hoe zeg je 'ik ben 12 jaar' in het Frans?", options: ["Je suis douze ans", "J'ai douze ans", "Je vais douze ans", "J'ai deux ans"], correct: 1, exp: "In het Frans gebruik je 'avoir' voor leeftijd: J'ai douze ans."},
-                {q: "Wat is de ontkenning van 'Tu as un chien'?", options: ["Tu ne as pas un chien", "Tu n'as pas un chien", "Tu as ne pas un chien", "Ne tu as pas un chien"], correct: 1, exp: "Voor een klinker wordt ne -> n'."},
-                
-                {q: "Wat is de vorm van 'aller' (gaan) bij 'nous'?", options: ["allons", "allez", "vont", "vas"], correct: 0, exp: "Nous allons = wij gaan."},
-                {q: "Wat is 'ik ga' in het Frans?", options: ["je suis", "j'ai", "je vais", "je vas"], correct: 2, exp: "Je vais = ik ga (van aller)."},
-                {q: "Wat is de stam van het werkwoord 'parler' (praten)?", options: ["parl-", "parle-", "parler-", "par"], correct: 0, exp: "Je haalt '-er' eraf om de stam te krijgen: parl-."},
-                {q: "Wat is de vorm van 'parler' bij 'je'?", options: ["je parles", "je parle", "je parlons", "je parlez"], correct: 1, exp: "Bij 'je' krijg je een -e uitgang: je parle."},
-                {q: "Kies de juiste vorm: 'Tu ____ (aimer) la musique.'", options: ["aimes", "aime", "aimons", "aiment"], correct: 0, exp: "Bij 'tu' hoort de uitgang -es: tu aimes."},
-                {q: "Wat is de uitgang voor 'nous' bij regelmatige -er werkwoorden?", options: ["-e", "-es", "-ons", "-ez"], correct: 2, exp: "Nous ... -ons."},
-                {q: "Vertaal: 'jullie luisteren' (écouter)", options: ["vous écoutez", "tu écoutes", "ils écoutent", "nous écoutons"], correct: 0, exp: "Vous écoutez gebruikt de -ez uitgang."},
-                {q: "Hoe schrijf je 'zij (meervoud) wonen' (habiter)?", options: ["ils habite", "ils habitons", "ils habitent", "ils habitez"], correct: 2, exp: "Bij ils/elles is de uitgang -ent."},
-                {q: "Welk werkwoord is GEEN regelmatig -er werkwoord?", options: ["manger", "regarder", "aller", "jouer"], correct: 2, exp: "Aller eindigt wel op -er, maar is onregelmatig!"},
-                {q: "Vertaal: 'wij werken' (travailler)", options: ["nous travailles", "nous travaillons", "nous travaillez", "nous travaillent"], correct: 1, exp: "Nous travaillons."},
-                
-                {q: "Wat is de vorm voor 'il / elle' bij een -er werkwoord?", options: ["stam + e", "stam + es", "stam + ons", "stam + ent"], correct: 0, exp: "Il/elle krijgt dezelfde uitgang als je: stam + e."},
-                {q: "Kies de correcte zin:", options: ["Je aime le sport", "J'aime le sport", "Je aimes le sport", "J'aimes le sport"], correct: 1, exp: "Voor een klinker valt de e van je weg: J'aime."},
-                {q: "Hoe maak je een zin ontkennend in het Frans?", options: ["ne ... pas", "non ... pas", "pas ... ne", "ne ... non"], correct: 0, exp: "De ontkenning omsluit het werkwoord: ne [werkwoord] pas."},
-                {q: "Vertaal: 'Ik spreek geen Frans.'", options: ["Je ne parle pas français", "Je parle ne pas français", "Ne je parle pas français", "Je pas parle français"], correct: 0, exp: "Ne komt voor het werkwoord, pas erachter."},
-                {q: "Wat is het getal '10' in het Frans?", options: ["huit", "neuf", "dix", "onze"], correct: 2, exp: "10 = dix."},
-                {q: "Wat is het getal '20' in het Frans?", options: ["quinze", "vingt", "trente", "quarante"], correct: 1, exp: "20 = vingt."},
-                {q: "Hoe schrijf je het getal '15'?", options: ["treize", "quatorze", "quinze", "seize"], correct: 2, exp: "15 = quinze."},
-                {q: "Wat betekent 'grand'?", options: ["klein", "groot", "oud", "jong"], correct: 1, exp: "Grand = groot."},
-                {q: "Welk woord betekent 'vandaag'?", options: ["demain", "hier", "aujourd'hui", "maintenant"], correct: 2, exp: "Aujourd'hui = vandaag."},
-                {q: "Vertaal: 'dinsdag'", options: ["lundi", "mardi", "mercredi", "jeudi"], correct: 1, exp: "Mardi = dinsdag."},
-                
-                {q: "Welk lidwoord gebruik je voor een mannelijk woord in het enkelvoud?", options: ["la", "le", "les", "une"], correct: 1, exp: "Le is mannelijk enkelvoud."},
-                {q: "Welk lidwoord hoort bij een vrouwelijk woord?", options: ["le", "un", "la", "les"], correct: 2, exp: "La is vrouwelijk enkelvoud."},
-                {q: "Wat is het meervoud van 'le livre' (het boek)?", options: ["les livres", "la livres", "le livres", "des livre"], correct: 0, exp: "Le wordt les, en er komt een s achter het zelfstandig naamwoord."},
-                {q: "Hoe zeg je 'in Frankrijk'?", options: ["en France", "au France", "à France", "le France"], correct: 0, exp: "Vrouwelijke landen gebruiken het voorzetsel 'en'."},
-                {q: "Wat betekent 'un crayon'?", options: ["een pen", "een potlood", "een gum", "een schrift"], correct: 1, exp: "Un crayon = een potlood."},
-                {q: "Wat is 'de vader' in het Frans?", options: ["la mère", "le frère", "le père", "la sœur"], correct: 2, exp: "Le père = de vader."},
-                {q: "Wat is 'de moeder' in het Frans?", options: ["le père", "la mère", "la tante", "la grand-mère"], correct: 1, exp: "La mère = de moeder."},
-                {q: "Vertaal: 'de hond'", options: ["le chat", "le chien", "l'oiseau", "le cheval"], correct: 1, exp: "Le chien = de hond."},
-                {q: "Wat is correct voor 'een rode pen' (stylo is mannelijk)?", options: ["un stylo rouge", "une stylo rouge", "un rouge stylo", "une rouge stylo"], correct: 0, exp: "Stylo is mannelijk (un) en kleurbijvoeglijke naamwoorden staan achter het zelfstandig naamwoord."},
-                {q: "Wat betekent 'Comment tu t'appelles ?'", options: ["Hoe oud ben je?", "Hoe heet je?", "Waar woon je?", "Hoe gaat het?"], correct: 1, exp: "Comment tu t'appelles = Hoe heet je?"}
+                {q: "Être bij 'je'?", options: ["suis", "es", "est", "sommes"], correct: 0, exp: "Je suis."},
+                {q: "Avoir bij 'tu'?", options: ["a", "as", "ont", "avez"], correct: 1, exp: "Tu as."},
+                {q: "Vertaal: 'hij heeft'", options: ["il est", "il a", "il va", "il font"], correct: 1, exp: "Il a."},
+                {q: "Vous ____ français. (être)", options: ["sommes", "sont", "êtes", "es"], correct: 2, exp: "Vous êtes."},
+                {q: "Ils ____ un chien. (avoir)", options: ["ont", "avez", "avons", "as"], correct: 0, exp: "Ils ont."},
+                {q: "Vertaal: 'zij is'", options: ["il est", "elle est", "elles sont", "tu es"], correct: 1, exp: "Elle est."},
+                {q: "Vertaal: 'wij hebben'", options: ["nous avons", "nous sommes", "nous allons", "nous avez"], correct: 0, exp: "Nous avons."},
+                {q: "Welk werkwoord is onregelmatig?", options: ["parler", "aimer", "être", "regarder"], correct: 2, exp: "Être."},
+                {q: "Ik ben 12 jaar?", options: ["Je suis douze ans", "J'ai douze ans", "Je vais douze ans", "J'ai deux ans"], correct: 1, exp: "J'ai douze ans."},
+                {q: "Ontkenning van 'Tu as un chien'?", options: ["Tu ne as pas", "Tu n'as pas un chien", "Tu as ne pas", "Ne tu"], correct: 1, exp: "Tu n'as pas un chien."},
+                {q: "Aller bij 'nous'?", options: ["allons", "allez", "vont", "vas"], correct: 0, exp: "Nous allons."},
+                {q: "Ik ga?", options: ["je suis", "j'ai", "je vais", "je vas"], correct: 2, exp: "Je vais."},
+                {q: "Stam van 'parler'?", options: ["parl-", "parle-", "parler-", "par"], correct: 0, exp: "Parl-."},
+                {q: "Parler bij 'je'?", options: ["je parles", "je parle", "je parlons", "je parlez"], correct: 1, exp: "Je parle."},
+                {q: "Tu ____ la musique. (aimer)", options: ["aimes", "aime", "aimons", "aiment"], correct: 0, exp: "Tu aimes."},
+                {q: "Uitgang 'nous' bij -er werkwoorden?", options: ["-e", "-es", "-ons", "-ez"], correct: 2, exp: "-ons."},
+                {q: "Jullie luisteren (écouter)?", options: ["vous écoutez", "tu écoutes", "ils écoutent", "nous écoutons"], correct: 0, exp: "Vous écoutez."},
+                {q: "Zij (meervoud) wonen (habiter)?", options: ["ils habite", "ils habitons", "ils habitent", "ils habitez"], correct: 2, exp: "Ils habitent."},
+                {q: "Welk werkwoord is GEEN regelmatig -er werkwoord?", options: ["manger", "regarder", "aller", "jouer"], correct: 2, exp: "Aller."},
+                {q: "Wij werken (travailler)?", options: ["nous travailles", "nous travaillons", "nous travaillez", "nous travaillent"], correct: 1, exp: "Nous travaillons."},
+                {q: "Il / elle uitgang bij -er werkwoord?", options: ["stam + e", "stam + es", "stam + ons", "stam + ent"], correct: 0, exp: "Stam + e."},
+                {q: "Correcte zin?", options: ["Je aime", "J'aime le sport", "Je aimes", "J'aimes"], correct: 1, exp: "J'aime."},
+                {q: "Ontkenning?", options: ["ne ... pas", "non ... pas", "pas ... ne", "ne ... non"], correct: 0, exp: "Ne ... pas."},
+                {q: "Ik spreek geen Frans?", options: ["Je ne parle pas français", "Je parle ne pas", "Ne je", "Je pas"], correct: 0, exp: "Je ne parle pas français."},
+                {q: "10 in het Frans?", options: ["huit", "neuf", "dix", "onze"], correct: 2, exp: "Dix."},
+                {q: "20 in het Frans?", options: ["quinze", "vingt", "trente", "quarante"], correct: 1, exp: "Vingt."},
+                {q: "15?", options: ["treize", "quatorze", "quinze", "seize"], correct: 2, exp: "Quinze."},
+                {q: "Betekenis 'grand'?", options: ["klein", "groot", "oud", "jong"], correct: 1, exp: "Groot."},
+                {q: "Vandaag?", options: ["demain", "hier", "aujourd'hui", "maintenant"], correct: 2, exp: "Aujourd'hui."},
+                {q: "Dinsdag?", options: ["lundi", "mardi", "mercredi", "jeudi"], correct: 1, exp: "Mardi."},
+                {q: "Mannelijk lidwoord enkelvoud?", options: ["la", "le", "les", "une"], correct: 1, exp: "Le."},
+                {q: "Vrouwelijk lidwoord?", options: ["le", "un", "la", "les"], correct: 2, exp: "La."},
+                {q: "Meervoud van 'le livre'?", options: ["les livres", "la livres", "le livres", "des livre"], correct: 0, exp: "Les livres."},
+                {q: "In Frankrijk?", options: ["en France", "au France", "à France", "le France"], correct: 0, exp: "En France."},
+                {q: "Un crayon?", options: ["een pen", "een potlood", "een gum", "een schrift"], correct: 1, exp: "Potlood."},
+                {q: "De vader?", options: ["la mère", "le frère", "le père", "la sœur"], correct: 2, exp: "Le père."},
+                {q: "De moeder?", options: ["le père", "la mère", "la tante", "la grand-mère"], correct: 1, exp: "La mère."},
+                {q: "De hond?", options: ["le chat", "le chien", "l'oiseau", "le cheval"], correct: 1, exp: "Le chien."},
+                {q: "Een rode pen (stylo is mannelijk)?", options: ["un stylo rouge", "une stylo rouge", "un rouge stylo", "une rouge"], correct: 0, exp: "Un stylo rouge."},
+                {q: "Comment tu t'appelles?", options: ["Hoe oud?", "Hoe heet je?", "Waar woon je?", "Hoe gaat het?"], correct: 1, exp: "Hoe heet je?"}
             ],
             engels: [
-                {q: "What is the correct form: 'She ___ tennis every Saturday.'", options: ["play", "plays", "playing", "is play"], correct: 1, exp: "Present Simple: he/she/it krijgt een -s."},
-                {q: "What are you doing right now? 'I ___ English.'", options: ["study", "studies", "am studying", "studied"], correct: 2, exp: "Present Continuous voor een actie die nu bezig is: am studying."},
-                {q: "Which sentence is correct?", options: ["He don't like apples.", "He doesn't likes apples.", "He doesn't like apples.", "He not like apples."], correct: 2, exp: "Doesn't + heel werkwoord (like)."},
-                {q: "Choose the correct question: '___ you speak English?'", options: ["Does", "Do", "Are", "Is"], correct: 1, exp: "Bij 'you' in de Present Simple gebruik je 'Do'."},
-                {q: "Complete: '___ she have a brother?'", options: ["Do", "Does", "Is", "Has"], correct: 1, exp: "Bij 'she' gebruik je 'Does' + heel werkwoord (have)."},
-                {q: "Complete: 'Look! It ___ outside.'", options: ["rains", "is raining", "rain", "rained"], correct: 1, exp: "'Look!' geeft aan dat het nu gebeurt -> Present Continuous (is raining)."},
-                {q: "Choose the correct form: 'We ___ TV every evening.'", options: ["watches", "watch", "watching", "are watch"], correct: 1, exp: "Bij 'we' komt er geen -s achter het werkwoord."},
-                {q: "Translate: 'Waar woon je?'", options: ["Where do you live?", "Where are you live?", "What do you live?", "Who do you live?"], correct: 0, exp: "Where do you live?"},
-                {q: "Which sentence is correct:", options: ["She can swims.", "She cans swim.", "She can swim.", "She can to swim."], correct: 2, exp: "Na 'can' volgt altijd het hele werkwoord zonder -s of 'to'."},
-                {q: "What is the past tense of 'go'?", options: ["goed", "went", "gone", "goeded"], correct: 1, exp: "Go - went - gone."},
-                
-                {q: "Translate: 'Wij hebben een hond.'", options: ["We has a dog", "We have got a dog", "We is having a dog", "We has got a dog"], correct: 1, exp: "Bij 'we' gebruik je 'have got'."},
-                {q: "Choose the correct form of 'to be': 'They ___ from Belgium.'", options: ["is", "am", "are", "be"], correct: 2, exp: "They are = zij zijn."},
-                {q: "Which is correct: 'There ___ two books on the desk.'", options: ["is", "are", "am", "be"], correct: 1, exp: "Two books is meervoud, dus 'There are'."},
-                {q: "Translate: 'Ik heb geen tijd.'", options: ["I haven't got time.", "I hasn't got time.", "I not have time.", "I no have time."], correct: 0, exp: "I haven't got time / I don't have time."},
-                {q: "Complete: 'My sister ___ 14 years old.'", options: ["has", "have", "is", "are"], correct: 2, exp: "In het Engels gebruik je 'to be' voor leeftijd: She is 14."},
-                {q: "Translate: 'Hoe oud ben je?'", options: ["How are you?", "How old are you?", "Who are you?", "Where are you?"], correct: 1, exp: "How old are you?"},
-                {q: "What is the past tense of 'see'?", options: ["seed", "saw", "seen", "seeing"], correct: 1, exp: "See - saw - seen."},
-                {q: "Choose the correct possessive pronoun: 'This is ___ bike.' (hij)", options: ["he", "him", "his", "hers"], correct: 2, exp: "His = zijn."},
-                {q: "Complete: 'Can you help ___?' (mij)", options: ["I", "my", "me", "mine"], correct: 2, exp: "Me = mij."},
-                {q: "What is the comparative of 'big'?", options: ["biger", "bigger", "more big", "biggest"], correct: 1, exp: "Korte klinker + medeklinker verdubbelt: bigger."},
-                
-                {q: "Choose the correct preposition: 'My birthday is ___ July.'", options: ["at", "on", "in", "by"], correct: 2, exp: "Gebruik 'in' voor maanden en jaren."},
-                {q: "Choose the correct preposition: 'The test is ___ Monday.'", options: ["in", "on", "at", "to"], correct: 1, exp: "Gebruik 'on' voor specifieke dagen."},
-                {q: "Choose the correct preposition: 'School starts ___ 8:30.'", options: ["in", "on", "at", "to"], correct: 2, exp: "Voor exacte kloktijden gebruik je 'at'."},
-                {q: "Translate: 'Achter de deur'", options: ["In front of the door", "Behind the door", "Next to the door", "Between the door"], correct: 1, exp: "Behind = achter."},
-                {q: "Translate: 'De kat zit onder de tafel.'", options: ["The cat is on the table", "The cat is under the table", "The cat is behind the table", "The cat is in the table"], correct: 1, exp: "Under = onder."},
-                {q: "Translate: 'Woensdag'", options: ["Tuesday", "Wednesday", "Thursday", "Saturday"], correct: 1, exp: "Wednesday = woensdag."},
-                {q: "Translate: 'Donderdag'", options: ["Tuesday", "Wednesday", "Thursday", "Friday"], correct: 2, exp: "Thursday = donderdag."},
-                {q: "What is the opposite of 'early'?", options: ["Fast", "Late", "Soon", "Quick"], correct: 1, exp: "Late (laat) is het tegendeel van early (vroeg)."},
-                {q: "What is the opposite of 'expensive'?", options: ["Rich", "Cheap", "Heavy", "Fast"], correct: 1, exp: "Cheap (goedkoop) is het tegendeel van expensive (duur)."},
-                {q: "Choose the correct word: 'I would like ___ apple, please.'", options: ["a", "an", "some", "any"], correct: 1, exp: "Voor een klinkerklank (apple) gebruik je 'an'."},
-                
-                {q: "What is the plural of 'child'?", options: ["childs", "children", "childes", "child"], correct: 1, exp: "Onregelmatig meervoud: children."},
-                {q: "What is the plural of 'mouse'?", options: ["mouses", "mice", "mices", "mouse"], correct: 1, exp: "Onregelmatig meervoud: mice."},
-                {q: "What is the plural of 'tooth'?", options: ["tooths", "teeth", "teethes", "toothes"], correct: 1, exp: "Onregelmatig meervoud: teeth."},
-                {q: "What is the plural of 'man'?", options: ["mans", "men", "mens", "manes"], correct: 1, exp: "Man -> men."},
-                {q: "Which word is an adjective?", options: ["Run", "Beautiful", "Quickly", "Table"], correct: 1, exp: "Beautiful is een bijvoeglijk naamwoord."},
-                {q: "What is the superlative of 'good'?", options: ["goodest", "better", "the best", "most good"], correct: 2, exp: "Good - better - the best."},
-                {q: "Which word means 'keuken'?", options: ["Bedroom", "Bathroom", "Kitchen", "Living room"], correct: 2, exp: "Kitchen = keuken."},
-                {q: "What is '15' in English?", options: ["fifty", "fifteen", "fiveteen", "fivety"], correct: 1, exp: "15 = fifteen (50 = fifty)."},
-                {q: "What is '40' in English?", options: ["fourty", "forty", "fourteen", "forteen"], correct: 1, exp: "Let op de spelling: forty (zonder u)."},
-                {q: "What does 'library' mean?", options: ["Boekwinkel", "Bibliotheek", "Slaapkamer", "Gemeentehuis"], correct: 1, exp: "Library = bibliotheek (bookshop = boekwinkel)."}
+                {q: "She ___ tennis every Saturday.", options: ["play", "plays", "playing", "is play"], correct: 1, exp: "Plays."},
+                {q: "I ___ English right now.", options: ["study", "studies", "am studying", "studied"], correct: 2, exp: "Am studying."},
+                {q: "Which sentence is correct?", options: ["He don't like apples.", "He doesn't likes", "He doesn't like", "He not like"], correct: 2, exp: "He doesn't like."},
+                {q: "___ you speak English?", options: ["Does", "Do", "Are", "Is"], correct: 1, exp: "Do."},
+                {q: "___ she have a brother?", options: ["Do", "Does", "Is", "Has"], correct: 1, exp: "Does."},
+                {q: "Look! It ___ outside.", options: ["rains", "is raining", "rain", "rained"], correct: 1, exp: "Is raining."},
+                {q: "We ___ TV every evening.", options: ["watches", "watch", "watching", "are watch"], correct: 1, exp: "Watch."},
+                {q: "Where do you live?", options: ["Where do you live?", "Where are you live?", "What do you live?", "Who do you live?"], correct: 0, exp: "Where do you live?"},
+                {q: "She can ___.", options: ["swims", "cans swim", "swim", "to swim"], correct: 2, exp: "Swim."},
+                {q: "Past tense of 'go'?", options: ["goed", "went", "gone", "goeded"], correct: 1, exp: "Went."},
+                {q: "Wij hebben een hond.", options: ["We has a dog", "We have got a dog", "We is having", "We has got"], correct: 1, exp: "We have got a dog."},
+                {q: "They ___ from Belgium.", options: ["is", "am", "are", "be"], correct: 2, exp: "Are."},
+                {q: "There ___ two books on the desk.", options: ["is", "are", "am", "be"], correct: 1, exp: "Are."},
+                {q: "Ik heb geen tijd.", options: ["I haven't got time.", "I hasn't got", "I not have", "I no have"], correct: 0, exp: "I haven't got time."},
+                {q: "My sister ___ 14 years old.", options: ["has", "have", "is", "are"], correct: 2, exp: "Is."},
+                {q: "How old are you?", options: ["How are you?", "How old are you?", "Who are you?", "Where are you?"], correct: 1, exp: "How old are you?"},
+                {q: "Past tense of 'see'?", options: ["seed", "saw", "seen", "seeing"], correct: 1, exp: "Saw."},
+                {q: "This is ___ bike. (hij)", options: ["he", "him", "his", "hers"], correct: 2, exp: "His."},
+                {q: "Can you help ___? (mij)", options: ["I", "my", "me", "mine"], correct: 2, exp: "Me."},
+                {q: "Comparative of 'big'?", options: ["biger", "bigger", "more big", "biggest"], correct: 1, exp: "Bigger."},
+                {q: "My birthday is ___ July.", options: ["at", "on", "in", "by"], correct: 2, exp: "In."},
+                {q: "The test is ___ Monday.", options: ["in", "on", "at", "to"], correct: 1, exp: "On."},
+                {q: "School starts ___ 8:30.", options: ["in", "on", "at", "to"], correct: 2, exp: "At."},
+                {q: "Achter de deur", options: ["In front", "Behind", "Next to", "Between"], correct: 1, exp: "Behind."},
+                {q: "The cat is ___ the table (onder).", options: ["on", "under", "behind", "in"], correct: 1, exp: "Under."},
+                {q: "Woensdag?", options: ["Tuesday", "Wednesday", "Thursday", "Saturday"], correct: 1, exp: "Wednesday."},
+                {q: "Donderdag?", options: ["Tuesday", "Wednesday", "Thursday", "Friday"], correct: 2, exp: "Thursday."},
+                {q: "Opposite of 'early'?", options: ["Fast", "Late", "Soon", "Quick"], correct: 1, exp: "Late."},
+                {q: "Opposite of 'expensive'?", options: ["Rich", "Cheap", "Heavy", "Fast"], correct: 1, exp: "Cheap."},
+                {q: "I would like ___ apple.", options: ["a", "an", "some", "any"], correct: 1, exp: "An."},
+                {q: "Plural of 'child'?", options: ["childs", "children", "childes", "child"], correct: 1, exp: "Children."},
+                {q: "Plural of 'mouse'?", options: ["mouses", "mice", "mices", "mouse"], correct: 1, exp: "Mice."},
+                {q: "Plural of 'tooth'?", options: ["tooths", "teeth", "teethes", "toothes"], correct: 1, exp: "Teeth."},
+                {q: "Plural of 'man'?", options: ["mans", "men", "mens", "manes"], correct: 1, exp: "Men."},
+                {q: "Which word is an adjective?", options: ["Run", "Beautiful", "Quickly", "Table"], correct: 1, exp: "Beautiful."},
+                {q: "Superlative of 'good'?", options: ["goodest", "better", "the best", "most good"], correct: 2, exp: "The best."},
+                {q: "Kitchen means?", options: ["Slaapkamer", "Badkamer", "Keuken", "Woonkamer"], correct: 2, exp: "Keuken."},
+                {q: "15 in English?", options: ["fifty", "fifteen", "fiveteen", "fivety"], correct: 1, exp: "Fifteen."},
+                {q: "40 in English?", options: ["fourty", "forty", "fourteen", "forteen"], correct: 1, exp: "Forty."},
+                {q: "Library means?", options: ["Boekwinkel", "Bibliotheek", "Slaapkamer", "Gemeentehuis"], correct: 1, exp: "Bibliotheek."}
             ],
             geschiedenis: [
-                {q: "Wat is het verschil tussen een overblijfsel en een getuigenis?", options: ["Geen verschil", "Een overblijfsel is een onbewust spoor, een getuigenis is een bewuste boodschap", "Een getuigenis is altijd van steen", "Een overblijfsel is altijd geschreven"], correct: 1, exp: "Overblijfselen zijn onbewust nagelaten (potscherf), getuigenissen zijn bewust gemaakt (dagboek)."},
-                {q: "Hoe bereken je de eeuw van het jaartal 1492?", options: ["14e eeuw", "15e eeuw", "16e eeuw", "13e eeuw"], correct: 1, exp: "14 + 1 = 15e eeuw."},
-                {q: "Wat betekent 'standplaatsgebondenheid' in de geschiedenis?", options: ["Dat je op één plek blijft wonen", "Dat iemands mening wordt bepaald door zijn tijd, plaats en achtergrond", "Dat archeologen graven op vaste plekken", "Dat koningen een vaste troon hebben"], correct: 1, exp: "Iedereen bekijkt gebeurtenissen vanuit zijn eigen tijd en positie."},
-                {q: "Wat is een primaire bron?", options: ["Een geschiedenisboek van school", "Een bron uit de onderzochte tijd zelf", "Een moderne film over een veldslag", "Een samenvatting op internet"], correct: 1, exp: "Primaire bronnen stammen direct uit de tijd zelf."},
-                {q: "In welke eeuw viel het jaar 800?", options: ["7e eeuw", "8e eeuw", "9e eeuw", "10e eeuw"], correct: 1, exp: "Jaartallen op 00 horen bij de eeuw van dat honderdtal (8e eeuw: 701 t/m 800)."},
-                {q: "Wat bestudeert een archeoloog?", options: ["Sterren en planeten", "Oude stenen, gebruiksvoorwerpen en resten in de grond", "Alleen oude geschreven boeken", "Het huidige weer"], correct: 1, exp: "Archeologen graven naar materiële overblijfselen uit het verleden."},
-                {q: "Wat is een chronologische volgorde?", options: ["Van groot naar klein", "In de juiste volgorde van de tijd (van vroeger naar later)", "Op alfabetische volgorde", "Van dichtbij naar ver weg"], correct: 1, exp: "Chronos betekent tijd."},
-                {q: "Wat zijn secundaire bronnen?", options: ["Voorwerpen uit de tijd zelf", "Werken die later zijn gemaakt op basis van primaire bronnen (zoals een geschiedenisboek)", "Oude munten", "Ooggetuigenverslagen"], correct: 1, exp: "Historici schrijven secundaire bronnen nadat ze primaire bronnen hebben onderzocht."},
-                {q: "Welke eeuw loopt van 1901 tot en met 2000?", options: ["19e eeuw", "20e eeuw", "21e eeuw", "18e eeuw"], correct: 1, exp: "De 20e eeuw beslaat de jaren 1900-1999 (officieel 1901-2000)."},
-                {q: "Wat is een 'anachronisme'?", options: ["Iets wat niet thuishoort in de tijd waarin het wordt afgebeeld (bijv. een Romein met een horloge)", "Een oude kalender", "Een soort dinosaurus", "Een schilderij uit de Middeleeuwen"], correct: 0, exp: "Anachronisme = fout in de tijd."},
-                
-                {q: "In welk historisch tijdvak vond de uitvinding van het schrift plaats?", options: ["Prehistorie", "Oudheid", "Middeleeuwen", "Moderne Tijd"], correct: 1, exp: "De Oudheid begint met de uitvinding van het schrift (ca. 3500 v.Chr.)."},
-                {q: "Hoe noemen we de tijd vóór de uitvinding van het schrift?", options: ["Middeleeuwen", "Prehistorie", "Oudheid", "Renaissance"], correct: 1, exp: "Pre = voor, dus vóór de geschreven bronnen."},
-                {q: "Hoe leefden de mensen in het Paleolithicum (Oude Steentijd)?", options: ["Als boeren in steden", "Als jagers-verzamelaars (nomaden)", "Als fabrieksarbeiders", "Als ridders in kastelen"], correct: 1, exp: "Ze trokken rond op zoek naar wilde planten en dieren."},
-                {q: "Wat was de belangrijkste verandering tijdens de Neolithische Revolutie (Landbouwrevolutie)?", options: ["De uitvinding van de stoommachine", "Mensen gingen zelf voedsel verbouwen (landbouw en veeteelt) en op één plek wonen", "De ontdekking van Amerika", "De bouw van kerken"], correct: 1, exp: "Door landbouw ontstonden de eerste vaste dorpen."},
-                {q: "Wat betekent 'v.Chr.' op een tijdlijn?", options: ["Vanaf Christus", "Vóór Christus (jaren vóór het jaar 1)", "Volgens Christus", "Vroeg Christelijk"], correct: 1, exp: "Hoe groter het getal v.Chr., hoe langer geleden het is."},
-                {q: "Welk jaartal ligt het verst in het verleden?", options: ["500 n.Chr.", "100 v.Chr.", "2500 v.Chr.", "2026 n.Chr."], correct: 2, exp: "2500 v.Chr. is 2500 jaar voor het begin van onze jaartelling."},
-                {q: "Hoeveel jaar duurt een millennium?", options: ["10 jaar", "100 jaar", "1000 jaar", "10.000 jaar"], correct: 2, exp: "Mille = duizend (10 eeuwen = 1 millennium)."},
-                {q: "Hoeveel jaar duurt een decennium?", options: ["10 jaar", "50 jaar", "100 jaar", "5 jaar"], correct: 0, exp: "Een decennium is een tijdvak van 10 jaar."},
-                {q: "Wat zijn 'mondelinge bronnen'?", options: ["Oude boeken", "Verhalen, interviews en liederen die worden doorverteld", "Stenen bijlen", "Schilderijen"], correct: 1, exp: "Informatie die via spraak wordt overgedragen."},
-                {q: "Wat zijn de drie historische vragen die je altijd stelt bij bronnenonderzoek?", options: ["Wie, Wat, Waar?", "Betrouwbaarheid, Representativiteit en Bruikbaarheid", "Groot, Klein, Oud?", "Kleur, Vorm, Gewicht?"], correct: 1, exp: "Zo beoordeel je of een bron een goed beeld geeft van het verleden."},
-                
-                {q: "Welk volk bouwde de beroemde piramides in de Oudheid?", options: ["De Romeinen", "De Grieken", "De Oude Egyptenaren", "De Kelten"], correct: 2, exp: "De Egyptenaren bouwden piramides als grafmonumenten voor farao's."},
-                {q: "Waarom ontstonden de eerste grote beschavingen (zoals Egypte en Mesopotamië) langs grote rivieren?", options: ["Voor het mooie uitzicht", "Voor vruchtbare landbouwgrond, drinkwater en transport", "Omdat er daar geen andere mensen woonden", "Om goud te zoeken"], correct: 1, exp: "De Nijl, Eufraat en Tigris zorgden voor vruchtbaar slib."},
-                {q: "Hoe heet het schrift van de Oude Egyptenaren?", options: ["Spijkerschrift", "Hiërogliefen", "Latijns alfabet", "Runenschrift"], correct: 1, exp: "Hiërogliefen is een beeldschrift op papyrus en tempelmuren."},
-                {q: "Hoe heet het oudste schrift uit Mesopotamië, gedrukt in kleitabletten?", options: ["Hiërogliefen", "Spijkerschrift", "Grieks alfabet", "Braille"], correct: 1, exp: "Met een rietstengel drukten ze wigvormige tekens in zachte klei."},
-                {q: "Wat betekent 'polytheïsme'?", options: ["Het geloof in één god", "Het geloof in meerdere goden", "Helemaal niet geloven", "Het aanbidden van koningen"], correct: 1, exp: "Poly = veel, theos = god (bijv. bij de Grieken, Romeinen en Egyptenaren)."},
-                {q: "Hoe noemen we de periode na de Middeleeuwen?", options: ["Oudheid", "Prehistorie", "Vroegmoderne Tijd / Moderne Tijd", "Romeinse Tijd"], correct: 2, exp: "Na de Middeleeuwen (vanaf ca. 1500) begint de Nieuwe / Vroegmoderne Tijd."},
-                {q: "Wat gebeurde er in het jaar 476 n.Chr.?", options: ["De geboorte van Jezus", "De val van het West-Romeinse Rijk (einde Oudheid)", "De ontdekking van Amerika", "Het begin van de Eerste Wereldoorlog"], correct: 1, exp: "476 markeert de overgang van de Oudheid naar de Middeleeuwen."},
-                {q: "In welke eeuw viel het jaar 476?", options: ["4e eeuw", "5e eeuw", "6e eeuw", "47e eeuw"], correct: 1, exp: "4 + 1 = 5e eeuw."},
-                {q: "Waarvoor dienden de Romeinse aquaducten?", options: ["Voor paardenraces", "Om schoon water van ver weg naar de steden te brengen", "Als verdedigingsmuur", "Om schepen door te laten varen"], correct: 1, exp: "Aqua = water, ducere = leiden."},
-                {q: "Wat was het Colosseum in Rome?", options: ["Een paleis voor de keizer", "Een groot amfitheater voor gladiatorengevechten en spelen", "Een bibliotheek", "Een badhuis"], correct: 1, exp: "Er konden wel 50.000 toeschouwers in het Colosseum."},
-                
-                {q: "In welke Griekse stadstaat ontstond de eerste democratie?", options: ["Sparta", "Athene", "Rome", "Troje"], correct: 1, exp: "In Athene mochten mannelijke burgers meestemmen in de volksvergadering."},
-                {q: "Wat was een 'polis' in het Oude Griekenland?", options: ["Een politieagent", "Een zelfstandige Griekse stadstaat", "Een oorlogsschip", "Een tempel"], correct: 1, exp: "Elke polis had eigen wetten en een eigen bestuur."},
-                {q: "Wie was de beroemde Romeinse veldheer die Gallië (en onze streken) veroverde?", options: ["Alexander de Grote", "Julius Caesar", "Keizer Nero", "Hannibal"], correct: 1, exp: "Julius Caesar versloeg de Gallische en Belgische stammen rond 57 v.Chr."},
-                {q: "Wat betekent 'romanisering'?", options: ["Het overnemen van de Romeinse taal, gewoonten en cultuur door veroverde volkeren", "Het verwoesten van Rome", "Het bouwen van piramides", "Het invoeren van het christendom"], correct: 0, exp: "Door wegen, badhuizen, amfitheaters en het Latijn namen volkeren de Romeinse levensstijl over."},
-                {q: "Welke taal spraken de Romeinen?", options: ["Grieks", "Latijn", "Frans", "Germaans"], correct: 1, exp: "Uit het Latijn zijn later talen als Frans, Spaans en Italiaans ontstaan."},
-                {q: "Wat was het 'hofstelsel' in de Vroege Middeleeuwen?", options: ["Het rechtssysteem van de koning", "Grote landgoederen waarop horige boeren werkten voor een heer in ruil voor bescherming", "Een manier om tuinen aan te leggen", "De handel tussen steden"], correct: 1, exp: "Mensen leefden zelfvoorzienend op het domein van een heer."},
-                {q: "Wie waren 'horigen' in de Middeleeuwen?", options: ["Vrije kooplieden", "Boeren die gebonden waren aan het land van een heer en voor hem moesten werken", "Ridders te paard", "Monniken in een klooster"], correct: 1, exp: "Horigen mochten het domein niet zomaar verlaten."},
-                {q: "Wat is het 'feodalisme' (leenstelsel)?", options: ["Een koning leent stukken grond uit aan trouwe edelen (leenmannen) in ruil voor steun en raad", "Boeren die geld lenen bij een bank", "Slavenhandel", "Het bouwen van kathedralen"], correct: 0, exp: "Omdat er weinig geld was, betaalde de koning met grond."},
-                {q: "Waarom noemen we de periode rond 500-1000 ook wel de 'Tijd van Monniken en Ridders'?", options: ["Omdat er toen geen boeren waren", "Omdat het christendom (kloosters) en ridders (leenstelsel) erg belangrijk waren", "Omdat iedereen in een klooster woonde", "Omdat er alleen maar oorlog was"], correct: 1, exp: "Kloosters bewaarden de kennis en ridders verdedigden het land."},
-                {q: "Wie werd in het jaar 800 tot keizer gekroond door de paus?", options: ["Julius Caesar", "Karel de Grote", "Napoleon", "Clovis"], correct: 1, exp: "Karel de Grote regeerde over een groot deel van West-Europa."}
+                {q: "Verschil overblijfsel en getuigenis?", options: ["Geen", "Overblijfsel is onbewust, getuigenis bewust", "Getuigenis is steen", "Overblijfsel geschreven"], correct: 1, exp: "Bewuste vs onbewuste sporen."},
+                {q: "Eeuw van het jaartal 1492?", options: ["14e eeuw", "15e eeuw", "16e eeuw", "13e eeuw"], correct: 1, exp: "15e eeuw."},
+                {q: "Standplaatsgebondenheid?", options: ["Vast woonst", "Mening bepaald door tijd, plaats en achtergrond", "Vaste plek opgraving", "Kroon"], correct: 1, exp: "Invloed van iemands achtergrond en tijd."},
+                {q: "Primaire bron?", options: ["Schoolboek", "Bron uit de onderzochte tijd zelf", "Moderne film", "Internet"], correct: 1, exp: "Direct uit de tijd zelf."},
+                {q: "Eeuw van het jaar 800?", options: ["7e eeuw", "8e eeuw", "9e eeuw", "10e eeuw"], correct: 1, exp: "8e eeuw."},
+                {q: "Wat bestudeert een archeoloog?", options: ["Sterren", "Oude stenen en resten in de grond", "Alleen boeken", "Weer"], correct: 1, exp: "Materiële overblijfselen."},
+                {q: "Chronologische volgorde?", options: ["Groot naar klein", "Van vroeger naar later", "Alfabet", "Dichtbij"], correct: 1, exp: "Tijdorde."},
+                {q: "Secundaire bron?", options: ["Voorwerp uit de tijd", "Werk gemaakt naderhand op basis van bronnen", "Munt", "Ooggetuige"], correct: 1, exp: "Later gemaakt."},
+                {q: "Eeuw 1901 t/m 2000?", options: ["19e", "20e", "21e", "18e"], correct: 1, exp: "20e eeuw."},
+                {q: "Wat is een anachronisme?", options: ["Fout in de tijd", "Oude kalender", "Dinosaurus", "Schilderij"], correct: 0, exp: "Niet passend in de tijd."},
+                {q: "Uitvinding schrift in welke tijd?", options: ["Prehistorie", "Oudheid", "Middeleeuwen", "Moderne Tijd"], correct: 1, exp: "Oudheid."},
+                {q: "Tijd vóór het schrift?", options: ["Middeleeuwen", "Prehistorie", "Oudheid", "Renaissance"], correct: 1, exp: "Prehistorie."},
+                {q: "Leefwijze Paleolithicum?", options: ["Boeren", "Jagers-verzamelaars", "Fabrieksarbeiders", "Ridders"], correct: 1, exp: "Nomaden."},
+                {q: "Neolithische Revolutie?", options: ["Stoommachine", "Landbouw en vaste dorpen", "Amerika", "Kerken"], correct: 1, exp: "Landbouwrevolutie."},
+                {q: "Betekenis v.Chr.?", options: ["Vanaf", "Vóór Christus", "Volgens", "Vroeg"], correct: 1, exp: "Vóór Christus."},
+                {q: "Verst in het verleden?", options: ["500 n.Chr.", "100 v.Chr.", "2500 v.Chr.", "2026"], correct: 2, exp: "2500 v.Chr."},
+                {q: "Millennium?", options: ["10 jaar", "100 jaar", "1000 jaar", "10.000"], correct: 2, exp: "1000 jaar."},
+                {q: "Decennium?", options: ["10 jaar", "50 jaar", "100 jaar", "5 jaar"], correct: 0, exp: "10 jaar."},
+                {q: "Mondelinge bron?", options: ["Boek", "Verhalen en interviews doorverteld", "Bijl", "Schilderij"], correct: 1, exp: "Gesproken overgedragen."},
+                {q: "Drie historische vragen?", options: ["Wie, wat, waar", "Betrouwbaarheid, Representativiteit en Bruikbaarheid", "Groot, klein", "Kleur, vorm"], correct: 1, exp: "Kritische bronnenanalyse."},
+                {q: "Piramides gebouwd door?", options: ["Romeinen", "Griekse", "Egyptenaren", "Kelten"], correct: 2, exp: "Egyptenaren."},
+                {q: "Waarom eerste beschavingen bij rivieren?", options: ["Uitzicht", "Vruchtbare grond, water en transport", "Geen mensen", "Goud"], correct: 1, exp: "Landbouw en water."},
+                {q: "Schrift van Egyptenaren?", options: ["Spijkerschrift", "Hiërogliefen", "Latijn", "Runen"], correct: 1, exp: "Hiërogliefen."},
+                {q: "Oudste schrift in kleitabletten?", options: ["Hiërogliefen", "Spijkerschrift", "Grieks", "Braille"], correct: 1, exp: "Spijkerschrift."},
+                {q: "Polytheïsme?", options: ["Eén god", "Meerdere goden", "Niet geloven", "Koningen"], correct: 1, exp: "Meerdere goden."},
+                {q: "Na de Middeleeuwen?", options: ["Oudheid", "Prehistorie", "Vroegmoderne Tijd", "Romeinse tijd"], correct: 2, exp: "Vroegmoderne Tijd."},
+                {q: "Wat gebeurde in 476?", options: ["Geboorte", "Val West-Romeinse Rijk", "Amerika", "Eerste Wereldoorlog"], correct: 1, exp: "Val West-Romeinse Rijk."},
+                {q: "In welke eeuw viel 476?", options: ["4e", "5e", "6e", "47e"], correct: 1, exp: "5e eeuw."},
+                {q: "Romeinse aquaducten?", options: ["Paardenraces", "Water naar steden brengen", "Muur", "Schepen"], correct: 1, exp: "Watertransport."},
+                {q: "Colosseum in Rome?", options: ["Paleis", "Amfitheater voor gladiatoren", "Bibliotheek", "Badhuis"], correct: 1, exp: "Amfitheater."},
+                {q: "Eerste democratie in?", options: ["Sparta", "Athene", "Rome", "Troje"], correct: 1, exp: "Athene."},
+                {q: "Wat was een 'polis'?", options: ["Politie", "Zelfstandige stadstaat", "Schip", "Tempel"], correct: 1, exp: "Stadstaat."},
+                {q: "Veldheer die Gallië veroverde?", options: ["Alexander", "Julius Caesar", "Nero", "Hannibal"], correct: 1, exp: "Julius Caesar."},
+                {q: "Romanisering?", options: ["Overnemen Romeinse cultuur", "Verwoesten Rome", "Piramides", "Christendom"], correct: 0, exp: "Overnemen cultuur."},
+                {q: "Taal van Romeinen?", options: ["Grieks", "Latijn", "Frans", "Germaans"], correct: 1, exp: "Latijn."},
+                {q: "Hofstelsel?", options: ["Rechtssysteem", "Landgoederen met horigen voor bescherming", "Tuinen", "Handel"], correct: 1, exp: "Zelfvoorzienende domeinen."},
+                {q: "Horigen?", options: ["Kooplieden", "Gebonden boeren aan land van heer", "Ridders", "Monniken"], correct: 1, exp: "Gebonden aan de grond."},
+                {q: "Feodalisme (leenstelsel)?", options: ["Grond uitlenen in ruil voor trouw en steun", "Geld lenen", "Slaven", "Kathedralen"], correct: 0, exp: "Grond in ruil voor trouw."},
+                {q: "Tijd van monniken en ridders?", options: ["Geen boeren", "Christendom en ridders centraal", "Iedereen in klooster", "Alleen oorlog"], correct: 1, exp: "Vroege middeleeuwen."},
+                {q: "Karel de Grote gekroond in?", options: ["Jaartal 500", "Jaartal 800", "Jaartal 1000", "Jaartal 1200"], correct: 1, exp: "Jaartal 800."}
             ]
         };
 
@@ -900,13 +817,10 @@
             document.getElementById('lesson-selectie').classList.add('hidden');
             document.getElementById('oefeningen').classList.add('hidden');
             document.getElementById('samenvatting-sectie').classList.remove('hidden');
-            document.getElementById('summary-title').innerText = `Uitgebreide Samenvatting: ${subject.toUpperCase()}`;
-            document.getElementById('summary-content').innerHTML = summaries[subject] || "<p>Samenvatting wordt geladen.</p>";
+            document.getElementById('summary-title').innerText = `Samenvatting: ${subject.toUpperCase()}`;
+            document.getElementById('summary-content').innerHTML = summaries[subject] || "<p>Niet beschikbaar.</p>";
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            document.getElementById('start-quiz-from-summary').onclick = () => {
-                openLessonSelector(subject);
-            };
+            document.getElementById('start-quiz-from-summary').onclick = () => openLessonSelector(subject);
         }
 
         function closeSummary() {
@@ -929,43 +843,27 @@
             lessons.forEach((les) => {
                 const btn = document.createElement('button');
                 btn.className = "w-full bg-slate-800/80 border border-slate-700/80 hover:bg-slate-800 hover:border-emerald-500 text-left p-4 rounded-2xl transition flex flex-col gap-1 group";
-                btn.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-emerald-300 text-sm">${les.name}</span>
-                        <span class="text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700">10 Vragen</span>
-                    </div>
-                    <span class="text-xs text-slate-400">${les.desc}</span>
-                `;
+                btn.innerHTML = `<div class="flex justify-between items-center"><span class="font-bold text-emerald-300 text-sm">${les.name}</span><span class="text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700">10 Vragen</span></div><span class="text-xs text-slate-400">${les.desc}</span>`;
                 btn.onclick = () => startQuizWithLesson(les.id);
                 container.appendChild(btn);
             });
 
             const allBtn = document.createElement('button');
             allBtn.className = "w-full bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-300 p-4 rounded-2xl font-bold transition flex items-center justify-between mt-4";
-            allBtn.innerHTML = `
-                <span>🔥 Alle 40 vragen door elkaar</span>
-                <span class="text-xs font-normal text-slate-400">Complete examentest</span>
-            `;
+            allBtn.innerHTML = `<span>🔥 Alle 40 vragen door elkaar</span><span class="text-xs font-normal text-slate-400">Examentest</span>`;
             allBtn.onclick = () => startQuizWithLesson('alle');
             container.appendChild(allBtn);
-
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function getQuestionsForLesson(subject, lessonId) {
             const allQuestions = questionDatabase[subject] || [];
-            if (lessonId === 'alle') {
-                return shuffleArray([...allQuestions]);
-            }
-
-            let startIdx = 0;
-            let endIdx = 10;
+            if (lessonId === 'alle') return shuffleArray([...allQuestions]);
+            let startIdx = 0, endIdx = 10;
             if (lessonId === 'les2') { startIdx = 10; endIdx = 20; }
             else if (lessonId === 'les3') { startIdx = 20; endIdx = 30; }
             else if (lessonId === 'les4') { startIdx = 30; endIdx = 40; }
-
-            const slice = allQuestions.slice(startIdx, endIdx);
-            return shuffleArray(slice.length > 0 ? slice : allQuestions);
+            return shuffleArray(allQuestions.slice(startIdx, endIdx));
         }
 
         function startQuizWithLesson(lessonId) {
@@ -973,6 +871,7 @@
             currentQuestionsList = getQuestionsForLesson(currentSubject, lessonId);
             currentIndex = 0;
             score = 0;
+            streak = 0;
             roundScore = 0;
             roundCount = 1;
             studentAnswersRecord = [];
@@ -989,12 +888,11 @@
 
             document.getElementById('quiz-title').innerText = `${currentSubject.toUpperCase()} (${lessonTitle})`;
             document.getElementById('subject-title').innerText = `${currentSubject} • ${lessonTitle}`;
-            document.getElementById('round-tracker').innerText = `Ronde ${roundCount}`;
-            
             loadQuestion();
         }
 
         function resetToSelection() {
+            clearInterval(questionTimer);
             document.getElementById('oefeningen').classList.add('hidden');
             document.getElementById('samenvatting-sectie').classList.add('hidden');
             document.getElementById('lesson-selectie').classList.add('hidden');
@@ -1010,15 +908,58 @@
             return shuffled;
         }
 
+        function startTimer() {
+            clearInterval(questionTimer);
+            timeLeft = 15;
+            const timerDisplay = document.getElementById('timer-display');
+            timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+            
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            const qData = currentQuestionsList[currentIndex];
+            const buttons = document.querySelectorAll('#options-container button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qData.correct) btn.className = "w-full text-left bg-emerald-950/60 border border-emerald-500 text-emerald-200 p-4 rounded-xl text-sm font-medium";
+                else btn.className = "w-full text-left bg-slate-900 border border-slate-800 text-slate-600 p-4 rounded-xl text-sm font-medium opacity-50";
+            });
+
+            studentAnswersRecord.push({
+                question: qData.q,
+                selected: "Tijd verstreken ⏱️",
+                correctAnswer: qData.options[qData.correct],
+                isCorrect: false
+            });
+
+            streak = 0;
+            updateStreakUI();
+
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.remove('hidden');
+            feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-medium bg-rose-950/80 text-rose-300 border border-rose-800";
+            feedbackBox.innerHTML = "⏰ <strong>Tijd is om!</strong> " + qData.exp;
+            document.getElementById('next-question-btn').classList.remove('hidden');
+        }
+
         function loadQuestion() {
+            startTimer();
             const qData = currentQuestionsList[currentIndex];
             const total = currentQuestionsList.length;
-            const progressPercent = Math.round(((currentIndex) / total) * 100);
+            const progressPercent = Math.round((currentIndex / total) * 100);
             
             document.getElementById('progress-bar').style.width = `${progressPercent}%`;
             document.getElementById('question-counter').innerText = `Vraag ${currentIndex + 1} van ${total}`;
-            document.getElementById('round-tracker').innerText = `Ronde ${roundCount}`;
             document.getElementById('score-tracker').innerText = `Score: ${score}`;
+            updateStreakUI();
             document.getElementById('question-text').innerText = qData.q;
             
             const optionsContainer = document.getElementById('options-container');
@@ -1036,7 +977,15 @@
             document.getElementById('next-question-btn').classList.add('hidden');
         }
 
+        function updateStreakUI() {
+            const el = document.getElementById('streak-counter');
+            el.innerText = `🔥 Streak: ${streak}`;
+            if (streak > 1) el.classList.add('pulse-streak');
+            else el.classList.remove('pulse-streak');
+        }
+
         function checkAnswer(selectedIdx, selectedOpt) {
+            clearInterval(questionTimer);
             const qData = currentQuestionsList[currentIndex];
             const buttons = document.querySelectorAll('#options-container button');
             const feedbackBox = document.getElementById('feedback-box');
@@ -1068,14 +1017,16 @@
                 feedbackBox.innerHTML = "✅ <strong>Juist!</strong> " + qData.exp;
                 score++;
                 roundScore++;
+                streak++;
             } else {
                 feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-medium bg-rose-950/80 text-rose-300 border border-rose-800";
                 feedbackBox.innerHTML = "❌ <strong>Helaas.</strong> " + qData.exp;
+                streak = 0;
             }
 
             document.getElementById('score-tracker').innerText = `Score: ${score}`;
+            updateStreakUI();
             nextBtn.classList.remove('hidden');
-            nextBtn.innerText = "Volgende vraag →";
         }
 
         function nextQuestion() {
@@ -1095,7 +1046,7 @@
 
         async function saveResultToDatabase() {
             const newResult = {
-                name: currentStudentName || "Admin / Beheerder",
+                name: currentStudentName || "Anonieme leerling",
                 subject: `${currentSubject} (Les ${currentLesson} - Ronde ${roundCount})`,
                 score: roundScore,
                 total: currentQuestionsList.length,
@@ -1125,9 +1076,7 @@
             try {
                 const res = await fetch(`${FIREBASE_URL}/results.json`);
                 const data = await res.json();
-                if (data) {
-                    results = Object.values(data);
-                }
+                if (data) results = Object.values(data);
             } catch (e) {
                 console.warn("Kon online resultaten niet ophalen:", e);
             }
@@ -1141,12 +1090,12 @@
 
             container.innerHTML = '';
             results.slice().reverse().forEach((res) => {
-                const studentName = res.name || currentStudentName || "Anonieme leerling";
-                const subjectName = res.subject || currentSubject || "Oefening";
+                const studentName = res.name || "Anonieme leerling";
+                const subjectName = res.subject || "Oefening";
                 const scoreVal = res.score !== undefined ? res.score : 0;
                 const totalVal = res.total || 10;
                 const percentage = totalVal > 0 ? Math.round((scoreVal / totalVal) * 100) : 0;
-                const dateStr = res.date || "Onbekende datum";
+                const dateStr = res.date || "Onbekend";
 
                 let detailsHtml = '';
                 if (res.details && res.details.length > 0) {
@@ -1160,19 +1109,7 @@
 
                 const item = document.createElement('div');
                 item.className = "bg-slate-950 p-4 rounded-2xl border border-slate-800 text-sm";
-                item.innerHTML = `
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <span class="font-bold text-white text-base">👤 ${studentName}</span>
-                            <span class="ml-2 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded-lg font-semibold uppercase">${subjectName}</span>
-                        </div>
-                        <span class="text-xs text-slate-500">${dateStr}</span>
-                    </div>
-                    <div class="mt-2 font-semibold text-slate-300">
-                        Score: <span class="text-emerald-400">${scoreVal} / ${totalVal}</span> (${percentage}%)
-                    </div>
-                    ${detailsHtml}
-                `;
+                item.innerHTML = `<div class="flex justify-between items-start"><div><span class="font-bold text-white text-base">👤 ${studentName}</span><span class="ml-2 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded-lg font-semibold uppercase">${subjectName}</span></div><span class="text-xs text-slate-500">${dateStr}</span></div><div class="mt-2 font-semibold text-slate-300">Score: <span class="text-emerald-400">${scoreVal} / ${totalVal}</span> (${percentage}%)</div>${detailsHtml}`;
                 container.appendChild(item);
             });
         }
