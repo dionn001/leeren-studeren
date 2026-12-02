@@ -3,328 +3,294 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega ExamenTrainer 1A - December 2026 (Pro Interactive Edition)</title>
+    <title>Mega ExamenTrainer 1A - December 2026 (Pro UI Edition)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #0b0f19;
-            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #030712 60%);
+            color: #f3f4f6;
         }
-        ::-webkit-scrollbar {
-            width: 8px;
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
         }
-        ::-webkit-scrollbar-track {
-            background: #0b0f19;
+        .subject-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #10b981;
+        .subject-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 12px 25px -5px rgba(16, 185, 129, 0.25);
         }
         .fade-in {
-            animation: fadeIn 0.3s ease-in-out;
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .glow-effect {
-            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
+        .streak-pop {
+            animation: pop 0.4s ease;
         }
-        .pulse-streak {
-            animation: pulseStreak 0.5s ease-in-out;
-        }
-        @keyframes pulseStreak {
+        @keyframes pop {
             0% { transform: scale(1); }
-            50% { transform: scale(1.1); color: #34d399; }
+            50% { transform: scale(1.2); color: #fbbf24; }
             100% { transform: scale(1); }
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
 
-    <!-- ===================================================================== -->
-    <!-- ONDERHOUDSMODUS SCHERM                                                -->
-    <!-- ===================================================================== -->
-    <div id="maintenance-screen" class="fixed inset-0 bg-slate-950 text-white z-[120] hidden flex items-center justify-center p-4">
-        <div class="max-w-md w-full text-center bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+    <!-- ONDERHOUDSMODUS -->
+    <div id="maintenance-screen" class="fixed inset-0 bg-gray-950/95 backdrop-blur-xl z-[120] hidden flex items-center justify-center p-4">
+        <div class="max-w-md w-full text-center glass-card p-8 rounded-3xl">
             <div class="text-6xl mb-4">🛠️</div>
-            <h2 class="text-2xl font-bold mb-2">Maintenance Mode Actief</h2>
-            <p class="text-slate-400 text-sm mb-6">
-                De oefenomgeving is tijdelijk gesloten voor leerlingen wegens onderhoud.
-                Ben jij de beheerder? Log dan hieronder in om toch door te oefenen.
-            </p>
-            <div class="space-y-3">
-                <button onclick="openAdminModal()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3.5 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-900/30">
-                    🔐 Admin Inloggen & Oefenen
-                </button>
-            </div>
+            <h2 class="text-2xl font-extrabold mb-2 text-white">Onderhoudsmodus Actief</h2>
+            <p class="text-gray-400 text-sm mb-6">De oefenomgeving wordt momenteel bijgewerkt.</p>
+            <button onclick="openAdminModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 px-5 py-3.5 rounded-2xl text-sm font-bold transition shadow-lg">
+                🔐 Admin Inloggen
+            </button>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- HEADER NAVIGATIE                                                      -->
-    <!-- ===================================================================== -->
-    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+    <!-- HEADER -->
+    <header class="bg-gray-950/60 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToSelection()">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                    <span class="text-xl">🌿</span>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-indigo-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <span class="text-xl">⚡</span>
                 </div>
                 <div>
-                    <span class="text-lg font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent block leading-none">
-                        Mega ExamenTrainer 1A
+                    <span class="text-lg font-extrabold bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300 bg-clip-text text-transparent block leading-none">
+                        ExamenTrainer 1A
                     </span>
-                    <span class="text-[11px] text-slate-400">December 2026 • Pro Interactive Edition</span>
+                    <span class="text-[11px] text-indigo-300/80 font-semibold tracking-wide">PRO UI EDITION • 2026</span>
                 </div>
             </div>
-            <nav class="flex space-x-3 md:space-x-4 text-sm font-medium items-center">
-                <span id="admin-badge" class="hidden bg-emerald-950 text-emerald-400 border border-emerald-700 px-2.5 py-1 rounded-lg text-xs font-bold">
-                    🛡️ ADMIN ACTIEF
+            <nav class="flex space-x-3 items-center">
+                <span id="admin-badge" class="hidden bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-xl text-xs font-bold">
+                    🛡️ ADMIN
                 </span>
-                <span id="user-display" class="text-emerald-400 font-semibold hidden md:inline"></span>
-                <button onclick="openAdminModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
-                    🔐 Admin Panel
+                <span id="user-display" class="text-emerald-300 font-bold text-sm hidden md:inline bg-white/5 px-3 py-1.5 rounded-xl border border-white/10"></span>
+                <button onclick="openAdminModal()" class="bg-white/10 hover:bg-white/20 border border-white/10 px-4 py-2.5 rounded-xl text-xs font-bold transition text-white">
+                    🔐 Admin
                 </button>
             </nav>
         </div>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- INLOGSCHERM VOOR LEERLINGEN                                           -->
-    <!-- ===================================================================== -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[100] flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl max-w-md w-full text-center relative glow-effect">
-            <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-slate-500 hover:text-emerald-400 font-medium transition">
-                🔐 Admin Panel
+    <!-- INLOGSCHERM -->
+    <div id="login-screen" class="fixed inset-0 bg-gray-950/90 backdrop-blur-xl z-[100] flex items-center justify-center p-4">
+        <div class="glass-card p-8 rounded-3xl max-w-md w-full text-center relative border border-emerald-500/30">
+            <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-gray-400 hover:text-emerald-400 font-semibold transition">
+                Admin?
             </button>
-            <div class="text-5xl mb-3">🚀</div>
-            <h2 class="text-2xl font-bold text-white mb-2">Klaar voor je Examen?</h2>
-            <p class="text-slate-400 text-sm mb-6">
-                Vul je voor- en achternaam in om je voortgang en scores op te slaan:
-            </p>
-            <input type="text" id="student-name-input" placeholder="Jouw volledige naam (bijv. Dion)" onkeydown="if(event.key==='Enter') startSession()" class="w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-2xl mb-4 focus:outline-none focus:border-emerald-500 text-sm text-white placeholder-slate-600 transition">
-            <button onclick="startSession()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">
-                Start met oefenen
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center text-3xl shadow-lg">🚀</div>
+            <h2 class="text-2xl font-extrabold text-white mb-2">Klaar voor je Examen?</h2>
+            <p class="text-gray-400 text-sm mb-6">Vul je naam in om je scores, tijd en streaks bij te houden:</p>
+            <input type="text" id="student-name-input" placeholder="Jouw naam (bijv. Dion)" onkeydown="if(event.key==='Enter') startSession()" class="w-full px-4 py-3.5 bg-gray-900/90 border border-white/15 rounded-2xl mb-4 focus:outline-none focus:border-emerald-400 text-sm text-white placeholder-gray-500 transition">
+            <button onclick="startSession()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 py-3.5 rounded-2xl font-extrabold transition shadow-lg shadow-emerald-500/25">
+                Start met oefenen →
             </button>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- HERO SECTIE                                                           -->
-    <!-- ===================================================================== -->
-    <section class="bg-gradient-to-b from-slate-900 to-slate-950 py-12 px-4 text-center border-b border-slate-800/60">
+    <!-- HERO -->
+    <section class="py-10 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold bg-emerald-950/60 border border-emerald-800/50 px-3 py-1 rounded-full inline-block mb-3">
-                Live Interactive Mode 2026
+            <span class="text-xs uppercase tracking-widest text-indigo-300 font-extrabold bg-indigo-500/20 border border-indigo-400/30 px-4 py-1.5 rounded-full inline-block mb-3">
+                ✨ Vernieuwde Interface & Live Timer
             </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Kies je vak én specifieke les</h1>
-            <p class="text-slate-400 text-sm md:text-base">
-                Oefen gericht per les of hoofdstuk met ingebouwde timer en streak-systeem!
-            </p>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight text-white">Kies je vak & start je sessie</h1>
+            <p class="text-gray-400 text-sm md:text-base">Train met 15-seconden timers, live streaks en directe uitleg per vraag.</p>
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MAIN CONTENT                                                          -->
-    <!-- ===================================================================== -->
-    <main class="max-w-5xl mx-auto px-4 py-8 flex-grow space-y-8 w-full">
+    <!-- MAIN -->
+    <main class="max-w-5xl mx-auto px-4 py-2 flex-grow space-y-8 w-full">
 
-        <!-- VAKKEN KIEZEN GRID -->
-        <section id="selectie" class="bg-slate-900/60 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl fade-in">
-            <h2 class="text-xl font-bold text-white mb-2 text-center">Beschikbare Vakken & Modules:</h2>
-            <p class="text-xs text-slate-400 text-center mb-6">Elk vak bevat 4 diepgaande lessen met in totaal 40 unieke vragen.</p>
-            
+        <!-- VAKKEN GRID -->
+        <section id="selectie" class="glass-card p-6 md:p-8 rounded-3xl fade-in">
+            <h2 class="text-lg font-extrabold text-white mb-6 text-center">Selecteer een vak om te oefenen:</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 
-                <!-- Biotoopstudie -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-emerald-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <!-- Biotoop -->
+                <div class="subject-card p-5 rounded-2xl hover:border-emerald-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">🌿</span>
-                            <span class="text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">🌿</span>
+                            <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-emerald-400 text-base mb-1">Biotoopstudie & Natuurw.</h3>
-                        <p class="text-xs text-slate-400 mb-4">Biotische/abiotische factoren, voedselketens, fotosynthese en biodiversiteit.</p>
+                        <h3 class="font-extrabold text-emerald-300 text-lg mb-1">Biotoopstudie</h3>
+                        <p class="text-xs text-gray-400 mb-5">Biotische/abiotische factoren, voedselketens en fotosynthese.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('biotoop')" class="flex-1 bg-emerald-950 text-emerald-300 hover:bg-emerald-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('biotoop')" class="flex-1 bg-emerald-600 text-white hover:bg-emerald-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('biotoop')" class="flex-1 bg-white/10 text-emerald-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('biotoop')" class="flex-1 bg-emerald-500 text-gray-950 hover:bg-emerald-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Wiskunde -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-indigo-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <div class="subject-card p-5 rounded-2xl hover:border-indigo-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">📐</span>
-                            <span class="text-[11px] bg-indigo-950 text-indigo-300 border border-indigo-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">📐</span>
+                            <span class="text-[11px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-indigo-400 text-base mb-1">Wiskunde</h3>
-                        <p class="text-xs text-slate-400 mb-4">Getallenleer, volgorde van bewerkingen, breuken, machten en vergelijkingen.</p>
+                        <h3 class="font-extrabold text-indigo-300 text-lg mb-1">Wiskunde</h3>
+                        <p class="text-xs text-gray-400 mb-5">Bewerkingen, breuken, machten en vergelijkingen.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('wiskunde')" class="flex-1 bg-indigo-950 text-indigo-300 hover:bg-indigo-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('wiskunde')" class="flex-1 bg-indigo-600 text-white hover:bg-indigo-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('wiskunde')" class="flex-1 bg-white/10 text-indigo-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('wiskunde')" class="flex-1 bg-indigo-500 text-white hover:bg-indigo-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Aardrijkskunde -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-teal-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <div class="subject-card p-5 rounded-2xl hover:border-teal-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">🌍</span>
-                            <span class="text-[11px] bg-teal-950 text-teal-300 border border-teal-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">🌍</span>
+                            <span class="text-[11px] bg-teal-500/20 text-teal-300 border border-teal-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-teal-400 text-base mb-1">Aardrijkskunde</h3>
-                        <p class="text-xs text-slate-400 mb-4">Coördinaten, schaalberekening, hoogtelijnen, klimaten en windrichtingen.</p>
+                        <h3 class="font-extrabold text-teal-300 text-lg mb-1">Aardrijkskunde</h3>
+                        <p class="text-xs text-gray-400 mb-5">Coördinaten, schaal, hoogtelijnen en klimaten.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('aardrijkskunde')" class="flex-1 bg-teal-950 text-teal-300 hover:bg-teal-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('aardrijkskunde')" class="flex-1 bg-teal-600 text-white hover:bg-teal-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('aardrijkskunde')" class="flex-1 bg-white/10 text-teal-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('aardrijkskunde')" class="flex-1 bg-teal-500 text-gray-950 hover:bg-teal-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Nederlands -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-amber-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <div class="subject-card p-5 rounded-2xl hover:border-amber-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">🇳🇱</span>
-                            <span class="text-[11px] bg-amber-950 text-amber-300 border border-amber-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">🇳🇱</span>
+                            <span class="text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-amber-400 text-base mb-1">Nederlands</h3>
-                        <p class="text-xs text-slate-400 mb-4">Werkwoordspelling ('t kofschip), zinsontleding, woordsoorten en stijlfiguren.</p>
+                        <h3 class="font-extrabold text-amber-300 text-lg mb-1">Nederlands</h3>
+                        <p class="text-xs text-gray-400 mb-5">Werkwoordspelling ('t kofschip), zinsontleding en stijlfiguren.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('nederlands')" class="flex-1 bg-amber-950 text-amber-300 hover:bg-amber-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('nederlands')" class="flex-1 bg-amber-600 text-white hover:bg-amber-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('nederlands')" class="flex-1 bg-white/10 text-amber-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('nederlands')" class="flex-1 bg-amber-500 text-gray-950 hover:bg-amber-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Frans -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-rose-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <div class="subject-card p-5 rounded-2xl hover:border-rose-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">🇫🇷</span>
-                            <span class="text-[11px] bg-rose-950 text-rose-300 border border-rose-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">🇫🇷</span>
+                            <span class="text-[11px] bg-rose-500/20 text-rose-300 border border-rose-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-rose-400 text-base mb-1">Frans</h3>
-                        <p class="text-xs text-slate-400 mb-4">Être, avoir, aller, werkwoorden op -er, ontkenning, lidwoorden en getallen.</p>
+                        <h3 class="font-extrabold text-rose-300 text-lg mb-1">Frans</h3>
+                        <p class="text-xs text-gray-400 mb-5">Être, avoir, aller, werkwoorden op -er en ontkenning.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('frans')" class="flex-1 bg-rose-950 text-rose-300 hover:bg-rose-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('frans')" class="flex-1 bg-rose-600 text-white hover:bg-rose-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('frans')" class="flex-1 bg-white/10 text-rose-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('frans')" class="flex-1 bg-rose-500 text-white hover:bg-rose-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Engels -->
-                <div class="p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-sky-500 hover:bg-slate-800 transition flex flex-col justify-between group">
+                <div class="subject-card p-5 rounded-2xl hover:border-sky-400 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-2xl">🇬🇧</span>
-                            <span class="text-[11px] bg-sky-950 text-sky-300 border border-sky-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">🇬🇧</span>
+                            <span class="text-[11px] bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <h3 class="font-bold text-sky-400 text-base mb-1">Engels</h3>
-                        <p class="text-xs text-slate-400 mb-4">Present Simple, Present Continuous, To Be, To Have Got en voorzetsels.</p>
+                        <h3 class="font-extrabold text-sky-300 text-lg mb-1">Engels</h3>
+                        <p class="text-xs text-gray-400 mb-5">Present Simple, Continuous, To Be en voorzetsels.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('engels')" class="flex-1 bg-sky-950 text-sky-300 hover:bg-sky-900 py-2 rounded-xl text-xs font-semibold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('engels')" class="flex-1 bg-sky-600 text-white hover:bg-sky-500 py-2 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('engels')" class="flex-1 bg-white/10 text-sky-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('engels')" class="flex-1 bg-sky-500 text-gray-950 hover:bg-sky-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
                 <!-- Geschiedenis -->
-                <div class="sm:col-span-2 lg:col-span-3 p-5 rounded-2xl bg-slate-800/40 border border-slate-700/60 hover:border-purple-500 hover:bg-slate-800 transition flex flex-col md:flex-row justify-between items-start md:items-center gap-4 group">
+                <div class="sm:col-span-2 lg:col-span-3 subject-card p-5 rounded-2xl hover:border-purple-400 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="text-2xl">📜</span>
-                            <h3 class="font-bold text-purple-400 text-base">Geschiedenis</h3>
-                            <span class="text-[11px] bg-purple-950 text-purple-300 border border-purple-800/60 px-2 py-0.5 rounded-full font-semibold">4 Lessen</span>
+                        <div class="flex items-center gap-2.5 mb-1">
+                            <span class="text-3xl">📜</span>
+                            <h3 class="font-extrabold text-purple-300 text-lg">Geschiedenis</h3>
+                            <span class="text-[11px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2.5 py-0.5 rounded-full font-bold">4 Lessen</span>
                         </div>
-                        <p class="text-xs text-slate-400">Historische bronnen, eeuwen rekenen, periodisering, Prehistorie, Oudheid en Middeleeuwen.</p>
+                        <p class="text-xs text-gray-400">Bronnen, eeuwen rekenen, Prehistorie, Oudheid en Middeleeuwen.</p>
                     </div>
                     <div class="flex space-x-2 w-full md:w-auto shrink-0">
-                        <button onclick="openSummary('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-purple-950 text-purple-300 hover:bg-purple-900 py-2.5 rounded-xl text-xs font-semibold transition">📖 Lees Samenvatting</button>
-                        <button onclick="openLessonSelector('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-purple-600 text-white hover:bg-purple-500 py-2.5 rounded-xl text-xs font-semibold transition">📚 Kies Les</button>
+                        <button onclick="openSummary('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-white/10 text-purple-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-purple-500 text-white hover:bg-purple-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- ================================================================= -->
-        <!-- LESSEN KIEZEN SECTIE                                              -->
-        <!-- ================================================================= -->
-        <section id="lesson-selectie" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl hidden fade-in max-w-xl mx-auto text-center">
-            <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                <h2 id="lesson-selector-title" class="text-xl font-bold text-white">Kies een les</h2>
-                <button onclick="resetToSelection()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">
-                    ← Terug
-                </button>
+        <!-- LESSEN SELECTIE -->
+        <section id="lesson-selectie" class="glass-card p-6 md:p-8 rounded-3xl hidden fade-in max-w-xl mx-auto text-center">
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h2 id="lesson-selector-title" class="text-lg font-extrabold text-white">Kies een les</h2>
+                <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">← Terug</button>
             </div>
-            <p class="text-slate-400 text-sm mb-6">Selecteer welk hoofdstuk of welke les je wilt oefenen:</p>
             <div id="lesson-buttons-container" class="space-y-3"></div>
         </section>
 
-        <!-- ================================================================= -->
-        <!-- SAMENVATTING SECTIE                                               -->
-        <!-- ================================================================= -->
-        <section id="samenvatting-sectie" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl hidden fade-in">
-            <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                <h2 id="summary-title" class="text-xl font-bold text-white">Samenvatting</h2>
-                <button onclick="closeSummary()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl font-medium transition">
-                    ← Terug
-                </button>
+        <!-- SAMENVATTING -->
+        <section id="samenvatting-sectie" class="glass-card p-6 md:p-8 rounded-3xl hidden fade-in">
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h2 id="summary-title" class="text-lg font-extrabold text-white">Samenvatting</h2>
+                <button onclick="closeSummary()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">← Terug</button>
             </div>
-            <div id="summary-content" class="text-slate-300 space-y-6 text-sm md:text-base leading-relaxed"></div>
-            <div class="mt-8 pt-6 border-t border-slate-800 text-center">
-                <button id="start-quiz-from-summary" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-2xl font-semibold transition shadow-lg shadow-emerald-600/20">
-                    Kies een les om te oefenen 🚀
+            <div id="summary-content" class="text-gray-200 space-y-4 text-sm leading-relaxed"></div>
+            <div class="mt-8 pt-6 border-t border-white/10 text-center">
+                <button id="start-quiz-from-summary" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 px-8 py-3.5 rounded-2xl font-extrabold transition shadow-lg">
+                    Start oefening →
                 </button>
             </div>
         </section>
 
-        <!-- ================================================================= -->
-        <!-- QUIZ SECTIE (MET LIVE TIMER & STREAK)                             -->
-        <!-- ================================================================= -->
-        <section id="oefeningen" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-xl hidden fade-in">
-            <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-slate-800 pb-4">
+        <!-- QUIZ SCHERM -->
+        <section id="oefeningen" class="glass-card p-6 md:p-8 rounded-3xl hidden fade-in">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6 border-b border-white/10 pb-4">
                 <div>
-                    <span id="subject-title" class="text-xs font-bold uppercase tracking-wider text-emerald-400">Vak</span>
-                    <h2 id="quiz-title" class="text-xl font-bold text-white">Oefensessie</h2>
+                    <span id="subject-title" class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Vak</span>
+                    <h2 id="quiz-title" class="text-lg font-extrabold text-white">Oefensessie</h2>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="openLessonSelector(currentSubject)" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3.5 py-2 rounded-xl font-medium transition">
-                        Andere les
-                    </button>
-                    <button onclick="resetToSelection()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3.5 py-2 rounded-xl font-medium transition">
-                        Hoofdmenu
-                    </button>
+                    <button onclick="openLessonSelector(currentSubject)" class="text-xs bg-white/10 hover:bg-white/20 text-emerald-300 px-3.5 py-2 rounded-xl font-bold transition">Andere les</button>
+                    <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">Menu</button>
                 </div>
             </div>
 
-            <!-- Voortgangsbalk & Timer -->
-            <div class="flex justify-between items-center text-xs text-slate-400 mb-2 font-medium">
+            <!-- STATUS BALK: VRAAGNUMMER & TIMER -->
+            <div class="flex justify-between items-center text-xs text-gray-300 mb-2 font-bold">
                 <span id="question-counter">Vraag 1 van 10</span>
-                <span id="timer-display" class="text-emerald-400 font-bold">⏱️ 15s</span>
+                <span id="timer-display" class="text-emerald-300 font-extrabold bg-emerald-500/20 px-3.5 py-1 rounded-full border border-emerald-500/40">⏱️ 15s</span>
             </div>
-            <div class="w-full bg-slate-800 h-2 rounded-full mb-6 overflow-hidden">
-                <div id="progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            <div class="w-full bg-gray-900 h-2.5 rounded-full mb-6 overflow-hidden border border-white/5">
+                <div id="progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
 
-            <div id="quiz-card" class="bg-slate-950 p-6 md:p-8 rounded-2xl border border-slate-800">
-                <div class="flex justify-between items-center mb-4">
-                    <span id="streak-counter" class="text-xs font-semibold text-amber-400 bg-amber-950/60 px-3 py-1 rounded-full border border-amber-800/60">🔥 Streak: 0</span>
-                    <span id="score-tracker" class="text-xs font-semibold text-emerald-400 bg-emerald-950 px-3 py-1 rounded-full border border-emerald-800">Score: 0</span>
+            <!-- VRAAG KAART -->
+            <div class="bg-gray-950/80 p-6 md:p-8 rounded-2xl border border-white/10">
+                <div class="flex justify-between items-center mb-5">
+                    <span id="streak-counter" class="text-xs font-extrabold text-amber-300 bg-amber-500/20 px-3.5 py-1.5 rounded-full border border-amber-500/40">🔥 Streak: 0</span>
+                    <span id="score-tracker" class="text-xs font-extrabold text-emerald-300 bg-emerald-500/20 px-3.5 py-1.5 rounded-full border border-emerald-500/40">Score: 0</span>
                 </div>
-                <h3 id="question-text" class="text-lg md:text-xl font-semibold text-white mb-6">Vraag...</h3>
+                <h3 id="question-text" class="text-lg md:text-xl font-bold text-white mb-6 leading-snug">Vraag...</h3>
                 <div id="options-container" class="space-y-3"></div>
-                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-sm font-medium"></div>
-                <button id="next-question-btn" onclick="nextQuestion()" class="hidden mt-6 w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-xl font-semibold transition shadow-lg shadow-emerald-600/20">
+                <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-sm font-semibold"></div>
+                <button id="next-question-btn" onclick="nextQuestion()" class="hidden mt-6 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 py-3.5 rounded-2xl font-extrabold transition shadow-lg">
                     Volgende vraag →
                 </button>
             </div>
@@ -332,60 +298,42 @@
 
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- ADMIN PANEL MODAL                                                     -->
-    <!-- ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] flex flex-col">
-            <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                <h3 class="text-lg font-bold text-white">🔐 Admin Panel & Resultaten</h3>
-                <button onclick="closeAdminModal()" class="text-slate-500 hover:text-white text-2xl font-bold transition">×</button>
+    <!-- ADMIN MODAL -->
+    <div id="admin-modal" class="fixed inset-0 bg-gray-950/85 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] flex flex-col border border-white/15">
+            <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
+                <h3 class="text-lg font-extrabold text-white">🔐 Admin Panel</h3>
+                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">×</button>
             </div>
             
-            <!-- Admin Login Scherm -->
             <div id="admin-login-box" class="py-8 text-center">
-                <p class="text-sm text-slate-400 mb-4">Voer het admin-wachtwoord in om toegang te krijgen:</p>
-                <input type="password" id="admin-pwd-input" placeholder="Wachtwoord" onkeydown="if(event.key==='Enter') checkAdminPassword()" class="px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl w-64 mb-4 text-sm text-center text-white focus:outline-none focus:border-emerald-500 transition">
+                <p class="text-sm text-gray-300 mb-4">Voer het wachtwoord in (2013):</p>
+                <input type="password" id="admin-pwd-input" placeholder="Wachtwoord" onkeydown="if(event.key==='Enter') checkAdminPassword()" class="px-4 py-3 bg-gray-900 border border-white/15 rounded-xl w-64 mb-4 text-sm text-center text-white focus:outline-none focus:border-emerald-400 transition">
                 <br>
-                <button onclick="checkAdminPassword()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-600/20">
-                    Inloggen als Admin
+                <button onclick="checkAdminPassword()" class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 px-8 py-3 rounded-xl text-sm font-extrabold transition">
+                    Inloggen
                 </button>
-                <p id="admin-error" class="text-xs text-rose-500 mt-3 hidden font-medium">Onjuist wachtwoord! Probeer opnieuw.</p>
+                <p id="admin-error" class="text-xs text-rose-400 mt-3 hidden font-bold">Onjuist wachtwoord!</p>
             </div>
 
-            <!-- Admin Dashboard -->
             <div id="admin-dashboard" class="hidden flex-grow overflow-y-auto space-y-6 pr-2">
-                <div class="bg-emerald-950/30 border border-emerald-800/50 p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
-                    <div>
-                        <span class="font-bold text-emerald-300 text-sm block">✅ Ingelogd als Beheerder</span>
-                        <span class="text-xs text-slate-400">Je hebt volledige toegang tot alle modules.</span>
-                    </div>
-                    <button onclick="closeAdminModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-semibold transition shrink-0">
-                        Sluiten →
-                    </button>
+                <div class="bg-emerald-500/15 border border-emerald-500/30 p-4 rounded-2xl flex justify-between items-center">
+                    <span class="font-bold text-emerald-300 text-sm">✅ Ingelogd als Beheerder</span>
+                    <button onclick="closeAdminModal()" class="bg-emerald-500 text-gray-950 px-4 py-2 rounded-xl text-xs font-extrabold">Sluiten</button>
                 </div>
-
-                <div class="flex justify-between items-center pt-2">
-                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Opgeslagen scores van leerlingen</span>
-                    <button onclick="clearAllScores()" class="text-xs bg-rose-950/80 text-rose-300 hover:bg-rose-900 border border-rose-800 px-3 py-1.5 rounded-xl font-medium transition">
-                        Wis alle resultaten
-                    </button>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Scores van leerlingen</span>
+                    <button onclick="clearAllScores()" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/40 px-3 py-1.5 rounded-xl font-bold transition">Wis scores</button>
                 </div>
                 <div id="scores-list-container" class="space-y-3"></div>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- FOOTER                                                                -->
-    <!-- ===================================================================== -->
-    <footer class="bg-slate-950 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-        <p>© 2026 Mega ExamenTrainer 1A • Pro Interactive Edition.</p>
+    <footer class="bg-gray-950/80 border-t border-white/10 py-6 text-center text-xs text-gray-500 mt-12">
+        <p>© 2026 Mega ExamenTrainer 1A • Pro UI Edition.</p>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT LOGICA & INTERACTIEVE FUNCTIES                             -->
-    <!-- ===================================================================== -->
     <script>
         const MAINTENANCE_MODE = false; 
         const FIREBASE_URL = "https://examentrainer-default-rtdb.europe-west1.firebasedatabase.app";
@@ -404,48 +352,355 @@
         let timeLeft = 15;
         window.isAdminLoggedIn = false;
 
+        const summaries = {
+            biotoop: `<div class="bg-emerald-500/10 border border-emerald-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-emerald-300 mb-2">🌿 Biotoopstudie</h3><p class="mb-2"><strong>Biotisch:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p><p class="mb-2"><strong>Abiotisch:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem).</p><p><strong>Voedselketen:</strong> Producenten → Consumenten → Reducenten.</p></div>`,
+            wiskunde: `<div class="bg-indigo-500/10 border border-indigo-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-indigo-300 mb-2">📐 Wiskunde</h3><p class="mb-2"><strong>Volgorde:</strong> 1. Haakjes → 2. Machten/wortels → 3. Vermenigvuldigen/delen → 4. Optellen/aftrekken.</p><p><strong>Hoeken:</strong> Driehoek = 180°, Vierhoek = 360°.</p></div>`,
+            aardrijkskunde: `<div class="bg-teal-500/10 border border-teal-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-teal-300 mb-2">🌍 Aardrijkskunde</h3><p class="mb-2"><strong>Coördinaten:</strong> Evenaar (0° breedte) en Nulmeridiaan (0° lengte).</p><p><strong>Schaal 1:25.000:</strong> 1 cm op de kaart = 250 meter in het echt.</p></div>`,
+            nederlands: `<div class="bg-amber-500/10 border border-amber-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-amber-300 mb-2">🇳🇱 Nederlands</h3><p class="mb-2"><strong>Werkwoorden:</strong> Gebruik <em>'t kofschip</em> voor de verleden tijd en voltooid deelwoord.</p></div>`,
+            frans: `<div class="bg-rose-500/10 border border-rose-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-rose-300 mb-2">🇫🇷 Frans</h3><p class="mb-2"><strong>Basis:</strong> Être (zijn), Avoir (hebben) en regelmatige werkwoorden op -er.</p></div>`,
+            engels: `<div class="bg-sky-500/10 border border-sky-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-sky-300 mb-2">🇬🇧 Engels</h3><p class="mb-2"><strong>Tijden:</strong> Present Simple (gewoontes) vs. Present Continuous (nu bezig).</p></div>`,
+            geschiedenis: `<div class="bg-purple-500/10 border border-purple-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-purple-300 mb-2">📜 Geschiedenis</h3><p class="mb-2"><strong>Eeuwen:</strong> Jaartal 1492 = 15e eeuw. Prehistorie eindigt bij de uitvinding van het schrift.</p></div>`
+        };
+
         const lessonNames = {
             biotoop: [
-                {id: 'les1', name: 'Les 1: Biotische & Abiotische Factoren', desc: 'Wat leeft er en wat zijn niet-levende invloeden?'},
-                {id: 'les2', name: 'Les 2: Voedselketens & Voedselwebben', desc: 'Producenten, consumenten en reducenten.'},
-                {id: 'les3', name: 'Les 3: Planten, Fotosynthese & Bodem', desc: 'Bladgroen, huidmondjes, wortels en humus.'},
-                {id: 'les4', name: 'Les 4: Ecologie, Seizoenen & Aanpassingen', desc: 'Winterslaap, vogeltrek, camouflage en exoten.'}
+                {id: 'les1', name: 'Les 1: Biotische & Abiotische Factoren', desc: 'Wat leeft er en niet-levende invloeden.'},
+                {id: 'les2', name: 'Les 2: Voedselketens & Webben', desc: 'Producenten en consumenten.'},
+                {id: 'les3', name: 'Les 3: Planten & Fotosynthese', desc: 'Bladgroen en wortels.'},
+                {id: 'les4', name: 'Les 4: Ecologie & Aanpassingen', desc: 'Winterslaap en camouflage.'}
             ],
             wiskunde: [
-                {id: 'les1', name: 'Les 1: Bewerkingen & Volgorde', desc: 'Haakjes, machten, wortels, vermenigvuldigen en delen.'},
-                {id: 'les2', name: 'Les 2: Breuken, Procenten & Getallen', desc: 'Breuken optellen, vereenvoudigen en percentages berekenen.'},
-                {id: 'les3', name: 'Les 3: Vergelijkingen & Formules', desc: 'Eenvoudige vergelijkingen oplossen (x berekenen).'},
-                {id: 'les4', name: 'Les 4: Meetkunde, Oppervlakte & Omtrek', desc: 'Hoeken in een driehoek, omtrek en oppervlakte berekenen.'}
+                {id: 'les1', name: 'Les 1: Bewerkingen & Volgorde', desc: 'Haakjes, machten en wortels.'},
+                {id: 'les2', name: 'Les 2: Breuken & Procenten', desc: 'Breuken en percentages.'},
+                {id: 'les3', name: 'Les 3: Vergelijkingen', desc: 'Eenvoudige vergelijkingen oplossen.'},
+                {id: 'les4', name: 'Les 4: Meetkunde & Oppervlakte', desc: 'Omtrek en hoeken.'}
             ],
             aardrijkskunde: [
-                {id: 'les1', name: 'Les 1: Coördinaten, Schaal & Kaarten', desc: 'Evenaar, nulmeridiaan en schaalberekening (1:25.000).'},
-                {id: 'les2', name: 'Les 2: Reliëf & Hoogtelijnen', desc: 'Steile hellingen, toppen en hoogtelijnen op een kaart.'},
-                {id: 'les3', name: 'Les 3: Klimaten, Weer & Windrichtingen', desc: 'Gematigd zeeklimaat, windrichtingen en luchtdruk.'},
-                {id: 'les4', name: 'Les 4: Riviermondingen, Delta\'s & Continenten', desc: 'Bovenloop, estuarium, bevolkingsdichtheid en landen.'}
+                {id: 'les1', name: 'Les 1: Coördinaten & Schaal', desc: 'Evenaar en schaalberekening.'},
+                {id: 'les2', name: 'Les 2: Reliëf & Hoogtelijnen', desc: 'Steile hellingen.'},
+                {id: 'les3', name: 'Les 3: Klimaten & Weer', desc: 'Zeeklimaat en windrichtingen.'},
+                {id: 'les4', name: 'Les 4: Riviermondingen & Delta\'s', desc: 'Continenten.'}
             ],
             nederlands: [
-                {id: 'les1', name: 'Les 1: Werkwoordspelling', desc: 'Tegenwoordige tijd, verleden tijd en \'t kofschip.'},
-                {id: 'les2', name: 'Les 2: Zinsontleding & Woordsoorten', desc: 'Persoonsvorm, onderwerp, lijdend voorwerp en woordsoorten.'},
-                {id: 'les3', name: 'Les 3: Spelling, Meervoud & Verkleinwoorden', desc: 'Lastige woorden, apostrofs, meervouden en stammen.'},
-                {id: 'les4', name: 'Les 4: Stijlfiguren, Spreekwoorden & Zinsbouw', desc: 'Vergelijkingen, spreekwoorden en hoofd- vs. bijzin.'}
+                {id: 'les1', name: 'Les 1: Werkwoordspelling', desc: '\'t kofschip.'},
+                {id: 'les2', name: 'Les 2: Zinsontleding', desc: 'Persoonsvorm en onderwerp.'},
+                {id: 'les3', name: 'Les 3: Spelling & Meervoud', desc: 'Verkleinwoorden.'},
+                {id: 'les4', name: 'Les 4: Stijlfiguren', desc: 'Spreekwoorden.'}
             ],
             frans: [
-                {id: 'les1', name: 'Les 1: Être & Avoir', desc: 'De onmisbare hulpwerkwoorden in de tegenwoordige tijd.'},
-                {id: 'les2', name: 'Les 2: Regelmatige -er werkwoorden & Aller', desc: 'Parler, aimer, écouter en het werkwoord aller.'},
-                {id: 'les3', name: 'Les 3: Ontkenning & Getallen', desc: 'Zinnen ontkennend maken (ne...pas) en getallen 1 tot 40.'},
-                {id: 'les4', name: 'Les 4: Lidwoorden, Woordenschat & Familie', desc: 'Le/la/un/une, familieleden en schoolspullen.'}
+                {id: 'les1', name: 'Les 1: Être & Avoir', desc: 'Hulpwerkwoorden.'},
+                {id: 'les2', name: 'Les 2: Regelmatige -er werkwoorden', desc: 'Parler en aller.'},
+                {id: 'les3', name: 'Les 3: Ontkenning & Getallen', desc: 'Ne...pas.'},
+                {id: 'les4', name: 'Les 4: Lidwoorden & Familie', desc: 'Le/la/un/une.'}
             ],
             engels: [
-                {id: 'les1', name: 'Les 1: Present Simple & Continuous', desc: 'Gewoontes vs. dingen die nu gebeuren.'},
-                {id: 'les2', name: 'Les 2: To Be & To Have Got', desc: 'Vormen van zijn en hebben in het Engels.'},
-                {id: 'les3', name: 'Les 3: Voorzetsels & Tijd', desc: 'In, on, at voor dagen, maanden en kloktijden.'},
-                {id: 'les4', name: 'Les 4: Meervouden, Onregelmatige Werkwoorden & Woordenschat', desc: 'Children, mice, went, saw en huis/school.'}
+                {id: 'les1', name: 'Les 1: Present Simple & Continuous', desc: 'Tijden.'},
+                {id: 'les2', name: 'Les 2: To Be & To Have Got', desc: 'Vormen.'},
+                {id: 'les3', name: 'Les 3: Voorzetsels', desc: 'In, on, at.'},
+                {id: 'les4', name: 'Les 4: Meervouden & Woordenschat', desc: 'Onregelmatig.'}
             ],
             geschiedenis: [
-                {id: 'les1', name: 'Les 1: Bronnen & Eeuwen Berekenen', desc: 'Primaire/secundaire bronnen en jaartallen omzetten naar eeuwen.'},
-                {id: 'les2', name: 'Les 2: Prehistorie & Landbouwrevolutie', desc: 'Jagers-verzamelaars en het ontstaan van vaste dorpen.'},
-                {id: 'les3', name: 'Les 3: De Oude Egyptenaren & Mesopotamië', desc: 'Piramides, hiërogliefen, spijkerschrift en rivieren.'},
-                {id: 'les4', name: 'Les 4: De Grieken, Romeinen & Middeleeuwen', desc: 'Democratie, romanisering, feodalisme en horigen.'}
+                {id: 'les1', name: 'Les 1: Bronnen & Eeuwen', desc: 'Eeuwen berekenen.'},
+                {id: 'les2', name: 'Les 2: Prehistorie', desc: 'Landbouwrevolutie.'},
+                {id: 'les3', name: 'Les 3: Oude Egyptenaren', desc: 'Piramides.'},
+                {id: 'les4', name: 'Les 4: Grieken & Romeinen', desc: 'Democratie.'}
+            ]
+        };
+
+        const questionDatabase = {
+            biotoop: [
+                {q: "Wat noemen we alle levende organismen in een biotoop?", options: ["Abiotisch", "Biotische factoren", "Mineralen", "Gesteenten"], correct: 1, exp: "Levende wezens behoren tot biotische factoren."},
+                {q: "Welke factor is abiotisch?", options: ["Roofdier", "Temperatuur", "Boom", "Schimmel"], correct: 1, exp: "Temperatuur is een niet-levende factor."},
+                {q: "Hoe noemen we planten die zelf voedsel maken?", options: ["Consumenten", "Producenten", "Parasieten", "Reducenten"], correct: 1, exp: "Planten produceren via fotosynthese."},
+                {q: "Wat ruimen reducenten op?", options: ["Zonlicht", "Dood organisch afval", "Stenen", "Zuurstof"], correct: 1, exp: "Bacteriën breken afval af."},
+                {q: "Welk instrument meet temperatuur?", options: ["Barometer", "Thermometer", "Luxmeter", "Hygrometer"], correct: 1, exp: "Thermometer."},
+                {q: "Wat meet een luxmeter?", options: ["Luchtvochtigheid", "Verlichtingssterkte", "Windsnelheid", "Luchtdruk"], correct: 1, exp: "Lichtintensiteit."},
+                {q: "Waarom hebben woestijnplanten naalden?", options: ["Tegen waterverlies", "Voor de sier", "Om zout te vangen", "Om insecten te lokken"], correct: 0, exp: "Minimaliseert verdamping."},
+                {q: "Wat is biodiversiteit?", options: ["Variatie aan leven", "Aantal bomen", "Hoeveelheid regen", "Windsnelheid"], correct: 0, exp: "Variatie in ecosystemen."},
+                {q: "Wat is een herbivoor?", options: ["Vleeseter", "Planteneter", "Alleseter", "Afvaleter"], correct: 1, exp: "Uitsluitend planten."},
+                {q: "Waarmee meet je luchtvochtigheid?", options: ["Hygrometer", "Barometer", "Thermometer", "Anemometer"], correct: 0, exp: "Hygrometer."},
+                {q: "Begin van elke voedselketen?", options: ["Roofdier", "Groene plant", "Bacterie", "Insect"], correct: 1, exp: "Groene plant."},
+                {q: "Dier dat plant en dier eet?", options: ["Herbivoor", "Carnivoor", "Omnivoor", "Detritivoor"], correct: 2, exp: "Omnivoor."},
+                {q: "Wat is een carnivoor?", options: ["Planteneter", "Vleeseter", "Schimmel", "Producent"], correct: 1, exp: "Vleeseter."},
+                {q: "Juiste volgorde voedselketen?", options: ["Havik -> Koolmees -> Rups -> Eik", "Eik -> Rups -> Koolmees -> Havik", "Rups -> Eik", "Eik -> Havik"], correct: 1, exp: "Producent naar toppredator."},
+                {q: "Wat als alle vossen verdwijnen?", options: ["Uitsterven", "Konijnen nemen toe", "Niets", "Vleeseters"], correct: 1, exp: "Minder vijanden."},
+                {q: "Wat is een voedselweb?", options: ["Eén lijn", "Meerdere ketens door elkaar", "Spinnenweb", "Lijst"], correct: 1, exp: "Verweven ketens."},
+                {q: "Bodemdieren die bladeren verteren?", options: ["Regenwormen en pissebedden", "Mollen", "Kikkers", "Vleermuizen"], correct: 0, exp: "Afvaleters."},
+                {q: "Groep organismen van zelfde soort?", options: ["Biotoop", "Populatie", "Ecosysteem", "Web"], correct: 1, exp: "Populatie."},
+                {q: "Wat is humus?", options: ["Fijn zand", "Donkere laag verteerde resten", "Stenen", "Grondwater"], correct: 1, exp: "Vruchtbare laag."},
+                {q: "Symbool voedselrelatie?", options: ["=", "→", "×", "-"], correct: 1, exp: "Pijl geeft energierichting aan."},
+                {q: "Welk gas nemen planten op?", options: ["Zuurstof", "Koolstofdioxide", "Stikstof", "Helium"], correct: 1, exp: "CO2."},
+                {q: "Gas afgegeven bij fotosynthese?", options: ["CO2", "Zuurstof", "Methaan", "CO"], correct: 1, exp: "Zuurstof."},
+                {q: "Groene kleurstof?", options: ["Hemoglobine", "Chlorofyl", "Melanine", "Caroteen"], correct: 1, exp: "Chlorofyl."},
+                {q: "Functie wortelharen?", options: ["Zonlicht", "Water en mineralen opnemen", "Insecten vangen", "Zaden"], correct: 1, exp: "Vergroten opnameoppervlak."},
+                {q: "Huidmondjes?", options: ["Openingen voor gaswisseling", "Wortels", "Bloemen", "Nerven"], correct: 0, exp: "Gaswisseling en verdamping."},
+                {q: "Verbranding in cellen?", options: ["Glucose + zuurstof", "CO2 + water", "Water", "Zon"], correct: 0, exp: "Energie en CO2."},
+                {q: "Geen plant?", options: ["Varen", "Paddenstoel", "Paardenbloem", "Mos"], correct: 1, exp: "Schimmel."},
+                {q: "Meeste zonlicht in bos?", options: ["Moslaag", "Kruidlaag", "Struiklaag", "Boomlaag"], correct: 3, exp: "Boomlaag."},
+                {q: "Voorjaarsbloeiers?", options: ["Bloeien voor bladeren", "Alleen winter", "Geen wortels", "Paddestoelen"], correct: 0, exp: "Vroeg zonlicht."},
+                {q: "Abiotische factor vijver?", options: ["Waterpest", "Opgeloste zuurstof", "Kikkers", "Kroos"], correct: 1, exp: "Zuurstofgehalte."},
+                {q: "Waarom trekt zwaluw naar zuiden?", options: ["Koude", "Geen insecten in winter", "Water", "Sneeuw"], correct: 1, exp: "Voedselgebrek."},
+                {q: "Winterslaap?", options: ["Wakker", "Lichaamstemperatuur omlaag", "Afrika", "Slapen"], correct: 1, exp: "Energie sparen."},
+                {q: "Winterrust?", options: ["Slaap", "Af en toe wakker", "Zomer", "Trek"], correct: 1, exp: "Lichte temperatuurdaling."},
+                {q: "Aanpassing mol?", options: ["Oren", "Graafpoten en vacht", "Zwemvliezen", "Poten"], correct: 1, exp: "Graven."},
+                {q: "Camouflage?", options: ["Snel", "Schutkleur", "Winterslaap", "Stekels"], correct: 1, exp: "Niet opvallen."},
+                {q: "Mimicry?", options: ["Nadoen gevaarlijk dier", "Kleurwissel", "Groep", "Vliegende plant"], correct: 0, exp: "Lijken op ander dier."},
+                {q: "Positieve menselijke invloed?", options: ["Bossen kappen", "Natuurreservaten", "Plastic", "Bemesting"], correct: 1, exp: "Ecoducten en reservaten."},
+                {q: "Wat is een exoot?", options: ["Inheemse soort", "Ingevoerde soort", "Uitgestorven", "Huisdier"], correct: 1, exp: "Nieuwe soort."},
+                {q: "Meet barometer?", options: ["Wind", "Luchtdruk", "Neerslag", "Licht"], correct: 1, exp: "Luchtdruk."},
+                {q: "Ecosysteem?", options: ["Alleen dieren", "Biotoop + levensgemeenschap", "Bodem", "Weer"], correct: 1, exp: "Samenhang levend en niet-levend."}
+            ],
+            wiskunde: [
+                {q: "15 - 3 × 4?", options: ["48", "3", "12", "9"], correct: 1, exp: "Eerst vermenigvuldigen: 15 - 12 = 3."},
+                {q: "3³?", options: ["9", "27", "12", "18"], correct: 1, exp: "3 × 3 × 3 = 27."},
+                {q: "-5 × -6?", options: ["-30", "30", "-11", "11"], correct: 1, exp: "Positief."},
+                {q: "-8 + 12?", options: ["-4", "4", "20", "-20"], correct: 1, exp: "4."},
+                {q: "(6 + 4) × 3 - 5?", options: ["13", "25", "30", "15"], correct: 1, exp: "10 × 3 - 5 = 25."},
+                {q: "-12 - 7?", options: ["-5", "-19", "19", "5"], correct: 1, exp: "-19."},
+                {q: "2⁴?", options: ["8", "16", "6", "32"], correct: 1, exp: "16."},
+                {q: "√144?", options: ["11", "12", "14", "16"], correct: 1, exp: "12."},
+                {q: "5⁰?", options: ["0", "1", "5", "50"], correct: 1, exp: "1."},
+                {q: "24 ÷ (2 + 4) × 2?", options: ["2", "8", "16", "4"], correct: 1, exp: "8."},
+                {q: "3/4 als percentage?", options: ["70%", "75%", "80%", "65%"], correct: 1, exp: "75%."},
+                {q: "15% van 200?", options: ["20", "25", "30", "35"], correct: 2, exp: "30."},
+                {q: "Vereenvoudig 16/24:", options: ["3/4", "2/3", "4/5", "5/8"], correct: 1, exp: "2/3."},
+                {q: "2/5 + 1/5?", options: ["3/10", "3/5", "2/25", "1/5"], correct: 1, exp: "3/5."},
+                {q: "1/2 + 1/4?", options: ["2/6", "3/4", "2/4", "1/8"], correct: 1, exp: "3/4."},
+                {q: "20% van 150?", options: ["15", "30", "25", "20"], correct: 1, exp: "30."},
+                {q: "0,4 × 0,3?", options: ["1,2", "0,12", "0,012", "0,7"], correct: 1, exp: "0,12."},
+                {q: "Grootste breuk?", options: ["1/3", "2/5", "1/4", "3/10"], correct: 1, exp: "2/5."},
+                {q: "Broek van €60 met 25% korting?", options: ["€35", "€45", "€40", "€50"], correct: 1, exp: "€45."},
+                {q: "Priemgetal?", options: ["9", "15", "17", "21"], correct: 2, exp: "17."},
+                {q: "2x + 5 = 13. x = ?", options: ["3", "4", "5", "6"], correct: 1, exp: "4."},
+                {q: "3x - 4 = 11. x = ?", options: ["3", "5", "7", "4"], correct: 1, exp: "5."},
+                {q: "x / 4 = 7. x = ?", options: ["11", "28", "3", "1,75"], correct: 1, exp: "28."},
+                {q: "Gemiddelde van 6, 8, 10, 12?", options: ["8", "9", "10", "8,5"], correct: 1, exp: "9."},
+                {q: "-36 ÷ 4?", options: ["9", "-9", "-8", "8"], correct: 1, exp: "-9."},
+                {q: "2,5 km in meter?", options: ["250 m", "2500 m", "25.000 m", "25 m"], correct: 1, exp: "2500 m."},
+                {q: "3500 ml in liter?", options: ["0,35 L", "3,5 L", "35 L", "350 L"], correct: 1, exp: "3,5 L."},
+                {q: "GGD van 18 en 24?", options: ["3", "6", "12", "2"], correct: 1, exp: "6."},
+                {q: "KGV van 4 en 6?", options: ["24", "12", "8", "18"], correct: 1, exp: "12."},
+                {q: "2,25 uur in minuten?", options: ["125", "135", "145", "225"], correct: 1, exp: "135 minuten."},
+                {q: "Oppervlakte rechthoek (8×5)?", options: ["26", "40", "13", "20"], correct: 1, exp: "40 cm²."},
+                {q: "Hoeken driehoek?", options: ["90°", "180°", "360°", "270°"], correct: 1, exp: "180°."},
+                {q: "Omtrek vierkant (zijde 7)?", options: ["49", "28", "14", "21"], correct: 1, exp: "28 cm."},
+                {q: "Rechte hoek?", options: ["45°", "90°", "180°", "360°"], correct: 1, exp: "90°."},
+                {q: "Hoeken vierhoek?", options: ["180°", "270°", "360°", "90°"], correct: 2, exp: "360°."},
+                {q: "Oppervlakte driehoek (10×6)?", options: ["60", "30", "16", "20"], correct: 1, exp: "30 cm²."},
+                {q: "√81 + √16?", options: ["97", "13", "15", "11"], correct: 1, exp: "13."},
+                {q: "Stompe hoek?", options: ["<90°", "Tussen 90° en 180°", "180°", ">180°"], correct: 1, exp: "Tussen 90° en 180°."},
+                {q: "3 + 2 × 5²?", options: ["125", "53", "103", "28"], correct: 1, exp: "53."},
+                {q: "Omtrek cirkel (diameter 10)?", options: ["31,4 cm", "78,5 cm", "15,7 cm", "62,8 cm"], correct: 0, exp: "31,4 cm."}
+            ],
+            aardrijkskunde: [
+                {q: "Hoofdbreedtecirkel op 0°?", options: ["Nulmeridiaan", "Evenaar", "Kreeft", "Steenbok"], correct: 1, exp: "Evenaar."},
+                {q: "Schaal 1:25.000?", options: ["1 cm = 25 km", "1 cm = 250 m", "1 cm = 2,5 km", "25 m"], correct: 1, exp: "250 meter."},
+                {q: "Nulmeridiaan loopt door:", options: ["Parijs", "Londen", "Brussel", "New York"], correct: 1, exp: "Greenwich."},
+                {q: "België ligt op welk halfrond?", options: ["Noord/Oost", "Zuid/West", "Noord/West", "Zuid/Oost"], correct: 0, exp: "Noordelijk en oostelijk."},
+                {q: "4 cm op schaal 1:50.000?", options: ["200 m", "2 km", "20 km", "500 m"], correct: 1, exp: "2 kilometer."},
+                {q: "Legenda:", options: ["Schaal", "Betekenis symbolen", "Wind", "Datum"], correct: 1, exp: "Symbolen verklaring."},
+                {q: "Lengtegraad?", options: ["Afstand evenaar", "Afstand nulmeridiaan", "Hoogte", "Diepte"], correct: 1, exp: "Van pool tot pool."},
+                {q: "Overzichtskaart?", options: ["Straat", "Groot gebied, weinig detail", "Fietspad", "Weer"], correct: 1, exp: "Kleine schaal."},
+                {q: "Grote schaal (1:5.000)?", options: ["Wereld", "Klein gebied, veel detail", "Groot papier", "Geen gebouwen"], correct: 1, exp: "Veel detail."},
+                {q: "23,5° Noorderbreedte?", options: ["Evenaar", "Kreeftskeerkring", "Steenbok", "Noordpool"], correct: 1, exp: "Kreeftskeerkring."},
+                {q: "Hoogtelijnen verbinden:", options: ["Temperatuur", "Gelijke hoogte", "Regen", "Routes"], correct: 1, exp: "Gelijke hoogte."},
+                {q: "Steile helling?", options: ["Ver uit elkaar", "Dicht bij elkaar", "Blauw", "Geen"], correct: 1, exp: "Dicht bij elkaar."},
+                {q: "Hoogste punt België?", options: ["Kluisberg", "Botrange", "Kemmelberg", "Mont Blanc"], correct: 1, exp: "Botrange (694m)."},
+                {q: "Bergen temperatuur:", options: ["Warmer", "Kouder", "Gelijk", "Regen"], correct: 1, exp: "Kouder."},
+                {q: "Erosie?", options: ["Opbouw", "Afslijten gesteente", "Bomen", "Bevriezen"], correct: 1, exp: "Afslijting."},
+                {q: "Gebergte Frankrijk/Spanje?", options: ["Alpen", "Pyreneeën", "Ardennen", "Oeral"], correct: 1, exp: "Pyreneeën."},
+                {q: "Geiser?", options: ["Warme bron", "Gletsjer", "Zeetrog", "Zandstorm"], correct: 0, exp: "Heetwaterbron."},
+                {q: "Schiereiland?", options: ["Eiland", "Drie kanten water", "Meer", "Gebergte"], correct: 1, exp: "Drie kanten water."},
+                {q: "Polder?", options: ["Gebergte", "Ingedijkt laaggelegen land", "Woestijn", "Eiland"], correct: 1, exp: "Polder."},
+                {q: "Weer vs klimaat?", options: ["Weer is kort, klimaat is 30 jaar gemiddelde", "Gelijk", "Klimaat uurlijks", "Regen"], correct: 0, exp: "Langjarig gemiddelde."},
+                {q: "Tussen Noord en Oost?", options: ["Zuidoost", "Noordoost", "Noordwest", "Zuidwest"], correct: 1, exp: "Noordoost."},
+                {q: "Klimaat België?", options: ["Landklimaat", "Gematigd zeeklimaat", "Toendra", "Middellands"], correct: 1, exp: "Gematigd zeeklimaat."},
+                {q: "Langdurig weer?", options: ["Weer", "Klimaat", "Seizoen", "Temperatuur"], correct: 1, exp: "Klimaat."},
+                {q: "180 graden kompas?", options: ["Noord", "Oost", "Zuid", "West"], correct: 2, exp: "Zuid."},
+                {q: "Tegenover Noordwest?", options: ["Noordoost", "Zuidoost", "Zuidwest", "Zuid"], correct: 1, exp: "Zuidoost."},
+                {q: "Warm bij evenaar?", options: ["Vulkanen", "Loodrechte zonnestralen", "Geen wind", "Maan"], correct: 1, exp: "Loodrechte stralen."},
+                {q: "Zee ten noorden van België?", options: ["Middellandse", "Oostzee", "Noordzee", "Zwarte Zee"], correct: 2, exp: "Noordzee."},
+                {q: "Fossiele brandstoffen?", options: ["Zon/wind", "Aardolie, aardgas, steenkool", "Hout", "Water"], correct: 1, exp: "Olie, gas, steenkool."},
+                {q: "Estuarium?", options: ["Bedding", "Trechtervormige monding", "Meer", "Bron"], correct: 1, exp: "Trechter."},
+                {q: "Delta?", options: ["Vertakte monding", "Kloof", "Woestijn", "IJs"], correct: 0, exp: "Vertakkingen."},
+                {q: "Land/continent op zuid?", options: ["Afrika", "Australië", "Zuid-Amerika", "Azië"], correct: 1, exp: "Australië."},
+                {q: "Grootste werelddeel?", options: ["Afrika", "Europa", "Azië", "Noord-Amerika"], correct: 2, exp: "Azië."},
+                {q: "Oceaan Europa-Amerika?", options: ["Stille", "Indische", "Atlantische", "Noordelijk"], correct: 2, exp: "Atlantische."},
+                {q: "Hoofdstad België?", options: ["Antwerpen", "Brussel", "Gent", "Brugge"], correct: 1, exp: "Brussel."},
+                {q: "Rivier Antwerpen?", options: ["Maas", "Schelde", "Rijn", "Leie"], correct: 1, exp: "Schelde."},
+                {q: "Niet aan België?", options: ["Nederland", "Frankrijk", "Duitsland", "Zwitserland"], correct: 3, exp: "Zwitserland."},
+                {q: "Verstedelijking?", options: ["Platteland", "Meer mensen in steden", "Bossen", "Dijken"], correct: 1, exp: "Stadsgroei."},
+                {q: "Bovenloop?", options: ["Monding", "Begin in bergen", "Laagland", "Kanaal"], correct: 1, exp: "Begin."},
+                {q: "Langste rivier Afrika?", options: ["Amazone", "Nijl", "Rijn", "Donau"], correct: 1, exp: "Nijl."},
+                {q: "Bevolkingsdichtheid?", options: ["Totaal", "Inwoners per km²", "Leeftijd", "Steden"], correct: 1, exp: "Inw./km²."}
+            ],
+            nederlands: [
+                {q: "Hij ___ morgen.", options: ["word", "wordt", "wort", "wordend"], correct: 1, exp: "Wordt (stam + t)."},
+                {q: "Verleden tijd van 'fietsen' (ik)?", options: ["fietste", "fietsde", "fietsten", "gefietst"], correct: 0, exp: "Stam op t -> te."},
+                {q: "Voltooid deelwoord van 'gebeuren'?", options: ["gebeurd", "gebeurt", "gebeurende", "gebeurden"], correct: 0, exp: "Eindigt op d."},
+                {q: "___ jij morgen?", options: ["Fietst", "Fiets", "Fietsd", "Fietste"], correct: 1, exp: "Jij achter pv -> stam."},
+                {q: "Verleden tijd van 'antwoorden' (hij)?", options: ["antwoorde", "antwoordde", "antwoortte", "antwoordte"], correct: 1, exp: "Dubbel d."},
+                {q: "Ik ___ dat leuk.", options: ["vind", "vindt", "vin", "vindd"], correct: 0, exp: "Stam bij ik."},
+                {q: "Stam van 'leven'?", options: ["lev", "leef", "leve", "leeft"], correct: 1, exp: "Leef."},
+                {q: "Voltooid deelwoord 'sneeuwen'?", options: ["gesneeuwt", "gesneeuwd", "gesneeuwen", "sneeuwde"], correct: 1, exp: "Gesneeuwd."},
+                {q: "Gebiedende wijs 'lopen'?", options: ["Loop!", "Loopt!", "Lopen!", "Liep!"], correct: 0, exp: "Loop!"},
+                {q: "Verleden tijd van 'maken' (hij)?", options: ["maakte", "maakde", "maakten", "gemaakt"], correct: 0, exp: "Maakte."},
+                {q: "Persoonsvorm in: 'De jongen leest.'", options: ["De jongen", "leest", "een", "boek"], correct: 1, exp: "Leest."},
+                {q: "Lijdend voorwerp in: 'Marieke eet een appel.'", options: ["Marieke", "eet", "een appel", "lekkere"], correct: 2, exp: "Wat eet ze?"},
+                {q: "Onderwerp in: 'Wij hebben een film gezien.'", options: ["Gisteren", "wij", "film", "gezien"], correct: 1, exp: "Wie?"},
+                {q: "Werkwoordelijk gezegde in: 'De kat heeft geslapen.'", options: ["heeft", "geslapen", "heeft geslapen", "kat"], correct: 2, exp: "Alle werkwoorden."},
+                {q: "Zelfstandig naamwoord?", options: ["Mens/ding", "Actie", "Getal", "Voegwoord"], correct: 0, exp: "Kan 'de/het' voor."},
+                {q: "Bijvoeglijk naamwoord?", options: ["Rennen", "Groot", "Tafel", "Onder"], correct: 1, exp: "Zegt iets over zn."},
+                {q: "Voorzetsel?", options: ["Lopen", "Onder", "Snelle", "Fiets"], correct: 1, exp: "Plaats/richting."},
+                {q: "Persoonlijk voornaamwoord?", options: ["Mijn", "Jullie", "Deze", "Welke"], correct: 1, exp: "Jullie."},
+                {q: "Bezittelijk voornaamwoord?", options: ["Hij", "Onze", "Wie", "Iemand"], correct: 1, exp: "Onze."},
+                {q: "Bijwoord van tijd?", options: ["Morgen", "Hier", "Hard", "Misschien"], correct: 0, exp: "Morgen."},
+                {q: "Bepaald lidwoord?", options: ["Een", "De", "Mijn", "Dit"], correct: 1, exp: "De / het."},
+                {q: "Meervoud van 'cadeau'?", options: ["Cadeau's", "Cadeaus", "Cadous", "Cadeauen"], correct: 1, exp: "Cadeaus."},
+                {q: "Meervoud van 'oma'?", options: ["Omas", "Oma's", "Omaas", "Omaen"], correct: 1, exp: "Oma's."},
+                {q: "Verkleinvorm van 'auto'?", options: ["Autotje", "Auto'tje", "Autootje", "Autotjes"], correct: 2, exp: "Autootje."},
+                {q: "Spelling?", options: ["Onmiddelijk", "Onmiddellijk", "Onmidellijk", "Onmiddeluk"], correct: 1, exp: "Dubbel d en l."},
+                {q: "Meervoud van 'bacterie'?", options: ["Bacteries", "Bacteriën", "Bacterieën", "Bacterien"], correct: 1, exp: "Bacteriën."},
+                {q: "Spelling?", options: ["Koffieapparaat", "Koffie-apparaat", "Kofieaparaat", "Koffieaparaat"], correct: 0, exp: "Aan elkaar."},
+                {q: "Meervoud van 'museum'?", options: ["Museums", "Musea", "Beide goed", "Museumen"], correct: 2, exp: "Beide goed."},
+                {q: "Woord met voorvoegsel?", options: ["Verhaal", "Boek", "Tafel", "Zon"], correct: 0, exp: "Ver-."},
+                {q: "Telwoord?", options: ["Drie", "Veel", "Beide goed", "Geen"], correct: 2, exp: "Beide."},
+                {q: "Synoniem 'intelligent'?", options: ["Dom", "Slim", "Lui", "Groot"], correct: 1, exp: "Slim."},
+                {q: "Antoniem 'optimistisch'?", options: ["Vrolijk", "Pessimistisch", "Positief", "Energiek"], correct: 1, exp: "Pessimistisch."},
+                {q: "Samenstelling?", options: ["Twee woorden samen", "Voorvoegsel", "Lang woord", "Zin"], correct: 0, exp: "Voet + bal."},
+                {q: "Vergelijking?", options: ["Zo sterk als een beer", "Zon schijnt", "Naar huis", "Regent"], correct: 0, exp: "Met 'als'."},
+                {q: "'De kat uit de boom kijken'?", options: ["Dier redden", "Afwachten", "Klimmen", "Boos"], correct: 1, exp: "Afwachten."},
+                {q: "Voegwoord?", options: ["Omdat", "Tafel", "Mooi", "Gisteren"], correct: 0, exp: "Omdat."},
+                {q: "Hoofdzin in: 'Ik blijf, omdat het regent.'?", options: ["omdat", "Ik blijf", "het regent", "Ik"], correct: 1, exp: "Ik blijf."},
+                {q: "'Ondanks'?", options: ["Vanwege", "Toch", "Naast", "Tijdens"], correct: 1, exp: "Toch."},
+                {q: "Juiste interpunctie?", options: ["Hij zei: \"Hallo!\"", "Hij zei \"Hallo!\"", "Hij zei: Hallo!", "Hij zei; \"Hallo!\""], correct: 0, exp: "Dubbele punt + aanhalingsteken."},
+                {q: "Overtreffende trap van 'goed'?", options: ["Goeder", "Beter", "Best", "Goedst"], correct: 2, exp: "Best."}
+            ],
+            frans: [
+                {q: "Être bij 'je'?", options: ["suis", "es", "est", "sommes"], correct: 0, exp: "Je suis."},
+                {q: "Avoir bij 'tu'?", options: ["a", "as", "ont", "avez"], correct: 1, exp: "Tu as."},
+                {q: "Vertaal: 'hij heeft'", options: ["il est", "il a", "il va", "il font"], correct: 1, exp: "Il a."},
+                {q: "Vous ____ français. (être)", options: ["sommes", "sont", "êtes", "es"], correct: 2, exp: "Vous êtes."},
+                {q: "Ils ____ un chien. (avoir)", options: ["ont", "avez", "avons", "as"], correct: 0, exp: "Ils ont."},
+                {q: "Vertaal: 'zij is'", options: ["il est", "elle est", "elles sont", "tu es"], correct: 1, exp: "Elle est."},
+                {q: "Vertaal: 'wij hebben'", options: ["nous avons", "nous sommes", "nous allons", "nous avez"], correct: 0, exp: "Nous avons."},
+                {q: "Onregelmatig werkwoord?", options: ["parler", "aimer", "être", "regarder"], correct: 2, exp: "Être."},
+                {q: "Ik ben 12 jaar?", options: ["Je suis", "J'ai douze ans", "Je vais", "J'ai deux"], correct: 1, exp: "J'ai douze ans."},
+                {q: "Ontkenning van 'Tu as un chien'?", options: ["Tu ne as pas", "Tu n'as pas un chien", "Tu as ne pas", "Ne"], correct: 1, exp: "Tu n'as pas un chien."},
+                {q: "Aller bij 'nous'?", options: ["allons", "allez", "vont", "vas"], correct: 0, exp: "Nous allons."},
+                {q: "Ik ga?", options: ["je suis", "j'ai", "je vais", "je vas"], correct: 2, exp: "Je vais."},
+                {q: "Stam van 'parler'?", options: ["parl-", "parle-", "parler-", "par"], correct: 0, exp: "Parl-."},
+                {q: "Parler bij 'je'?", options: ["je parles", "je parle", "je parlons", "je parlez"], correct: 1, exp: "Je parle."},
+                {q: "Tu ____ la musique. (aimer)", options: ["aimes", "aime", "aimons", "aiment"], correct: 0, exp: "Tu aimes."},
+                {q: "Uitgang 'nous' bij -er?", options: ["-e", "-es", "-ons", "-ez"], correct: 2, exp: "-ons."},
+                {q: "Jullie luisteren (écouter)?", options: ["vous écoutez", "tu écoutes", "ils écoutent", "nous écoutons"], correct: 0, exp: "Vous écoutez."},
+                {q: "Zij wonen (habiter)?", options: ["ils habite", "ils habitons", "ils habitent", "ils habitez"], correct: 2, exp: "Ils habitent."},
+                {q: "Geen regelmatig -er werkwoord?", options: ["manger", "regarder", "aller", "jouer"], correct: 2, exp: "Aller."},
+                {q: "Wij werken (travailler)?", options: ["nous travailles", "nous travaillons", "nous travaillez", "nous travaillent"], correct: 1, exp: "Nous travaillons."},
+                {q: "Il/elle uitgang bij -er?", options: ["stam + e", "stam + es", "stam + ons", "stam + ent"], correct: 0, exp: "Stam + e."},
+                {q: "Correcte zin?", options: ["Je aime", "J'aime le sport", "Je aimes", "J'aimes"], correct: 1, exp: "J'aime le sport."},
+                {q: "Ontkenning?", options: ["ne ... pas", "non ... pas", "pas ... ne", "ne ... non"], correct: 0, exp: "Ne ... pas."},
+                {q: "Ik spreek geen Frans?", options: ["Je ne parle pas français", "Je parle ne pas", "Ne", "Je pas"], correct: 0, exp: "Je ne parle pas français."},
+                {q: "10 in het Frans?", options: ["huit", "neuf", "dix", "onze"], correct: 2, exp: "Dix."},
+                {q: "20 in het Frans?", options: ["quinze", "vingt", "trente", "quarante"], correct: 1, exp: "Vingt."},
+                {q: "15?", options: ["treize", "quatorze", "quinze", "seize"], correct: 2, exp: "Quinze."},
+                {q: "Grand?", options: ["klein", "groot", "oud", "jong"], correct: 1, exp: "Groot."},
+                {q: "Vandaag?", options: ["demain", "hier", "aujourd'hui", "maintenant"], correct: 2, exp: "Aujourd'hui."},
+                {q: "Dinsdag?", options: ["lundi", "mardi", "mercredi", "jeudi"], correct: 1, exp: "Mardi."},
+                {q: "Mannelijk lidwoord enkelvoud?", options: ["la", "le", "les", "une"], correct: 1, exp: "Le."},
+                {q: "Vrouwelijk lidwoord?", options: ["le", "un", "la", "les"], correct: 2, exp: "La."},
+                {q: "Meervoud van 'le livre'?", options: ["les livres", "la livres", "le livres", "des livre"], correct: 0, exp: "Les livres."},
+                {q: "In Frankrijk?", options: ["en France", "au France", "à France", "le France"], correct: 0, exp: "En France."},
+                {q: "Un crayon?", options: ["pen", "potlood", "gum", "schrift"], correct: 1, exp: "Potlood."},
+                {q: "De vader?", options: ["la mère", "le frère", "le père", "la sœur"], correct: 2, exp: "Le père."},
+                {q: "De moeder?", options: ["le père", "la mère", "la tante", "la grand-mère"], correct: 1, exp: "La mère."},
+                {q: "De hond?", options: ["le chat", "le chien", "l'oiseau", "le cheval"], correct: 1, exp: "Le chien."},
+                {q: "Een rode pen (stylo is mannelijk)?", options: ["un stylo rouge", "une stylo rouge", "un rouge stylo", "une rouge"], correct: 0, exp: "Un stylo rouge."},
+                {q: "Comment tu t'appelles?", options: ["Hoe oud?", "Hoe heet je?", "Waar woon je?", "Hoe gaat het?"], correct: 1, exp: "Hoe heet je?"}
+            ],
+            engels: [
+                {q: "She ___ tennis every Saturday.", options: ["play", "plays", "playing", "is play"], correct: 1, exp: "Plays."},
+                {q: "I ___ English right now.", options: ["study", "studies", "am studying", "studied"], correct: 2, exp: "Am studying."},
+                {q: "Which sentence is correct?", options: ["He don't like", "He doesn't likes", "He doesn't like", "He not like"], correct: 2, exp: "He doesn't like."},
+                {q: "___ you speak English?", options: ["Does", "Do", "Are", "Is"], correct: 1, exp: "Do."},
+                {q: "___ she have a brother?", options: ["Do", "Does", "Is", "Has"], correct: 1, exp: "Does."},
+                {q: "Look! It ___ outside.", options: ["rains", "is raining", "rain", "rained"], correct: 1, exp: "Is raining."},
+                {q: "We ___ TV every evening.", options: ["watches", "watch", "watching", "are watch"], correct: 1, exp: "Watch."},
+                {q: "Where do you live?", options: ["Where do you live?", "Where are you live?", "What do you live?", "Who do you live?"], correct: 0, exp: "Where do you live?"},
+                {q: "She can ___.", options: ["swims", "cans swim", "swim", "to swim"], correct: 2, exp: "Swim."},
+                {q: "Past tense of 'go'?", options: ["goed", "went", "gone", "goeded"], correct: 1, exp: "Went."},
+                {q: "Wij hebben een hond.", options: ["We has", "We have got a dog", "We is having", "We has got"], correct: 1, exp: "We have got a dog."},
+                {q: "They ___ from Belgium.", options: ["is", "am", "are", "be"], correct: 2, exp: "Are."},
+                {q: "There ___ two books on the desk.", options: ["is", "are", "am", "be"], correct: 1, exp: "Are."},
+                {q: "Ik heb geen tijd.", options: ["I haven't got time.", "I hasn't", "I not have", "I no"], correct: 0, exp: "I haven't got time."},
+                {q: "My sister ___ 14 years old.", options: ["has", "have", "is", "are"], correct: 2, exp: "Is."},
+                {q: "How old are you?", options: ["How are you?", "How old are you?", "Who", "Where"], correct: 1, exp: "How old are you?"},
+                {q: "Past tense of 'see'?", options: ["seed", "saw", "seen", "seeing"], correct: 1, exp: "Saw."},
+                {q: "This is ___ bike. (hij)", options: ["he", "him", "his", "hers"], correct: 2, exp: "His."},
+                {q: "Can you help ___? (mij)", options: ["I", "my", "me", "mine"], correct: 2, exp: "Me."},
+                {q: "Comparative of 'big'?", options: ["biger", "bigger", "more big", "biggest"], correct: 1, exp: "Bigger."},
+                {q: "My birthday is ___ July.", options: ["at", "on", "in", "by"], correct: 2, exp: "In."},
+                {q: "The test is ___ Monday.", options: ["in", "on", "at", "to"], correct: 1, exp: "On."},
+                {q: "School starts ___ 8:30.", options: ["in", "on", "at", "to"], correct: 2, exp: "At."},
+                {q: "Achter de deur", options: ["In front", "Behind", "Next to", "Between"], correct: 1, exp: "Behind."},
+                {q: "The cat is ___ the table (onder).", options: ["on", "under", "behind", "in"], correct: 1, exp: "Under."},
+                {q: "Woensdag?", options: ["Tuesday", "Wednesday", "Thursday", "Saturday"], correct: 1, exp: "Wednesday."},
+                {q: "Donderdag?", options: ["Tuesday", "Wednesday", "Thursday", "Friday"], correct: 2, exp: "Thursday."},
+                {q: "Opposite of 'early'?", options: ["Fast", "Late", "Soon", "Quick"], correct: 1, exp: "Late."},
+                {q: "Opposite of 'expensive'?", options: ["Rich", "Cheap", "Heavy", "Fast"], correct: 1, exp: "Cheap."},
+                {q: "I would like ___ apple.", options: ["a", "an", "some", "any"], correct: 1, exp: "An."},
+                {q: "Plural of 'child'?", options: ["childs", "children", "childes", "child"], correct: 1, exp: "Children."},
+                {q: "Plural of 'mouse'?", options: ["mouses", "mice", "mices", "mouse"], correct: 1, exp: "Mice."},
+                {q: "Plural of 'tooth'?", options: ["tooths", "teeth", "teethes", "toothes"], correct: 1, exp: "Teeth."},
+                {q: "Plural of 'man'?", options: ["mans", "men", "mens", "manes"], correct: 1, exp: "Men."},
+                {q: "Which word is an adjective?", options: ["Run", "Beautiful", "Quickly", "Table"], correct: 1, exp: "Beautiful."},
+                {q: "Superlative of 'good'?", options: ["goodest", "better", "the best", "most good"], correct: 2, exp: "The best."},
+                {q: "Kitchen means?", options: ["Slaapkamer", "Badkamer", "Keuken", "Woonkamer"], correct: 2, exp: "Keuken."},
+                {q: "15 in English?", options: ["fifty", "fifteen", "fiveteen", "fivety"], correct: 1, exp: "Fifteen."},
+                {q: "40 in English?", options: ["fourty", "forty", "fourteen", "forteen"], correct: 1, exp: "Forty."},
+                {q: "Library means?", options: ["Boekwinkel", "Bibliotheek", "Slaapkamer", "Gemeentehuis"], correct: 1, exp: "Bibliotheek."}
+            ],
+            geschiedenis: [
+                {q: "Verschil overblijfsel en getuigenis?", options: ["Geen", "Overblijfsel is onbewust, getuigenis bewust", "Getuigenis is steen", "Geschreven"], correct: 1, exp: "Bewuste vs onbewuste sporen."},
+                {q: "Eeuw van het jaartal 1492?", options: ["14e eeuw", "15e eeuw", "16e eeuw", "13e eeuw"], correct: 1, exp: "15e eeuw."},
+                {q: "Standplaatsgebondenheid?", options: ["Vast woonst", "Mening bepaald door tijd, plaats en achtergrond", "Vaste plek", "Kroon"], correct: 1, exp: "Invloed van iemands achtergrond."},
+                {q: "Primaire bron?", options: ["Schoolboek", "Bron uit de onderzochte tijd zelf", "Film", "Internet"], correct: 1, exp: "Direct uit de tijd zelf."},
+                {q: "Eeuw van het jaar 800?", options: ["7e eeuw", "8e eeuw", "9e eeuw", "10e eeuw"], correct: 1, exp: "8e eeuw."},
+                {q: "Wat bestudeert een archeoloog?", options: ["Sterren", "Oude stenen en resten in de grond", "Boeken", "Weer"], correct: 1, exp: "Materiële overblijfselen."},
+                {q: "Chronologische volgorde?", options: ["Groot naar klein", "Van vroeger naar later", "Alfabet", "Dichtbij"], correct: 1, exp: "Tijdorde."},
+                {q: "Secundaire bron?", options: ["Voorwerp", "Werk gemaakt naderhand op basis van bronnen", "Munt", "Ooggetuige"], correct: 1, exp: "Later gemaakt."},
+                {q: "Eeuw 1901 t/m 2000?", options: ["19e", "20e", "21e", "18e"], correct: 1, exp: "20e eeuw."},
+                {q: "Anachronisme?", options: ["Fout in de tijd", "Kalender", "Dinosaurus", "Schilderij"], correct: 0, exp: "Niet passend in de tijd."},
+                {q: "Uitvinding schrift in welke tijd?", options: ["Prehistorie", "Oudheid", "Middeleeuwen", "Moderne Tijd"], correct: 1, exp: "Oudheid."},
+                {q: "Tijd vóór het schrift?", options: ["Middeleeuwen", "Prehistorie", "Oudheid", "Renaissance"], correct: 1, exp: "Prehistorie."},
+                {q: "Leefwijze Paleolithicum?", options: ["Boeren", "Jagers-verzamelaars", "Fabrieksarbeiders", "Ridders"], correct: 1, exp: "Nomaden."},
+                {q: "Neolithische Revolutie?", options: ["Stoommachine", "Landbouw en vaste dorpen", "Amerika", "Kerken"], correct: 1, exp: "Landbouwrevolutie."},
+                {q: "Betekenis v.Chr.?", options: ["Vanaf", "Vóór Christus", "Volgens", "Vroeg"], correct: 1, exp: "Vóór Christus."},
+                {q: "Verst in het verleden?", options: ["500 n.Chr.", "100 v.Chr.", "2500 v.Chr.", "2026"], correct: 2, exp: "2500 v.Chr."},
+                {q: "Millennium?", options: ["10 jaar", "100 jaar", "1000 jaar", "10.000"], correct: 2, exp: "1000 jaar."},
+                {q: "Decennium?", options: ["10 jaar", "50 jaar", "100 jaar", "5 jaar"], correct: 0, exp: "10 jaar."},
+                {q: "Mondelinge bron?", options: ["Boek", "Verhalen doorverteld", "Bijl", "Schilderij"], correct: 1, exp: "Gesproken overgedragen."},
+                {q: "Drie historische vragen?", options: ["Wie, wat, waar", "Betrouwbaarheid, Representativiteit en Bruikbaarheid", "Groot", "Kleur"], correct: 1, exp: "Bronanalyse."},
+                {q: "Piramides gebouwd door?", options: ["Romeinen", "Griekse", "Egyptenaren", "Kelten"], correct: 2, exp: "Egyptenaren."},
+                {q: "Waarom eerste beschavingen bij rivieren?", options: ["Uitzicht", "Vruchtbare grond, water en transport", "Geen mensen", "Goud"], correct: 1, exp: "Landbouw en water."},
+                {q: "Schrift van Egyptenaren?", options: ["Spijkerschrift", "Hiërogliefen", "Latijn", "Runen"], correct: 1, exp: "Hiërogliefen."},
+                {q: "Oudste schrift in kleitabletten?", options: ["Hiërogliefen", "Spijkerschrift", "Grieks", "Braille"], correct: 1, exp: "Spijkerschrift."},
+                {q: "Polytheïsme?", options: ["Eén god", "Meerdere goden", "Niet geloven", "Koningen"], correct: 1, exp: "Meerdere goden."},
+                {q: "Na de Middeleeuwen?", options: ["Oudheid", "Prehistorie", "Vroegmoderne Tijd", "Romeinse tijd"], correct: 2, exp: "Vroegmoderne Tijd."},
+                {q: "Wat gebeurde in 476?", options: ["Geboorte", "Val West-Romeinse Rijk", "Amerika", "Eerste Wereldoorlog"], correct: 1, exp: "Val West-Romeinse Rijk."},
+                {q: "In welke eeuw viel 476?", options: ["4e", "5e", "6e", "47e"], correct: 1, exp: "5e eeuw."},
+                {q: "Romeinse aquaducten?", options: ["Paardenraces", "Water naar steden brengen", "Muur", "Schepen"], correct: 1, exp: "Watertransport."},
+                {q: "Colosseum in Rome?", options: ["Paleis", "Amfitheater voor gladiatoren", "Bibliotheek", "Badhuis"], correct: 1, exp: "Amfitheater."},
+                {q: "Eerste democratie in?", options: ["Sparta", "Athene", "Rome", "Troje"], correct: 1, exp: "Athene."},
+                {q: "Wat was een 'polis'?", options: ["Politie", "Zelfstandige stadstaat", "Schip", "Tempel"], correct: 1, exp: "Stadstaat."},
+                {q: "Veldheer die Gallië veroverde?", options: ["Alexander", "Julius Caesar", "Nero", "Hannibal"], correct: 1, exp: "Julius Caesar."},
+                {q: "Romanisering?", options: ["Overnemen Romeinse cultuur", "Verwoesten", "Piramides", "Christendom"], correct: 0, exp: "Overnemen cultuur."},
+                {q: "Taal van Romeinen?", options: ["Grieks", "Latijn", "Frans", "Germaans"], correct: 1, exp: "Latijn."},
+                {q: "Hofstelsel?", options: ["Rechtssysteem", "Landgoederen met horigen", "Tuinen", "Handel"], correct: 1, exp: "Zelfvoorzienend."},
+                {q: "Horigen?", options: ["Kooplieden", "Gebonden boeren aan land", "Ridders", "Monniken"], correct: 1, exp: "Gebonden aan de grond."},
+                {q: "Feodalisme (leenstelsel)?", options: ["Grond uitlenen in ruil voor trouw", "Geld lenen", "Slaven", "Kathedralen"], correct: 0, exp: "Grond in ruil voor trouw."},
+                {q: "Tijd van monniken en ridders?", options: ["Geen boeren", "Christendom en ridders centraal", "Klooster", "Oorlog"], correct: 1, exp: "Vroege middeleeuwen."},
+                {q: "Karel de Grote gekroond in?", options: ["500", "800", "1000", "1200"], correct: 1, exp: "Jaartal 800."}
             ]
         };
 
@@ -504,313 +759,6 @@
             }
         }
 
-        const summaries = {
-            biotoop: `<div class="bg-emerald-950/40 border border-emerald-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-emerald-400 mb-3">Biotoopstudie & Natuurwetenschappen</h3><p class="mb-2"><strong>Biotische factoren:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p><p class="mb-2"><strong>Abiotische factoren:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem, wind).</p><p><strong>Voedselketen:</strong> Producenten → Consumenten → Reducenten.</p></div>`,
-            wiskunde: `<div class="bg-indigo-950/40 border border-indigo-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-indigo-400 mb-3">Wiskunde</h3><p class="mb-2"><strong>Volgorde:</strong> 1. Haakjes → 2. Machten/wortels → 3. Vermenigvuldigen/delen → 4. Optellen/aftrekken.</p><p><strong>Meetkunde:</strong> Driehoek = 180°.</p></div>`,
-            aardrijkskunde: `<div class="bg-teal-950/40 border border-teal-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-teal-400 mb-3">Aardrijkskunde</h3><p class="mb-2"><strong>Coördinaten:</strong> Evenaar (0°) en Nulmeridiaan (Greenwich).</p><p><strong>Schaal:</strong> 1:25.000 (1 cm = 250 meter).</p></div>`,
-            nederlands: `<div class="bg-amber-950/40 border border-amber-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-amber-400 mb-3">Nederlands</h3><p class="mb-2"><strong>Spelling:</strong> Gebruik <em>'t kofschip</em> voor de verleden tijd.</p></div>`,
-            frans: `<div class="bg-rose-950/40 border border-rose-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-rose-400 mb-3">Frans</h3><p class="mb-2"><strong>Hulpwerkwoorden:</strong> Être (zijn) en Avoir (hebben).</p></div>`,
-            engels: `<div class="bg-sky-950/40 border border-sky-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-sky-400 mb-3">Engels</h3><p class="mb-2"><strong>Tijden:</strong> Present Simple (gewoontes) vs Present Continuous (nu).</p></div>`,
-            geschiedenis: `<div class="bg-purple-950/40 border border-purple-800/60 p-6 rounded-2xl"><h3 class="text-xl font-bold text-purple-400 mb-3">Geschiedenis</h3><p class="mb-2"><strong>Eeuwen:</strong> Jaartal 1492 = 15e eeuw.</p></div>`
-        };
-
-        const questionDatabase = {
-            biotoop: [
-                {q: "Wat noemen we alle levende organismen in een biotoop?", options: ["Abiotische factoren", "Biotische factoren", "Mineralen", "Gesteenten"], correct: 1, exp: "Levende wezens behoren tot de biotische factoren."},
-                {q: "Welke factor is abiotisch?", options: ["Een roofdier", "Temperatuur", "Een boom", "Een schimmel"], correct: 1, exp: "Temperatuur is een niet-levende abiotische factor."},
-                {q: "Hoe noemen we planten die zelf hun voedsel maken?", options: ["Consumenten", "Producenten (Autotroof)", "Parasieten", "Reducenten"], correct: 1, exp: "Planten produceren eigen organische stoffen via fotosynthese."},
-                {q: "Wat ruimen reducenten op?", options: ["Zonlicht", "Dood organisch afval", "Stenen", "Pure zuurstof"], correct: 1, exp: "Bacteriën en schimmels breken dood organisch materiaal af."},
-                {q: "Welk instrument meet de temperatuur?", options: ["Barometer", "Thermometer", "Luxmeter", "Hygrometer"], correct: 1, exp: "Een thermometer meet graden Celsius."},
-                {q: "Wat meet een luxmeter?", options: ["Luchtvochtigheid", "Verlichtingssterkte", "Windsnelheid", "Luchtdruk"], correct: 1, exp: "Een luxmeter meet lichtintensiteit in lux."},
-                {q: "Waarom hebben woestijnplanten naalden in plaats van grote bladeren?", options: ["Tegen waterverlies", "Voor de sier", "Om zout te vangen", "Om insecten te lokken"], correct: 0, exp: "Naalden hebben een klein oppervlak en minimaliseren verdamping."},
-                {q: "Wat is biodiversiteit?", options: ["De variatie aan leven in de natuur", "Alleen het aantal bomen", "De hoeveelheid regen", "De windsnelheid"], correct: 0, exp: "Biodiversiteit omvat alle soorten planten, dieren en ecosystemen."},
-                {q: "Wat is een herbivoor?", options: ["Vleeseter", "Planteneter", "Alleseter", "Afvaleter"], correct: 1, exp: "Herbivoren eten uitsluitend plantaardig materiaal."},
-                {q: "Waarmee meet je de luchtvochtigheid?", options: ["Hygrometer", "Barometer", "Thermometer", "Anemometer"], correct: 0, exp: "Een hygrometer meet de relatieve luchtvochtigheid."},
-                {q: "Wat is het begin van elke voedselketen op het land?", options: ["Een roofdier", "Een groene plant (producent)", "Een bacterie", "Een insect"], correct: 1, exp: "Groene planten leggen zonne-energie vast."},
-                {q: "Hoe noem je een dier dat zowel planten als dieren eet?", options: ["Herbivoor", "Carnivoor", "Omnivoor", "Detritivoor"], correct: 2, exp: "Een omnivoor (alleseter) eet zowel plantaardig als dierlijk voedsel."},
-                {q: "Wat is een carnivoor?", options: ["Planteneter", "Vleeseter", "Schimmel", "Producent"], correct: 1, exp: "Carnivoren eten andere dieren."},
-                {q: "Wat is de juiste volgorde in een voedselketen?", options: ["Havik -> Koolmees -> Rups -> Eik", "Eik -> Rups -> Koolmees -> Havik", "Rups -> Eik -> Havik -> Koolmees", "Eik -> Havik -> Rups -> Koolmees"], correct: 1, exp: "De pijl betekent 'wordt gegeten door'."},
-                {q: "Wat gebeurt er met de populatie konijnen als alle vossen verdwijnen?", options: ["Ze sterven uit", "Ze nemen eerst sterk toe", "Er verandert niets", "Ze worden vleeseters"], correct: 1, exp: "Zonder natuurlijke vijanden stijgt het aantal konijnen."},
-                {q: "Wat is een voedselweb?", options: ["Eén enkele lijn van plant naar roofdier", "Meerdere voedselketens die door elkaar lopen", "Een spinnenweb in het bos", "Een lijst met bedreigde diersoorten"], correct: 1, exp: "In de natuur eten dieren vaak meerdere soorten voedsel."},
-                {q: "Welke bodemdieren helpen bij het verteren van dode bladeren?", options: ["Regenwormen en pissebedden", "Mollen en konijnen", "Kikkers en padden", "Vogels en vleermuizen"], correct: 0, exp: "Afvaleters (detritivoren) verkleinen dood organisch materiaal."},
-                {q: "Hoe noem je een groep organismen van dezelfde soort in een bepaald gebied?", options: ["Biotoop", "Populatie", "Ecosysteem", "Voedselweb"], correct: 1, exp: "Alle eekhoorns in één bos vormen samen een populatie."},
-                {q: "Wat is humus in de bodem?", options: ["Fijn zand", "Donkere, vruchtbare laag van verteerde planten- en dierenresten", "Kleine steentjes", "Grondwater"], correct: 1, exp: "Humus houdt water en voedingsstoffen goed vast."},
-                {q: "Welk symbool gebruiken we om een voedselrelatie aan te geven?", options: ["Een gelijkteken (=)", "Een pijl (→) van gegeten organisme naar eter", "Een kruisje (×)", "Een stippellijn"], correct: 1, exp: "De pijl geeft de energiestroom weer."},
-                {q: "Welk gas nemen planten op uit de lucht voor fotosynthese?", options: ["Zuurstof", "Koolstofdioxide (CO2)", "Stikstof", "Helium"], correct: 1, exp: "Planten zetten CO2 en water met zonlicht om in glucose en zuurstof."},
-                {q: "Welk gas geven planten af bij fotosynthese?", options: ["Koolstofdioxide", "Zuurstof (O2)", "Methaan", "Koolmonoxide"], correct: 1, exp: "Zuurstof is het bijproduct van fotosynthese."},
-                {q: "Hoe heet de groene kleurstof in bladeren?", options: ["Hemoglobine", "Bladgroen (chlorofyl)", "Melanine", "Caroteen"], correct: 1, exp: "Chlorofyl vangt zonlicht op."},
-                {q: "Wat is de functie van wortelharen bij een plant?", options: ["Zonlicht opvangen", "Water en mineralen opnemen uit de bodem", "Insecten vangen", "Zaden verspreiden"], correct: 1, exp: "Wortelharen vergroten het opnameoppervlak in de grond."},
-                {q: "Wat zijn huidmondjes (stomata) bij een plant?", options: ["Kleine openingen in het blad voor gaswisseling", "De wortels van de plant", "De bloemblaadjes", "De nerven in het blad"], correct: 0, exp: "Via huidmondjes neemt het blad CO2 op en verdampt het water."},
-                {q: "Wat gebeurt er tijdens de verbranding (dissimilatie) in cellen?", options: ["Glucose + zuurstof -> energie + CO2 + water", "CO2 + water -> glucose + zuurstof", "Alleen water wordt afgebroken", "Zonlicht wordt opgeslagen"], correct: 0, exp: "Verbranding levert energie voor beweging en groei."},
-                {q: "Welk soort organisme hoort NIET tot de planten?", options: ["Varen", "Paddenstoel (schimmel)", "Paardenbloem", "Mos"], correct: 1, exp: "Schimmels hebben geen bladgroen en vormen een eigen rijk."},
-                {q: "Welke laag in het bos vangt het meeste zonlicht op?", options: ["Moslaag", "Kruidlaag", "Struiklaag", "Boomlaag"], correct: 3, exp: "De kruinen van de bomen vormen de hoogste laag."},
-                {q: "Wat zijn voorjaarsbloeiers zoals het bosanemoontje?", options: ["Planten die bloeien voordat bomen bladeren krijgen", "Planten die alleen in de winter groeien", "Planten zonder wortels", "Giftige paddenstoelen"], correct: 0, exp: "Ze profiteren van het zonlicht in het vroege voorjaar."},
-                {q: "Welke van deze is een abiotische factor in een vijver?", options: ["Waterpest", "Zuurstofgehalte van het water", "Kikkervisjes", "Kroos"], correct: 1, exp: "Opgeloste zuurstof is een chemische, niet-levende factor."},
-                {q: "Waarom trekt de boerenzwaluw in de herfst naar het zuiden?", options: ["Omdat hij niet tegen koude nachten kan", "Omdat er in de winter hier geen vliegende insecten zijn", "Om te overwinteren in het water", "Omdat hij bang is voor sneeuw"], correct: 1, exp: "Voedselgebrek is de belangrijkste reden voor vogeltrek."},
-                {q: "Wat is een winterslaap?", options: ["De hele winter wakker blijven en meer eten", "Lichaamstemperatuur en hartslag sterk verlagen om energie te sparen", "Naar Afrika vliegen", "Alleen overdag slapen"], correct: 1, exp: "Egels en vleermuizen houden een echte winterslaap."},
-                {q: "Hoe noem je een dier dat in de winter af en toe wakker wordt om te eten?", options: ["Winterslaap", "Winterrust", "Zomerrust", "Trekgedrag"], correct: 1, exp: "Bij winterrust daalt de lichaamstemperatuur nauwelijks."},
-                {q: "Welke aanpassing heeft een mol voor het leven onder de grond?", options: ["Grote oren en scherpe ogen", "Graafpoten en een fluweelachtige vacht", "Zwemvliezen", "Lange achterpoten om te springen"], correct: 1, exp: "Brede voorpoten met klauwen zijn ideaal om gangen te graven."},
-                {q: "Wat is camouflage?", options: ["Een dier dat heel hard kan rennen", "Een schutkleur of vorm waardoor een dier niet opvalt", "Een winterslaap houden", "Giftige stekels hebben"], correct: 1, exp: "Camouflage beschermt prooidieren en helpt roofdieren bij het jagen."},
-                {q: "Wat is mimicry?", options: ["Een ongevaarlijk dier dat lijkt op een gevaarlijk dier", "Een dier dat van kleur verandert in de winter", "Een dier dat in groepen leeft", "Een plant die vliegen eet"], correct: 0, exp: "Bijvoorbeeld een zweefvlieg die op een wesp lijkt."},
-                {q: "Welke invloed heeft de mens positief op een biotoop?", options: ["Bossen kappen voor snelwegen", "Natuurreservaten aanleggen en ecoducten bouwen", "Plastic in zee gooien", "Overbemesting van akkers"], correct: 1, exp: "Ecoducten verbinden versnipperde natuurgebieden."},
-                {q: "Wat is een exoot?", options: ["Een diersoort die hier al duizenden jaren leeft", "Een soort die door de mens in een nieuw gebied is terechtgekomen", "Een uitgestorven dinosaurus", "Een huisdier"], correct: 1, exp: "Bijvoorbeeld de halsbandparkiet."},
-                {q: "What meet een barometer?", options: ["Windsnelheid", "Luchtdruk", "Neerslag", "Lichtsterkte"], correct: 1, exp: "Luchtdruk wordt uitgedrukt in hectopascal (hPa)."},
-                {q: "Wat is een ecosysteem?", options: ["Alleen de dieren in een bos", "De biotoop en de levensgemeenschap samen", "Alleen de bodemsoort", "Een weersvoorspelling"], correct: 1, exp: "Ecosysteem = niet-levende omgeving + alle levende organismen."}
-            ],
-            wiskunde: [
-                {q: "Wat is de uitkomst van: 15 - 3 × 4?", options: ["48", "3", "12", "9"], correct: 1, exp: "Volgorde: eerst vermenigvuldigen (3×4=12), dan 15 - 12 = 3."},
-                {q: "Hoeveel is 3 tot de macht 3 (3³)?", options: ["9", "27", "12", "18"], correct: 1, exp: "3 × 3 × 3 = 27."},
-                {q: "Hoeveel is -5 × -6?", options: ["-30", "30", "-11", "11"], correct: 1, exp: "Negatief maal negatief is positief: 30."},
-                {q: "Hoeveel is -8 + 12?", options: ["-4", "4", "20", "-20"], correct: 1, exp: "-8 + 12 = 4."},
-                {q: "Wat is de uitkomst van: (6 + 4) × 3 - 5?", options: ["13", "25", "30", "15"], correct: 1, exp: "Eerst haakjes: 10 × 3 - 5 = 25."},
-                {q: "Hoeveel is -12 - 7?", options: ["-5", "-19", "19", "5"], correct: 1, exp: "Je gaat vanaf -12 nog 7 verder omlaag: -19."},
-                {q: "Hoeveel is 2⁴?", options: ["8", "16", "6", "32"], correct: 1, exp: "2 × 2 × 2 × 2 = 16."},
-                {q: "Wat is de wortel van 144 (√144)?", options: ["11", "12", "14", "16"], correct: 1, exp: "12 × 12 = 144."},
-                {q: "Wat is 5⁰?", options: ["0", "1", "5", "50"], correct: 1, exp: "Elk getal tot de macht 0 is gelijk aan 1."},
-                {q: "Bereken: 24 ÷ (2 + 4) × 2", options: ["2", "8", "16", "4"], correct: 1, exp: "24 ÷ 6 × 2 = 4 × 2 = 8."},
-                {q: "Wat is 3/4 geschreven als percentage?", options: ["70%", "75%", "80%", "65%"], correct: 1, exp: "3 ÷ 4 = 0,75 = 75%."},
-                {q: "Wat is 15% van 200?", options: ["20", "25", "30", "35"], correct: 2, exp: "10% is 20, 5% is 10, samen 30."},
-                {q: "Vereenvoudig de breuk 16/24:", options: ["3/4", "2/3", "4/5", "5/8"], correct: 1, exp: "Deel door 8: 2/3."},
-                {q: "Wat is 2/5 + 1/5?", options: ["3/10", "3/5", "2/25", "1/5"], correct: 1, exp: "Tel de tellers op: 3/5."},
-                {q: "Wat is 1/2 + 1/4?", options: ["2/6", "3/4", "2/4", "1/8"], correct: 1, exp: "2/4 + 1/4 = 3/4."},
-                {q: "Wat is 20% van 150?", options: ["15", "30", "25", "20"], correct: 1, exp: "30."},
-                {q: "Hoeveel is 0,4 × 0,3?", options: ["1,2", "0,12", "0,012", "0,7"], correct: 1, exp: "0,12."},
-                {q: "Welke breuk is het grootst?", options: ["1/3", "2/5", "1/4", "3/10"], correct: 1, exp: "2/5 = 0,40."},
-                {q: "Een broek van € 60 krijgt 25% korting. Wat kost deze nu?", options: ["€ 35", "€ 45", "€ 40", "€ 50"], correct: 1, exp: "60 - 15 = € 45."},
-                {q: "Welk getal is een priemgetal?", options: ["9", "15", "17", "21"], correct: 2, exp: "17 is alleen deelbaar door 1 en zichzelf."},
-                {q: "Los op: 2x + 5 = 13. Wat is x?", options: ["x = 3", "x = 4", "x = 5", "x = 6"], correct: 1, exp: "2x = 8, dus x = 4."},
-                {q: "Los op: 3x - 4 = 11. Wat is x?", options: ["x = 3", "x = 5", "x = 7", "x = 4"], correct: 1, exp: "3x = 15, dus x = 5."},
-                {q: "Wat is de waarde van x in: x / 4 = 7?", options: ["x = 11", "x = 28", "x = 3", "x = 1,75"], correct: 1, exp: "x = 7 × 4 = 28."},
-                {q: "Wat is het gemiddelde van 6, 8, 10 en 12?", options: ["8", "9", "10", "8,5"], correct: 1, exp: "36 ÷ 4 = 9."},
-                {q: "Hoeveel is -36 ÷ 4?", options: ["9", "-9", "-8", "8"], correct: 1, exp: "-9."},
-                {q: "Hoeveel meter is 2,5 kilometer?", options: ["250 m", "2500 m", "25.000 m", "25 m"], correct: 1, exp: "2500 m."},
-                {q: "Hoeveel liter is 3500 ml?", options: ["0,35 L", "3,5 L", "35 L", "350 L"], correct: 1, exp: "3,5 L."},
-                {q: "Wat is de GGD van 18 en 24?", options: ["3", "6", "12", "2"], correct: 1, exp: "6."},
-                {q: "Wat is het KGV van 4 en 6?", options: ["24", "12", "8", "18"], correct: 1, exp: "12."},
-                {q: "Hoeveel minuten zijn 2,25 uur?", options: ["125 min", "135 min", "145 min", "225 min"], correct: 1, exp: "120 + 15 = 135 min."},
-                {q: "Oppervlakte rechthoek met lengte 8 en breedte 5?", options: ["26 cm²", "40 cm²", "13 cm²", "20 cm²"], correct: 1, exp: "8 × 5 = 40 cm²."},
-                {q: "Som van hoeken in een driehoek?", options: ["90°", "180°", "360°", "270°"], correct: 1, exp: "Altijd 180°."},
-                {q: "Omtrek vierkant met zijde 7 cm?", options: ["49 cm", "28 cm", "14 cm", "21 cm"], correct: 1, exp: "4 × 7 = 28 cm."},
-                {q: "Hoeveel graden is een rechte hoek?", options: ["45°", "90°", "180°", "360°"], correct: 1, exp: "90°."},
-                {q: "Som van hoeken in een vierhoek?", options: ["180°", "270°", "360°", "90°"], correct: 2, exp: "360°."},
-                {q: "Oppervlakte driehoek (basis 10, hoogte 6)?", options: ["60 cm²", "30 cm²", "16 cm²", "20 cm²"], correct: 1, exp: "(10 × 6) ÷ 2 = 30 cm²."},
-                {q: "Hoeveel is √81 + √16?", options: ["97", "13", "15", "11"], correct: 1, exp: "9 + 4 = 13."},
-                {q: "Wat is een stompe hoek?", options: ["Kleiner dan 90°", "Tussen 90° en 180°", "Precies 180°", "Groter dan 180°"], correct: 1, exp: "Tussen 90° en 180°."},
-                {q: "Bereken: 3 + 2 × 5²", options: ["125", "53", "103", "28"], correct: 1, exp: "3 + 2 × 25 = 53."},
-                {q: "Omtrek cirkel met diameter 10 cm (π ≈ 3,14)?", options: ["31,4 cm", "78,5 cm", "15,7 cm", "62,8 cm"], correct: 0, exp: "10 × 3,14 = 31,4 cm."}
-            ],
-            aardrijkskunde: [
-                {q: "Hoe heet de hoofdbreedtecirkel op 0 graden?", options: ["Nulmeridiaan", "Evenaar", "Kreeftskeerkring", "Steenbokskeerkring"], correct: 1, exp: "Evenaar."},
-                {q: "Wat betekent schaal 1:25.000?", options: ["1 cm = 25 km", "1 cm = 250 m", "1 cm = 2,5 km", "1 cm = 25 m"], correct: 1, exp: "25.000 cm = 250 meter."},
-                {q: "Door welke stad loopt de nulmeridiaan?", options: ["Parijs", "Londen (Greenwich)", "Brussel", "New York"], correct: 1, exp: "Greenwich."},
-                {q: "Op welk halfrond ligt België?", options: ["Noordelijk en Oostelijk", "Zuidelijk en Westelijk", "Noordelijk en Westelijk", "Zuidelijk en Oostelijk"], correct: 0, exp: "Noordelijk en oostelijk halfrond."},
-                {q: "Afstand in werkelijkheid bij 4 cm op schaal 1:50.000?", options: ["200 meter", "2 kilometer", "20 kilometer", "500 meter"], correct: 1, exp: "2 kilometer."},
-                {q: "Wat geeft de legenda aan?", options: ["De schaal", "De betekenis van kleuren en symbolen", "De windrichting", "De datum"], correct: 1, exp: "Legenda verklaart symbolen."},
-                {q: "Wat is de lengtegraad?", options: ["Afstand van evenaar", "Afstand van nulmeridiaan", "Hoogte", "Diepte"], correct: 1, exp: "Van pool tot pool."},
-                {q: "Wat is een overzichtskaart?", options: ["Straatplan", "Kaart van groot gebied met weinig details", "Fietspad", "Weerkaart"], correct: 1, exp: "Kleine schaal, groot gebied."},
-                {q: "Wat betekent grote schaal (bijv. 1:5.000)?", options: ["Hele wereld", "Klein gebied met veel details", "Groot papier", "Geen gebouwen"], correct: 1, exp: "Weinig verkleind, veel details."},
-                {q: "Welke lijn ligt op 23,5° Noorderbreedte?", options: ["Evenaar", "Kreeftskeerkring", "Steenbokskeerkring", "Noordpoolcirkel"], correct: 1, exp: "Kreeftskeerkring."},
-                {q: "Wat verbinden hoogtelijnen?", options: ["Temperatuur", "Gelijke hoogte", "Regen", "Zeeroutes"], correct: 1, exp: "Reliëf."},
-                {q: "Hoe herken je een steile helling?", options: ["Lijnen ver uit elkaar", "Lijnen heel dicht bij elkaar", "Blauwe kleur", "Geen lijnen"], correct: 1, exp: "Dicht bij elkaar."},
-                {q: "Hoogste punt van België?", options: ["Kluisberg", "Signaal van Botrange", "Kemmelberg", "Mont Blanc"], correct: 1, exp: "694 meter."},
-                {q: "Wat gebeurt er in de bergen met de temperatuur?", options: ["Warmer", "Kouder", "Gelijk", "Altijd regen"], correct: 1, exp: "Kouder naarmate je stijgt."},
-                {q: "Wat is erosie?", options: ["Opbouw", "Afslijten van gesteente door water/wind", "Bomen planten", "Bevriezen"], correct: 1, exp: "Afslijting."},
-                {q: "Gebergte op grens Frankrijk en Spanje?", options: ["Alpen", "Pyreneeën", "Ardennen", "Oeral"], correct: 1, exp: "Pyreneeën."},
-                {q: "Wat is een geiser?", options: ["Warme bron die water spuit", "Gletsjer", "Zeetrog", "Zandstorm"], correct: 0, exp: "Spuitende warmwaterbron."},
-                {q: "Wat is een schiereiland?", options: ["Eiland", "Land aan drie kanten omgeven door water", "Meer", "Gebergte"], correct: 1, exp: "Drie kanten water."},
-                {q: "Wat is een polder?", options: ["Gebergte", "Laaggelegen ingedijkt gebied", "Woestijn", "Eiland"], correct: 1, exp: "Polder."},
-                {q: "Verschil weer en klimaat?", options: ["Weer is kort, klimaat is gemiddelde over 30 jaar", "Geen verschil", "Klimaat verandert elk uur", "Weer is regen"], correct: 0, exp: "30 jaar gemiddelde."},
-                {q: "Tussen Noord en Oost?", options: ["Zuidoost", "Noordoost", "Noordwest", "Zuidwest"], correct: 1, exp: "Noordoost."},
-                {q: "Klimaat in België?", options: ["Landklimaat", "Gematigd zeeklimaat", "Toendra", "Middellands"], correct: 1, exp: "Gematigd zeeklimaat."},
-                {q: "Langdurige weersomstandigheden?", options: ["Weer", "Klimaat", "Seizoen", "Temperatuur"], correct: 1, exp: "Klimaat."},
-                {q: "180 graden op kompas?", options: ["Noord", "Oost", "Zuid", "West"], correct: 2, exp: "Zuid."},
-                {q: "Tegenover Noordwest?", options: ["Noordoost", "Zuidoost", "Zuidwest", "Zuid"], correct: 1, exp: "Zuidoost."},
-                {q: "Waarom rond evenaar warm?", options: ["Vulkanen", "Loodrechte zonnestralen", "Geen wind", "Dichter bij maan"], correct: 1, exp: "Loodrechte invalshoek."},
-                {q: "Zee ten noorden van België?", options: ["Middellandse Zee", "Oostzee", "Noordzee", "Zwarte Zee"], correct: 2, exp: "Noordzee."},
-                {q: "Fossiele brandstoffen?", options: ["Zon/wind", "Aardolie, aardgas, steenkool", "Hout", "Waterkracht"], correct: 1, exp: "Aardolie, gas, steenkool."},
-                {q: "Wat is een estuarium?", options: ["Rivierbedding", "Trechtervormige monding in zee", "Bergmeer", "Bron"], correct: 1, exp: "Trechtermonding."},
-                {q: "Wat is een delta?", options: ["Vertakte riviermonding", "Kloof", "Woestijn", "Bevroren zee"], correct: 0, exp: "Vertakkingen."},
-                {q: "Land en continent op zuidelijk halfrond?", options: ["Afrika", "Australië", "Zuid-Amerika", "Azië"], correct: 1, exp: "Australië."},
-                {q: "Grootste werelddeel?", options: ["Afrika", "Europa", "Azië", "Noord-Amerika"], correct: 2, exp: "Azië."},
-                {q: "Oceaan tussen Europa en Amerika?", options: ["Stille", "Indische", "Atlantische", "Noordelijke IJszee"], correct: 2, exp: "Atlantische Oceaan."},
-                {q: "Hoofdstad van België?", options: ["Antwerpen", "Brussel", "Gent", "Brugge"], correct: 1, exp: "Brussel."},
-                {q: "Rivier door Antwerpen?", options: ["Maas", "Schelde", "Rijn", "Leie"], correct: 1, exp: "Schelde."},
-                {q: "Land dat NIET aan België grenst?", options: ["Nederland", "Frankrijk", "Duitsland", "Zwitserland"], correct: 3, exp: "Zwitserland."},
-                {q: "Wat is verstedelijking?", options: ["Naar platteland", "Meer mensen in steden", "Bossen kappen", "Dijken bouwen"], correct: 1, exp: "Groei van steden."},
-                {q: "Bovenloop van een rivier?", options: ["Monding", "Begin hoog in bergen", "Laagland", "Kanaal"], correct: 1, exp: "Begin in bergen."},
-                {q: "Langste rivier van Afrika?", options: ["Amazone", "Nijl", "Rijn", "Donau"], correct: 1, exp: "Nijl."},
-                {q: "Bevolkingsdichtheid?", options: ["Totaal aantal", "Inwoners per km²", "Gemiddelde leeftijd", "Aantal steden"], correct: 1, exp: "Inw./km²."}
-            ],
-            nederlands: [
-                {q: "Welke zin is juist?", options: ["Hij word morgen.", "Hij wordt morgen.", "Hij wort morgen.", "Hij wordend."], correct: 1, exp: "Wordt (stam + t)."},
-                {q: "Verleden tijd van 'fietsen' (ik)?", options: ["ik fietste", "ik fietsde", "ik fietsten", "ik gefietst"], correct: 0, exp: "Stam op t -> +te."},
-                {q: "Voltooid deelwoord van 'gebeuren'?", options: ["is gebeurd", "is gebeurt", "is gebeurende", "is gebeurden"], correct: 0, exp: "Eindigt op d."},
-                {q: "Welke vorm is juist: '___ jij morgen?'", options: ["Fietst", "Fiets", "Fietsd", "Fietste"], correct: 1, exp: "Jij achter persoonsvorm -> stam."},
-                {q: "Verleden tijd van 'antwoorden' (hij)?", options: ["hij antwoorde", "hij antwoordde", "hij antwoortte", "hij antwoordte"], correct: 1, exp: "Dubbel d."},
-                {q: "Welke zin is correct?", options: ["Ik vind dat leuk.", "Ik vindt dat leuk.", "Ik vin dat leuk.", "Ik vindd."], correct: 0, exp: "Stam bij ik."},
-                {q: "Stam van 'leven'?", options: ["lev", "leef", "leve", "leeft"], correct: 1, exp: "Leef."},
-                {q: "Voltooid deelwoord van 'sneeuwen'?", options: ["gesneeuwt", "gesneeuwd", "gesneeuwen", "sneeuwde"], correct: 1, exp: "Gesneeuwd."},
-                {q: "Gebiedende wijs van 'lopen'?", options: ["Loop!", "Loopt!", "Lopen!", "Liep!"], correct: 0, exp: "Loop!"},
-                {q: "Verleden tijd van 'maken' (hij)?", options: ["maakte", "maakde", "maakten", "gemaakt"], correct: 0, exp: "Maakte."},
-                {q: "Persoonsvorm in: 'De jongen leest een boek.'", options: ["De jongen", "leest", "spannend", "boek"], correct: 1, exp: "Leest."},
-                {q: "Lijdend voorwerp in: 'Marieke eet een appel.'", options: ["Marieke", "eet", "een appel", "lekkere"], correct: 2, exp: "Wat eet Marieke? Een appel."},
-                {q: "Onderwerp in: 'Wij hebben een film gezien.'", options: ["Gisteren", "wij", "film", "gezien"], correct: 1, exp: "Wie hebben gezien? Wij."},
-                {q: "Werkwoordelijk gezegde in: 'De kat heeft geslapen.'", options: ["heeft", "geslapen", "heeft geslapen", "kat"], correct: 2, exp: "Alle werkwoorden."},
-                {q: "Zelfstandig naamwoord?", options: ["Mens, dier, ding", "Actie", "Getal", "Voegwoord"], correct: 0, exp: "Kan 'de/het' voor."},
-                {q: "Bijvoeglijk naamwoord?", options: ["Rennen", "Groot", "Tafel", "Onder"], correct: 1, exp: "Zegt iets over zelfstandig naamwoord."},
-                {q: "Voorzetsel?", options: ["Lopen", "Onder", "Snelle", "Fiets"], correct: 1, exp: "Plaats of richting."},
-                {q: "Persoonlijk voornaamwoord?", options: ["Mijn", "Jullie", "Deze", "Welke"], correct: 1, exp: "Jullie."},
-                {q: "Bezittelijk voornaamwoord?", options: ["Hij", "Onze", "Wie", "Iemand"], correct: 1, exp: "Onze."},
-                {q: "Bijwoord van tijd?", options: ["Morgen", "Hier", "Hard", "Misschien"], correct: 0, exp: "Morgen."},
-                {q: "Bepaald lidwoord?", options: ["Een", "De", "Mijn", "Dit"], correct: 1, exp: "De / het."},
-                {q: "Meervoud van 'cadeau'?", options: ["Cadeau's", "Cadeaus", "Cadous", "Cadeauen"], correct: 1, exp: "Cadeaus."},
-                {q: "Meervoud van 'oma'?", options: ["Omas", "Oma's", "Omaas", "Omaen"], correct: 1, exp: "Oma's."},
-                {q: "Verkleinvorm van 'auto'?", options: ["Autotje", "Auto'tje", "Autootje", "Autotjes"], correct: 2, exp: "Autootje."},
-                {q: "Spelling?", options: ["Onmiddelijk", "Onmiddellijk", "Onmidellijk", "Onmiddeluk"], correct: 1, exp: "Onmiddellijk."},
-                {q: "Meervoud van 'bacterie'?", options: ["Bacteries", "Bacteriën", "Bacterieën", "Bacterien"], correct: 1, exp: "Bacteriën."},
-                {q: "Spelling?", options: ["Koffieapparaat", "Koffie-apparaat", "Kofieaparaat", "Koffieaparaat"], correct: 0, exp: "Koffieapparaat."},
-                {q: "Meervoud van 'museum'?", options: ["Museums", "Musea", "Beide goed", "Museumen"], correct: 2, exp: "Beide zijn goed."},
-                {q: "Woord met voorvoegsel?", options: ["Verhaal", "Boek", "Tafel", "Zon"], correct: 0, exp: "Ver-."},
-                {q: "Telwoord?", options: ["Drie", "Veel", "Beide goed", "Geen"], correct: 2, exp: "Beide goed."},
-                {q: "Synoniem voor 'intelligent'?", options: ["Dom", "Slim", "Lui", "Groot"], correct: 1, exp: "Slim."},
-                {q: "Antoniem van 'optimistisch'?", options: ["Vrolijk", "Pessimistisch", "Positief", "Energiek"], correct: 1, exp: "Pessimistisch."},
-                {q: "Wat is een samenstelling?", options: ["Twee woorden samen (voetbal)", "Voorvoegsel", "Lang woord", "Zin"], correct: 0, exp: "Voet + bal."},
-                {q: "Vergelijking?", options: ["Zo sterk als een beer", "Zon schijnt", "Naar huis", "Regent pijpenstelen"], correct: 0, exp: "Met 'als'."},
-                {q: "Betekenis: 'De kat uit de boom kijken'?", options: ["Dier redden", "Afwachten", "Klimmen", "Boos worden"], correct: 1, exp: "Afwachten."},
-                {q: "Voegwoord?", options: ["Omdat", "Tafel", "Mooi", "Gisteren"], correct: 0, exp: "Omdat."},
-                {q: "Hoofdzin in: 'Ik blijf, omdat het regent.'?", options: ["omdat het regent", "Ik blijf binnen", "het regent", "Ik blijf"], correct: 1, exp: "Ik blijf binnen."},
-                {q: "Betekenis 'ondanks'?", options: ["Vanwege", "Toch (zonder dat iets tegenhoudt)", "Naast", "Tijdens"], correct: 1, exp: "Ondanks."},
-                {q: "Juiste interpunctie?", options: ["Hij zei: \"Hallo!\"", "Hij zei \"Hallo!\"", "Hij zei: Hallo!", "Hij zei; \"Hallo!\""], correct: 0, exp: "Dubbele punt + aanhalingsteken."},
-                {q: "Overtreffende trap van 'goed'?", options: ["Goeder", "Beter", "Best", "Goedst"], correct: 2, exp: "Best."}
-            ],
-            frans: [
-                {q: "Être bij 'je'?", options: ["suis", "es", "est", "sommes"], correct: 0, exp: "Je suis."},
-                {q: "Avoir bij 'tu'?", options: ["a", "as", "ont", "avez"], correct: 1, exp: "Tu as."},
-                {q: "Vertaal: 'hij heeft'", options: ["il est", "il a", "il va", "il font"], correct: 1, exp: "Il a."},
-                {q: "Vous ____ français. (être)", options: ["sommes", "sont", "êtes", "es"], correct: 2, exp: "Vous êtes."},
-                {q: "Ils ____ un chien. (avoir)", options: ["ont", "avez", "avons", "as"], correct: 0, exp: "Ils ont."},
-                {q: "Vertaal: 'zij is'", options: ["il est", "elle est", "elles sont", "tu es"], correct: 1, exp: "Elle est."},
-                {q: "Vertaal: 'wij hebben'", options: ["nous avons", "nous sommes", "nous allons", "nous avez"], correct: 0, exp: "Nous avons."},
-                {q: "Welk werkwoord is onregelmatig?", options: ["parler", "aimer", "être", "regarder"], correct: 2, exp: "Être."},
-                {q: "Ik ben 12 jaar?", options: ["Je suis douze ans", "J'ai douze ans", "Je vais douze ans", "J'ai deux ans"], correct: 1, exp: "J'ai douze ans."},
-                {q: "Ontkenning van 'Tu as un chien'?", options: ["Tu ne as pas", "Tu n'as pas un chien", "Tu as ne pas", "Ne tu"], correct: 1, exp: "Tu n'as pas un chien."},
-                {q: "Aller bij 'nous'?", options: ["allons", "allez", "vont", "vas"], correct: 0, exp: "Nous allons."},
-                {q: "Ik ga?", options: ["je suis", "j'ai", "je vais", "je vas"], correct: 2, exp: "Je vais."},
-                {q: "Stam van 'parler'?", options: ["parl-", "parle-", "parler-", "par"], correct: 0, exp: "Parl-."},
-                {q: "Parler bij 'je'?", options: ["je parles", "je parle", "je parlons", "je parlez"], correct: 1, exp: "Je parle."},
-                {q: "Tu ____ la musique. (aimer)", options: ["aimes", "aime", "aimons", "aiment"], correct: 0, exp: "Tu aimes."},
-                {q: "Uitgang 'nous' bij -er werkwoorden?", options: ["-e", "-es", "-ons", "-ez"], correct: 2, exp: "-ons."},
-                {q: "Jullie luisteren (écouter)?", options: ["vous écoutez", "tu écoutes", "ils écoutent", "nous écoutons"], correct: 0, exp: "Vous écoutez."},
-                {q: "Zij (meervoud) wonen (habiter)?", options: ["ils habite", "ils habitons", "ils habitent", "ils habitez"], correct: 2, exp: "Ils habitent."},
-                {q: "Welk werkwoord is GEEN regelmatig -er werkwoord?", options: ["manger", "regarder", "aller", "jouer"], correct: 2, exp: "Aller."},
-                {q: "Wij werken (travailler)?", options: ["nous travailles", "nous travaillons", "nous travaillez", "nous travaillent"], correct: 1, exp: "Nous travaillons."},
-                {q: "Il / elle uitgang bij -er werkwoord?", options: ["stam + e", "stam + es", "stam + ons", "stam + ent"], correct: 0, exp: "Stam + e."},
-                {q: "Correcte zin?", options: ["Je aime", "J'aime le sport", "Je aimes", "J'aimes"], correct: 1, exp: "J'aime."},
-                {q: "Ontkenning?", options: ["ne ... pas", "non ... pas", "pas ... ne", "ne ... non"], correct: 0, exp: "Ne ... pas."},
-                {q: "Ik spreek geen Frans?", options: ["Je ne parle pas français", "Je parle ne pas", "Ne je", "Je pas"], correct: 0, exp: "Je ne parle pas français."},
-                {q: "10 in het Frans?", options: ["huit", "neuf", "dix", "onze"], correct: 2, exp: "Dix."},
-                {q: "20 in het Frans?", options: ["quinze", "vingt", "trente", "quarante"], correct: 1, exp: "Vingt."},
-                {q: "15?", options: ["treize", "quatorze", "quinze", "seize"], correct: 2, exp: "Quinze."},
-                {q: "Betekenis 'grand'?", options: ["klein", "groot", "oud", "jong"], correct: 1, exp: "Groot."},
-                {q: "Vandaag?", options: ["demain", "hier", "aujourd'hui", "maintenant"], correct: 2, exp: "Aujourd'hui."},
-                {q: "Dinsdag?", options: ["lundi", "mardi", "mercredi", "jeudi"], correct: 1, exp: "Mardi."},
-                {q: "Mannelijk lidwoord enkelvoud?", options: ["la", "le", "les", "une"], correct: 1, exp: "Le."},
-                {q: "Vrouwelijk lidwoord?", options: ["le", "un", "la", "les"], correct: 2, exp: "La."},
-                {q: "Meervoud van 'le livre'?", options: ["les livres", "la livres", "le livres", "des livre"], correct: 0, exp: "Les livres."},
-                {q: "In Frankrijk?", options: ["en France", "au France", "à France", "le France"], correct: 0, exp: "En France."},
-                {q: "Un crayon?", options: ["een pen", "een potlood", "een gum", "een schrift"], correct: 1, exp: "Potlood."},
-                {q: "De vader?", options: ["la mère", "le frère", "le père", "la sœur"], correct: 2, exp: "Le père."},
-                {q: "De moeder?", options: ["le père", "la mère", "la tante", "la grand-mère"], correct: 1, exp: "La mère."},
-                {q: "De hond?", options: ["le chat", "le chien", "l'oiseau", "le cheval"], correct: 1, exp: "Le chien."},
-                {q: "Een rode pen (stylo is mannelijk)?", options: ["un stylo rouge", "une stylo rouge", "un rouge stylo", "une rouge"], correct: 0, exp: "Un stylo rouge."},
-                {q: "Comment tu t'appelles?", options: ["Hoe oud?", "Hoe heet je?", "Waar woon je?", "Hoe gaat het?"], correct: 1, exp: "Hoe heet je?"}
-            ],
-            engels: [
-                {q: "She ___ tennis every Saturday.", options: ["play", "plays", "playing", "is play"], correct: 1, exp: "Plays."},
-                {q: "I ___ English right now.", options: ["study", "studies", "am studying", "studied"], correct: 2, exp: "Am studying."},
-                {q: "Which sentence is correct?", options: ["He don't like apples.", "He doesn't likes", "He doesn't like", "He not like"], correct: 2, exp: "He doesn't like."},
-                {q: "___ you speak English?", options: ["Does", "Do", "Are", "Is"], correct: 1, exp: "Do."},
-                {q: "___ she have a brother?", options: ["Do", "Does", "Is", "Has"], correct: 1, exp: "Does."},
-                {q: "Look! It ___ outside.", options: ["rains", "is raining", "rain", "rained"], correct: 1, exp: "Is raining."},
-                {q: "We ___ TV every evening.", options: ["watches", "watch", "watching", "are watch"], correct: 1, exp: "Watch."},
-                {q: "Where do you live?", options: ["Where do you live?", "Where are you live?", "What do you live?", "Who do you live?"], correct: 0, exp: "Where do you live?"},
-                {q: "She can ___.", options: ["swims", "cans swim", "swim", "to swim"], correct: 2, exp: "Swim."},
-                {q: "Past tense of 'go'?", options: ["goed", "went", "gone", "goeded"], correct: 1, exp: "Went."},
-                {q: "Wij hebben een hond.", options: ["We has a dog", "We have got a dog", "We is having", "We has got"], correct: 1, exp: "We have got a dog."},
-                {q: "They ___ from Belgium.", options: ["is", "am", "are", "be"], correct: 2, exp: "Are."},
-                {q: "There ___ two books on the desk.", options: ["is", "are", "am", "be"], correct: 1, exp: "Are."},
-                {q: "Ik heb geen tijd.", options: ["I haven't got time.", "I hasn't got", "I not have", "I no have"], correct: 0, exp: "I haven't got time."},
-                {q: "My sister ___ 14 years old.", options: ["has", "have", "is", "are"], correct: 2, exp: "Is."},
-                {q: "How old are you?", options: ["How are you?", "How old are you?", "Who are you?", "Where are you?"], correct: 1, exp: "How old are you?"},
-                {q: "Past tense of 'see'?", options: ["seed", "saw", "seen", "seeing"], correct: 1, exp: "Saw."},
-                {q: "This is ___ bike. (hij)", options: ["he", "him", "his", "hers"], correct: 2, exp: "His."},
-                {q: "Can you help ___? (mij)", options: ["I", "my", "me", "mine"], correct: 2, exp: "Me."},
-                {q: "Comparative of 'big'?", options: ["biger", "bigger", "more big", "biggest"], correct: 1, exp: "Bigger."},
-                {q: "My birthday is ___ July.", options: ["at", "on", "in", "by"], correct: 2, exp: "In."},
-                {q: "The test is ___ Monday.", options: ["in", "on", "at", "to"], correct: 1, exp: "On."},
-                {q: "School starts ___ 8:30.", options: ["in", "on", "at", "to"], correct: 2, exp: "At."},
-                {q: "Achter de deur", options: ["In front", "Behind", "Next to", "Between"], correct: 1, exp: "Behind."},
-                {q: "The cat is ___ the table (onder).", options: ["on", "under", "behind", "in"], correct: 1, exp: "Under."},
-                {q: "Woensdag?", options: ["Tuesday", "Wednesday", "Thursday", "Saturday"], correct: 1, exp: "Wednesday."},
-                {q: "Donderdag?", options: ["Tuesday", "Wednesday", "Thursday", "Friday"], correct: 2, exp: "Thursday."},
-                {q: "Opposite of 'early'?", options: ["Fast", "Late", "Soon", "Quick"], correct: 1, exp: "Late."},
-                {q: "Opposite of 'expensive'?", options: ["Rich", "Cheap", "Heavy", "Fast"], correct: 1, exp: "Cheap."},
-                {q: "I would like ___ apple.", options: ["a", "an", "some", "any"], correct: 1, exp: "An."},
-                {q: "Plural of 'child'?", options: ["childs", "children", "childes", "child"], correct: 1, exp: "Children."},
-                {q: "Plural of 'mouse'?", options: ["mouses", "mice", "mices", "mouse"], correct: 1, exp: "Mice."},
-                {q: "Plural of 'tooth'?", options: ["tooths", "teeth", "teethes", "toothes"], correct: 1, exp: "Teeth."},
-                {q: "Plural of 'man'?", options: ["mans", "men", "mens", "manes"], correct: 1, exp: "Men."},
-                {q: "Which word is an adjective?", options: ["Run", "Beautiful", "Quickly", "Table"], correct: 1, exp: "Beautiful."},
-                {q: "Superlative of 'good'?", options: ["goodest", "better", "the best", "most good"], correct: 2, exp: "The best."},
-                {q: "Kitchen means?", options: ["Slaapkamer", "Badkamer", "Keuken", "Woonkamer"], correct: 2, exp: "Keuken."},
-                {q: "15 in English?", options: ["fifty", "fifteen", "fiveteen", "fivety"], correct: 1, exp: "Fifteen."},
-                {q: "40 in English?", options: ["fourty", "forty", "fourteen", "forteen"], correct: 1, exp: "Forty."},
-                {q: "Library means?", options: ["Boekwinkel", "Bibliotheek", "Slaapkamer", "Gemeentehuis"], correct: 1, exp: "Bibliotheek."}
-            ],
-            geschiedenis: [
-                {q: "Verschil overblijfsel en getuigenis?", options: ["Geen", "Overblijfsel is onbewust, getuigenis bewust", "Getuigenis is steen", "Overblijfsel geschreven"], correct: 1, exp: "Bewuste vs onbewuste sporen."},
-                {q: "Eeuw van het jaartal 1492?", options: ["14e eeuw", "15e eeuw", "16e eeuw", "13e eeuw"], correct: 1, exp: "15e eeuw."},
-                {q: "Standplaatsgebondenheid?", options: ["Vast woonst", "Mening bepaald door tijd, plaats en achtergrond", "Vaste plek opgraving", "Kroon"], correct: 1, exp: "Invloed van iemands achtergrond en tijd."},
-                {q: "Primaire bron?", options: ["Schoolboek", "Bron uit de onderzochte tijd zelf", "Moderne film", "Internet"], correct: 1, exp: "Direct uit de tijd zelf."},
-                {q: "Eeuw van het jaar 800?", options: ["7e eeuw", "8e eeuw", "9e eeuw", "10e eeuw"], correct: 1, exp: "8e eeuw."},
-                {q: "Wat bestudeert een archeoloog?", options: ["Sterren", "Oude stenen en resten in de grond", "Alleen boeken", "Weer"], correct: 1, exp: "Materiële overblijfselen."},
-                {q: "Chronologische volgorde?", options: ["Groot naar klein", "Van vroeger naar later", "Alfabet", "Dichtbij"], correct: 1, exp: "Tijdorde."},
-                {q: "Secundaire bron?", options: ["Voorwerp uit de tijd", "Werk gemaakt naderhand op basis van bronnen", "Munt", "Ooggetuige"], correct: 1, exp: "Later gemaakt."},
-                {q: "Eeuw 1901 t/m 2000?", options: ["19e", "20e", "21e", "18e"], correct: 1, exp: "20e eeuw."},
-                {q: "Wat is een anachronisme?", options: ["Fout in de tijd", "Oude kalender", "Dinosaurus", "Schilderij"], correct: 0, exp: "Niet passend in de tijd."},
-                {q: "Uitvinding schrift in welke tijd?", options: ["Prehistorie", "Oudheid", "Middeleeuwen", "Moderne Tijd"], correct: 1, exp: "Oudheid."},
-                {q: "Tijd vóór het schrift?", options: ["Middeleeuwen", "Prehistorie", "Oudheid", "Renaissance"], correct: 1, exp: "Prehistorie."},
-                {q: "Leefwijze Paleolithicum?", options: ["Boeren", "Jagers-verzamelaars", "Fabrieksarbeiders", "Ridders"], correct: 1, exp: "Nomaden."},
-                {q: "Neolithische Revolutie?", options: ["Stoommachine", "Landbouw en vaste dorpen", "Amerika", "Kerken"], correct: 1, exp: "Landbouwrevolutie."},
-                {q: "Betekenis v.Chr.?", options: ["Vanaf", "Vóór Christus", "Volgens", "Vroeg"], correct: 1, exp: "Vóór Christus."},
-                {q: "Verst in het verleden?", options: ["500 n.Chr.", "100 v.Chr.", "2500 v.Chr.", "2026"], correct: 2, exp: "2500 v.Chr."},
-                {q: "Millennium?", options: ["10 jaar", "100 jaar", "1000 jaar", "10.000"], correct: 2, exp: "1000 jaar."},
-                {q: "Decennium?", options: ["10 jaar", "50 jaar", "100 jaar", "5 jaar"], correct: 0, exp: "10 jaar."},
-                {q: "Mondelinge bron?", options: ["Boek", "Verhalen en interviews doorverteld", "Bijl", "Schilderij"], correct: 1, exp: "Gesproken overgedragen."},
-                {q: "Drie historische vragen?", options: ["Wie, wat, waar", "Betrouwbaarheid, Representativiteit en Bruikbaarheid", "Groot, klein", "Kleur, vorm"], correct: 1, exp: "Kritische bronnenanalyse."},
-                {q: "Piramides gebouwd door?", options: ["Romeinen", "Griekse", "Egyptenaren", "Kelten"], correct: 2, exp: "Egyptenaren."},
-                {q: "Waarom eerste beschavingen bij rivieren?", options: ["Uitzicht", "Vruchtbare grond, water en transport", "Geen mensen", "Goud"], correct: 1, exp: "Landbouw en water."},
-                {q: "Schrift van Egyptenaren?", options: ["Spijkerschrift", "Hiërogliefen", "Latijn", "Runen"], correct: 1, exp: "Hiërogliefen."},
-                {q: "Oudste schrift in kleitabletten?", options: ["Hiërogliefen", "Spijkerschrift", "Grieks", "Braille"], correct: 1, exp: "Spijkerschrift."},
-                {q: "Polytheïsme?", options: ["Eén god", "Meerdere goden", "Niet geloven", "Koningen"], correct: 1, exp: "Meerdere goden."},
-                {q: "Na de Middeleeuwen?", options: ["Oudheid", "Prehistorie", "Vroegmoderne Tijd", "Romeinse tijd"], correct: 2, exp: "Vroegmoderne Tijd."},
-                {q: "Wat gebeurde in 476?", options: ["Geboorte", "Val West-Romeinse Rijk", "Amerika", "Eerste Wereldoorlog"], correct: 1, exp: "Val West-Romeinse Rijk."},
-                {q: "In welke eeuw viel 476?", options: ["4e", "5e", "6e", "47e"], correct: 1, exp: "5e eeuw."},
-                {q: "Romeinse aquaducten?", options: ["Paardenraces", "Water naar steden brengen", "Muur", "Schepen"], correct: 1, exp: "Watertransport."},
-                {q: "Colosseum in Rome?", options: ["Paleis", "Amfitheater voor gladiatoren", "Bibliotheek", "Badhuis"], correct: 1, exp: "Amfitheater."},
-                {q: "Eerste democratie in?", options: ["Sparta", "Athene", "Rome", "Troje"], correct: 1, exp: "Athene."},
-                {q: "Wat was een 'polis'?", options: ["Politie", "Zelfstandige stadstaat", "Schip", "Tempel"], correct: 1, exp: "Stadstaat."},
-                {q: "Veldheer die Gallië veroverde?", options: ["Alexander", "Julius Caesar", "Nero", "Hannibal"], correct: 1, exp: "Julius Caesar."},
-                {q: "Romanisering?", options: ["Overnemen Romeinse cultuur", "Verwoesten Rome", "Piramides", "Christendom"], correct: 0, exp: "Overnemen cultuur."},
-                {q: "Taal van Romeinen?", options: ["Grieks", "Latijn", "Frans", "Germaans"], correct: 1, exp: "Latijn."},
-                {q: "Hofstelsel?", options: ["Rechtssysteem", "Landgoederen met horigen voor bescherming", "Tuinen", "Handel"], correct: 1, exp: "Zelfvoorzienende domeinen."},
-                {q: "Horigen?", options: ["Kooplieden", "Gebonden boeren aan land van heer", "Ridders", "Monniken"], correct: 1, exp: "Gebonden aan de grond."},
-                {q: "Feodalisme (leenstelsel)?", options: ["Grond uitlenen in ruil voor trouw en steun", "Geld lenen", "Slaven", "Kathedralen"], correct: 0, exp: "Grond in ruil voor trouw."},
-                {q: "Tijd van monniken en ridders?", options: ["Geen boeren", "Christendom en ridders centraal", "Iedereen in klooster", "Alleen oorlog"], correct: 1, exp: "Vroege middeleeuwen."},
-                {q: "Karel de Grote gekroond in?", options: ["Jaartal 500", "Jaartal 800", "Jaartal 1000", "Jaartal 1200"], correct: 1, exp: "Jaartal 800."}
-            ]
-        };
-
         function openSummary(subject) {
             currentSubject = subject;
             document.getElementById('selectie').classList.add('hidden');
@@ -842,15 +790,15 @@
             const lessons = lessonNames[subject] || [];
             lessons.forEach((les) => {
                 const btn = document.createElement('button');
-                btn.className = "w-full bg-slate-800/80 border border-slate-700/80 hover:bg-slate-800 hover:border-emerald-500 text-left p-4 rounded-2xl transition flex flex-col gap-1 group";
-                btn.innerHTML = `<div class="flex justify-between items-center"><span class="font-bold text-emerald-300 text-sm">${les.name}</span><span class="text-xs bg-slate-900 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700">10 Vragen</span></div><span class="text-xs text-slate-400">${les.desc}</span>`;
+                btn.className = "w-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-400 text-left p-4 rounded-2xl transition flex flex-col gap-1";
+                btn.innerHTML = `<div class="flex justify-between items-center"><span class="font-extrabold text-emerald-300 text-sm">${les.name}</span><span class="text-[11px] bg-gray-900 text-gray-300 px-2.5 py-0.5 rounded-full border border-white/10 font-bold">10 Vragen</span></div><span class="text-xs text-gray-400">${les.desc}</span>`;
                 btn.onclick = () => startQuizWithLesson(les.id);
                 container.appendChild(btn);
             });
 
             const allBtn = document.createElement('button');
-            allBtn.className = "w-full bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-300 p-4 rounded-2xl font-bold transition flex items-center justify-between mt-4";
-            allBtn.innerHTML = `<span>🔥 Alle 40 vragen door elkaar</span><span class="text-xs font-normal text-slate-400">Examentest</span>`;
+            allBtn.className = "w-full bg-purple-500/20 border border-purple-400/40 hover:bg-purple-500/30 text-purple-200 p-4 rounded-2xl font-extrabold transition flex items-center justify-between mt-4";
+            allBtn.innerHTML = `<span>🔥 Alle 40 vragen door elkaar</span><span class="text-xs font-semibold text-gray-300">Examentest</span>`;
             allBtn.onclick = () => startQuizWithLesson('alle');
             container.appendChild(allBtn);
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -913,10 +861,14 @@
             timeLeft = 15;
             const timerDisplay = document.getElementById('timer-display');
             timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+            timerDisplay.className = "text-emerald-300 font-extrabold bg-emerald-500/20 px-3.5 py-1 rounded-full border border-emerald-500/40";
             
             questionTimer = setInterval(() => {
                 timeLeft--;
                 timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+                if (timeLeft <= 5) {
+                    timerDisplay.className = "text-rose-300 font-extrabold bg-rose-500/20 px-3.5 py-1 rounded-full border border-rose-500/50 animate-pulse";
+                }
                 if (timeLeft <= 0) {
                     clearInterval(questionTimer);
                     handleTimeOut();
@@ -929,8 +881,8 @@
             const buttons = document.querySelectorAll('#options-container button');
             buttons.forEach((btn, idx) => {
                 btn.disabled = true;
-                if (idx === qData.correct) btn.className = "w-full text-left bg-emerald-950/60 border border-emerald-500 text-emerald-200 p-4 rounded-xl text-sm font-medium";
-                else btn.className = "w-full text-left bg-slate-900 border border-slate-800 text-slate-600 p-4 rounded-xl text-sm font-medium opacity-50";
+                if (idx === qData.correct) btn.className = "w-full text-left bg-emerald-500/20 border border-emerald-400 text-emerald-200 p-4 rounded-xl text-sm font-bold";
+                else btn.className = "w-full text-left bg-white/5 border border-white/5 text-gray-500 p-4 rounded-xl text-sm font-medium opacity-50";
             });
 
             studentAnswersRecord.push({
@@ -945,7 +897,7 @@
 
             const feedbackBox = document.getElementById('feedback-box');
             feedbackBox.classList.remove('hidden');
-            feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-medium bg-rose-950/80 text-rose-300 border border-rose-800";
+            feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40";
             feedbackBox.innerHTML = "⏰ <strong>Tijd is om!</strong> " + qData.exp;
             document.getElementById('next-question-btn').classList.remove('hidden');
         }
@@ -967,8 +919,8 @@
 
             qData.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = "w-full text-left bg-slate-900 border border-slate-800 hover:bg-slate-800 hover:border-emerald-500 p-4 rounded-xl transition text-sm font-medium text-white flex items-center justify-between group";
-                btn.innerHTML = `<span>${opt}</span> <span class="text-slate-600 group-hover:text-emerald-400">→</span>`;
+                btn.className = "w-full text-left bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-400 p-4 rounded-xl transition text-sm font-bold text-white flex items-center justify-between group";
+                btn.innerHTML = `<span>${opt}</span> <span class="text-gray-500 group-hover:text-emerald-300 transition">→</span>`;
                 btn.onclick = () => checkAnswer(idx, opt);
                 optionsContainer.appendChild(btn);
             });
@@ -980,8 +932,9 @@
         function updateStreakUI() {
             const el = document.getElementById('streak-counter');
             el.innerText = `🔥 Streak: ${streak}`;
-            if (streak > 1) el.classList.add('pulse-streak');
-            else el.classList.remove('pulse-streak');
+            el.classList.remove('streak-pop');
+            void el.offsetWidth;
+            if (streak > 0) el.classList.add('streak-pop');
         }
 
         function checkAnswer(selectedIdx, selectedOpt) {
@@ -1003,23 +956,23 @@
             buttons.forEach((btn, idx) => {
                 btn.disabled = true;
                 if (idx === qData.correct) {
-                    btn.className = "w-full text-left bg-emerald-950/60 border border-emerald-500 text-emerald-200 p-4 rounded-xl text-sm font-medium";
+                    btn.className = "w-full text-left bg-emerald-500/20 border border-emerald-400 text-emerald-200 p-4 rounded-xl text-sm font-bold";
                 } else if (idx === selectedIdx) {
-                    btn.className = "w-full text-left bg-rose-950/60 border border-rose-500 text-rose-200 p-4 rounded-xl text-sm font-medium";
+                    btn.className = "w-full text-left bg-rose-500/20 border border-rose-400 text-rose-200 p-4 rounded-xl text-sm font-bold";
                 } else {
-                    btn.className = "w-full text-left bg-slate-900 border border-slate-800 text-slate-600 p-4 rounded-xl text-sm font-medium opacity-50";
+                    btn.className = "w-full text-left bg-white/5 border border-white/5 text-gray-500 p-4 rounded-xl text-sm font-medium opacity-50";
                 }
             });
 
             feedbackBox.classList.remove('hidden');
             if (isCorrect) {
-                feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-medium bg-emerald-950/80 text-emerald-300 border border-emerald-800";
+                feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-500/40";
                 feedbackBox.innerHTML = "✅ <strong>Juist!</strong> " + qData.exp;
                 score++;
                 roundScore++;
                 streak++;
             } else {
-                feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-medium bg-rose-950/80 text-rose-300 border border-rose-800";
+                feedbackBox.className = "mt-6 p-4 rounded-xl text-sm font-semibold bg-rose-500/20 text-rose-200 border border-rose-500/40";
                 feedbackBox.innerHTML = "❌ <strong>Helaas.</strong> " + qData.exp;
                 streak = 0;
             }
@@ -1047,7 +1000,7 @@
         async function saveResultToDatabase() {
             const newResult = {
                 name: currentStudentName || "Anonieme leerling",
-                subject: `${currentSubject} (Les ${currentLesson} - Ronde ${roundCount})`,
+                subject: `${currentSubject} (Les ${currentLesson})`,
                 score: roundScore,
                 total: currentQuestionsList.length,
                 date: new Date().toLocaleString('nl-BE'),
@@ -1084,7 +1037,7 @@
             results = results.filter(res => res && (res.name || res.score !== undefined));
 
             if (results.length === 0) {
-                container.innerHTML = `<p class="text-sm text-slate-500 text-center py-8 bg-slate-950 rounded-2xl border border-slate-800">Nog geen opgeslagen resultaten.</p>`;
+                container.innerHTML = `<p class="text-sm text-gray-400 text-center py-8 bg-white/5 rounded-2xl border border-white/10">Nog geen opgeslagen resultaten.</p>`;
                 return;
             }
 
@@ -1099,7 +1052,7 @@
 
                 let detailsHtml = '';
                 if (res.details && res.details.length > 0) {
-                    detailsHtml = `<details class="mt-3 text-xs text-slate-400"><summary class="cursor-pointer font-medium text-emerald-400 hover:underline">Bekijk antwoorden (${res.details.length} vragen)</summary><ul class="mt-2 space-y-1.5 pl-3 border-l-2 border-emerald-800 max-h-60 overflow-y-auto">`;
+                    detailsHtml = `<details class="mt-3 text-xs text-gray-300"><summary class="cursor-pointer font-bold text-emerald-300 hover:underline">Bekijk antwoorden (${res.details.length} vragen)</summary><ul class="mt-2 space-y-1.5 pl-3 border-l-2 border-emerald-500/50 max-h-60 overflow-y-auto">`;
                     res.details.forEach((d, i) => {
                         const icon = d.isCorrect ? '✅' : '❌';
                         detailsHtml += `<li>${icon} <strong>V${i+1}:</strong> ${d.question || 'Vraag'} — Gekozen: <em>${d.selected || '-'}</em> (Juist: ${d.correctAnswer || '-'})</li>`;
@@ -1108,8 +1061,8 @@
                 }
 
                 const item = document.createElement('div');
-                item.className = "bg-slate-950 p-4 rounded-2xl border border-slate-800 text-sm";
-                item.innerHTML = `<div class="flex justify-between items-start"><div><span class="font-bold text-white text-base">👤 ${studentName}</span><span class="ml-2 text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded-lg font-semibold uppercase">${subjectName}</span></div><span class="text-xs text-slate-500">${dateStr}</span></div><div class="mt-2 font-semibold text-slate-300">Score: <span class="text-emerald-400">${scoreVal} / ${totalVal}</span> (${percentage}%)</div>${detailsHtml}`;
+                item.className = "bg-white/5 p-4 rounded-2xl border border-white/10 text-sm";
+                item.innerHTML = `<div class="flex justify-between items-start"><div><span class="font-extrabold text-white text-base">👤 ${studentName}</span><span class="ml-2 text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-lg font-bold uppercase">${subjectName}</span></div><span class="text-xs text-gray-400">${dateStr}</span></div><div class="mt-2 font-bold text-gray-200">Score: <span class="text-emerald-300">${scoreVal} / ${totalVal}</span> (${percentage}%)</div>${detailsHtml}`;
                 container.appendChild(item);
             });
         }
