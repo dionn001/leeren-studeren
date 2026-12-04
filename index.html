@@ -1,16 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega ExamenTrainer 1A - December 2026 (Pro UI & What's New)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #030712 60%);
+            color: #f3f4f6;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+        .subject-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .subject-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 12px 25px -5px rgba(16, 185, 129, 0.25);
+        }
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .streak-pop {
+            animation: pop 0.4s ease;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); color: #fbbf24; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
 
+    <!-- ONDERHOUDSMODUS -->
     <div id="maintenance-screen" class="fixed inset-0 bg-gray-950/95 backdrop-blur-xl z-[120] hidden flex items-center justify-center p-4">
         <div class="max-w-md w-full text-center glass-card p-8 rounded-3xl">
             <div class="text-6xl mb-4">🛠️</div>
             <h2 class="text-2xl font-extrabold mb-2 text-white">Onderhoudsmodus Actief</h2>
             <p class="text-gray-400 text-sm mb-6">De oefenomgeving wordt momenteel bijgewerkt.</p>
             <button onclick="openAdminModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 px-5 py-3.5 rounded-2xl text-sm font-bold transition shadow-lg">
-                🔐 goon Inloggen
+                🔐 Beheerder Inloggen
             </button>
         </div>
     </div>
 
-    <!-- HEADER NAVIGATIE -->
+    <!-- HEADER -->
     <header class="bg-gray-950/60 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="resetToSelection()">
@@ -21,14 +71,17 @@
                     <span class="text-lg font-extrabold bg-gradient-to-r from-emerald-300 via-teal-200 to-indigo-300 bg-clip-text text-transparent block leading-none">
                         ExamenTrainer 1A
                     </span>
-                    <span class="text-[11px] text-indigo-300/80 font-semibold tracking-wide">SECURE ADMIN &bull; 2026</span>
+                    <span class="text-[11px] text-indigo-300/80 font-semibold tracking-wide">PRO UI 2.0 • DECEMBER 2026</span>
                 </div>
             </div>
             <nav class="flex space-x-2 sm:space-x-3 items-center">
+                <button onclick="openWhatsNewModal()" class="bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition text-indigo-200 flex items-center gap-1.5">
+                    <span>✨</span> <span class="hidden sm:inline">Wat is nieuw?</span>
+                </button>
                 <span id="admin-badge" class="hidden bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-3 py-1 rounded-xl text-xs font-bold">
                     🛡️ ADMIN
                 </span>
-                <span id="user-display" class="text-emerald-300 font-bold text-xs sm:text-sm hidden md:inline bg-white/5 px-3 py-1.5 rounded-xl border border-white/10"></span>
+                <span id="user-display" class="text-emerald-300 font-bold text-sm hidden md:inline bg-white/5 px-3 py-1.5 rounded-xl border border-white/10"></span>
                 <button onclick="openAdminModal()" class="bg-white/10 hover:bg-white/20 border border-white/10 px-4 py-2.5 rounded-xl text-xs font-bold transition text-white">
                     🔐 Admin
                 </button>
@@ -36,10 +89,10 @@
         </div>
     </header>
 
-    <!-- INLOGSCHERM VOOR LEERLINGEN -->
+    <!-- INLOGSCHERM -->
     <div id="login-screen" class="fixed inset-0 bg-gray-950/90 backdrop-blur-xl z-[100] flex items-center justify-center p-4">
         <div class="glass-card p-8 rounded-3xl max-w-md w-full text-center relative border border-emerald-500/30">
-            <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-gray-400 hover:text-emerald-400 font-semibold transition p-2">
+            <button onclick="openAdminModal()" class="absolute top-4 right-4 text-xs text-gray-400 hover:text-emerald-400 font-semibold transition">
                 Admin?
             </button>
             <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-emerald-500 to-indigo-600 flex items-center justify-center text-3xl shadow-lg">🚀</div>
@@ -47,31 +100,56 @@
             <p class="text-gray-400 text-sm mb-6">Vul je naam in om je scores, tijd en streaks bij te houden:</p>
             <input type="text" id="student-name-input" placeholder="Jouw naam (bijv. Dion)" onkeydown="if(event.key==='Enter') startSession()" class="w-full px-4 py-3.5 bg-gray-900/90 border border-white/15 rounded-2xl mb-4 focus:outline-none focus:border-emerald-400 text-sm text-white placeholder-gray-500 transition">
             <button onclick="startSession()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 py-3.5 rounded-2xl font-extrabold transition shadow-lg shadow-emerald-500/25">
-                Start met oefenen &rarr;
+                Start met oefenen →
             </button>
         </div>
     </div>
 
-    <!-- HERO SECTIE -->
-    <section class="py-8 md:py-10 px-4 text-center">
+    <!-- HERO -->
+    <section class="py-10 px-4 text-center">
         <div class="max-w-3xl mx-auto">
-            <span class="text-xs uppercase tracking-widest text-indigo-300 font-extrabold bg-indigo-500/20 border border-indigo-400/30 px-4 py-1.5 rounded-full inline-block mb-3">
-                ✨ Beveiligde Omgeving &amp; Live Timer
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight text-white">Kies je vak &amp; start je sessie</h1>
+            <button onclick="openWhatsNewModal()" class="text-xs uppercase tracking-widest text-indigo-300 font-extrabold bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 px-4 py-1.5 rounded-full inline-flex items-center gap-2 mb-3 transition cursor-pointer">
+                <span>✨ Update 2.0: Bekijk wat er nieuw is in deze GUI</span>
+                <span>→</span>
+            </button>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-3 tracking-tight text-white">Kies je vak & start je sessie</h1>
             <p class="text-gray-400 text-sm md:text-base">Train met 15-seconden timers, live streaks en directe uitleg per vraag.</p>
         </div>
     </section>
 
-    <!-- HOOFDCONTENT -->
+    <!-- MAIN -->
     <main class="max-w-5xl mx-auto px-4 py-2 flex-grow space-y-8 w-full">
 
-        <!-- VAKKEN OVERZICHT GRID -->
+        <!-- WAT IS NIEUW BANNER (DIRECT ZICHTBAAR BOVEN DE VAKKEN) -->
+        <section id="whats-new-banner" class="glass-card p-5 md:p-6 rounded-3xl border border-indigo-500/30 bg-gradient-to-r from-indigo-950/60 via-gray-900/70 to-emerald-950/40 fade-in relative">
+            <button onclick="document.getElementById('whats-new-banner').classList.add('hidden')" title="Verberg melding" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg font-bold transition">×</button>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pr-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-2xl shrink-0">
+                        ✨
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md">Nieuwe GUI</span>
+                            <h2 class="text-base font-extrabold text-white">Wat is er nieuw in ExamenTrainer 2.0?</h2>
+                        </div>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Vernieuwd <strong>Glassmorphism-design</strong>, een <strong>⏱️ 15s aftelklok</strong> per vraag, <strong>🔥 Live Streak-teller</strong> en verbeterde beveiliging.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="openWhatsNewModal()" class="shrink-0 bg-white/10 hover:bg-white/20 border border-white/15 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition">
+                    Alle vernieuwingen →
+                </button>
+            </div>
+        </section>
+
+        <!-- VAKKEN GRID -->
         <section id="selectie" class="glass-card p-6 md:p-8 rounded-3xl fade-in">
             <h2 class="text-lg font-extrabold text-white mb-6 text-center">Selecteer een vak om te oefenen:</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 
-                <!-- Biotoopstudie -->
+                <!-- Biotoop -->
                 <div class="subject-card p-5 rounded-2xl hover:border-emerald-400 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -82,8 +160,8 @@
                         <p class="text-xs text-gray-400 mb-5">Biotische/abiotische factoren, voedselketens en fotosynthese.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('biotoop')" class="flex-1 bg-white/10 text-emerald-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('biotoop')" class="flex-1 bg-emerald-500 text-gray-950 hover:bg-emerald-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('biotoop')" class="flex-1 bg-white/10 text-emerald-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('biotoop')" class="flex-1 bg-emerald-500 text-gray-950 hover:bg-emerald-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -98,8 +176,8 @@
                         <p class="text-xs text-gray-400 mb-5">Bewerkingen, breuken, machten en vergelijkingen.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('wiskunde')" class="flex-1 bg-white/10 text-indigo-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('wiskunde')" class="flex-1 bg-indigo-500 text-white hover:bg-indigo-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('wiskunde')" class="flex-1 bg-white/10 text-indigo-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('wiskunde')" class="flex-1 bg-indigo-500 text-white hover:bg-indigo-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -114,8 +192,8 @@
                         <p class="text-xs text-gray-400 mb-5">Coördinaten, schaal, hoogtelijnen en klimaten.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('aardrijkskunde')" class="flex-1 bg-white/10 text-teal-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('aardrijkskunde')" class="flex-1 bg-teal-500 text-gray-950 hover:bg-teal-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('aardrijkskunde')" class="flex-1 bg-white/10 text-teal-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('aardrijkskunde')" class="flex-1 bg-teal-500 text-gray-950 hover:bg-teal-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -130,8 +208,8 @@
                         <p class="text-xs text-gray-400 mb-5">Werkwoordspelling ('t kofschip), zinsontleding en stijlfiguren.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('nederlands')" class="flex-1 bg-white/10 text-amber-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('nederlands')" class="flex-1 bg-amber-500 text-gray-950 hover:bg-amber-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('nederlands')" class="flex-1 bg-white/10 text-amber-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('nederlands')" class="flex-1 bg-amber-500 text-gray-950 hover:bg-amber-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -146,8 +224,8 @@
                         <p class="text-xs text-gray-400 mb-5">Être, avoir, aller, werkwoorden op -er en ontkenning.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('frans')" class="flex-1 bg-white/10 text-rose-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('frans')" class="flex-1 bg-rose-500 text-white hover:bg-rose-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('frans')" class="flex-1 bg-white/10 text-rose-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('frans')" class="flex-1 bg-rose-500 text-white hover:bg-rose-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -162,8 +240,8 @@
                         <p class="text-xs text-gray-400 mb-5">Present Simple, Continuous, To Be en voorzetsels.</p>
                     </div>
                     <div class="flex space-x-2">
-                        <button onclick="openSummary('engels')" class="flex-1 bg-white/10 text-sky-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('engels')" class="flex-1 bg-sky-500 text-gray-950 hover:bg-sky-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('engels')" class="flex-1 bg-white/10 text-sky-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('engels')" class="flex-1 bg-sky-500 text-gray-950 hover:bg-sky-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -178,8 +256,8 @@
                         <p class="text-xs text-gray-400">Bronnen, eeuwen rekenen, Prehistorie, Oudheid en Middeleeuwen.</p>
                     </div>
                     <div class="flex space-x-2 w-full md:w-auto shrink-0">
-                        <button onclick="openSummary('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-white/10 text-purple-200 hover:bg-white/20 py-3 rounded-xl text-xs font-bold transition">📖 Info</button>
-                        <button onclick="openLessonSelector('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-purple-500 text-white hover:bg-purple-400 py-3 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
+                        <button onclick="openSummary('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-white/10 text-purple-200 hover:bg-white/20 py-2.5 rounded-xl text-xs font-bold transition">📖 Info</button>
+                        <button onclick="openLessonSelector('geschiedenis')" class="flex-1 md:flex-initial px-5 bg-purple-500 text-white hover:bg-purple-400 py-2.5 rounded-xl text-xs font-extrabold transition">🚀 Oefen</button>
                     </div>
                 </div>
 
@@ -190,21 +268,21 @@
         <section id="lesson-selectie" class="glass-card p-6 md:p-8 rounded-3xl hidden fade-in max-w-xl mx-auto text-center">
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h2 id="lesson-selector-title" class="text-lg font-extrabold text-white">Kies een les</h2>
-                <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2.5 rounded-xl font-bold transition">&larr; Terug</button>
+                <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">← Terug</button>
             </div>
             <div id="lesson-buttons-container" class="space-y-3"></div>
         </section>
 
-        <!-- SAMENVATTING SECTIE -->
+        <!-- SAMENVATTING -->
         <section id="samenvatting-sectie" class="glass-card p-6 md:p-8 rounded-3xl hidden fade-in">
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h2 id="summary-title" class="text-lg font-extrabold text-white">Samenvatting</h2>
-                <button onclick="closeSummary()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2.5 rounded-xl font-bold transition">&larr; Terug</button>
+                <button onclick="closeSummary()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">← Terug</button>
             </div>
             <div id="summary-content" class="text-gray-200 space-y-4 text-sm leading-relaxed"></div>
             <div class="mt-8 pt-6 border-t border-white/10 text-center">
                 <button id="start-quiz-from-summary" class="bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 px-8 py-3.5 rounded-2xl font-extrabold transition shadow-lg">
-                    Start oefening &rarr;
+                    Start oefening →
                 </button>
             </div>
         </section>
@@ -217,8 +295,8 @@
                     <h2 id="quiz-title" class="text-lg font-extrabold text-white">Oefensessie</h2>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="openLessonSelector(currentSubject)" class="text-xs bg-white/10 hover:bg-white/20 text-emerald-300 px-3.5 py-2.5 rounded-xl font-bold transition">Andere les</button>
-                    <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2.5 rounded-xl font-bold transition">Menu</button>
+                    <button onclick="openLessonSelector(currentSubject)" class="text-xs bg-white/10 hover:bg-white/20 text-emerald-300 px-3.5 py-2 rounded-xl font-bold transition">Andere les</button>
+                    <button onclick="resetToSelection()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl font-bold transition">Menu</button>
                 </div>
             </div>
 
@@ -241,22 +319,77 @@
                 <div id="options-container" class="space-y-3"></div>
                 <div id="feedback-box" class="hidden mt-6 p-4 rounded-xl text-sm font-semibold"></div>
                 <button id="next-question-btn" onclick="nextQuestion()" class="hidden mt-6 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 py-3.5 rounded-2xl font-extrabold transition shadow-lg">
-                    Volgende vraag &rarr;
+                    Volgende vraag →
                 </button>
             </div>
         </section>
 
     </main>
 
-    <!-- BEVEILIGD ADMIN PANEEL (Wachtwoord staat nergens in de UI-tekst) -->
+    <!-- WAT IS ER NIEUW MODAL -->
+    <div id="whats-new-modal" class="fixed inset-0 bg-gray-950/85 backdrop-blur-md z-[140] hidden flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-xl w-full p-6 md:p-8 border border-indigo-400/30 fade-in">
+            <div class="flex justify-between items-center mb-5 border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">✨</span>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white leading-tight">Wat is er nieuw in GUI 2.0?</h3>
+                        <span class="text-[11px] text-indigo-300 font-semibold">December 2026 • Next-Gen Update</span>
+                    </div>
+                </div>
+                <button onclick="closeWhatsNewModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">×</button>
+            </div>
+
+            <div class="space-y-3.5 text-sm max-h-[60vh] overflow-y-auto pr-1">
+                <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5">
+                    <span class="text-2xl">🎨</span>
+                    <div>
+                        <h4 class="font-extrabold text-emerald-300 mb-0.5">Glassmorphism & Donker Thema</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">Compleet vernieuwde interface met doorzichtige glazen kaarten, diepe achtergrondkleuren en vloeiende zweef-animaties.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5">
+                    <span class="text-2xl">⏱️</span>
+                    <div>
+                        <h4 class="font-extrabold text-rose-300 mb-0.5">Live 15-Seconden Aftelklok</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">Elke vraag heeft nu een slimme timer die de laatste 5 seconden rood oplicht voor extra examenspanning.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5">
+                    <span class="text-2xl">🔥</span>
+                    <div>
+                        <h4 class="font-extrabold text-amber-300 mb-0.5">Live Streak-Teller</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">Beantwoord vragen achter elkaar goed en zie je vlammetjes-streak oplopen met een animatie bij elk juist antwoord.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-start gap-3.5">
+                    <span class="text-2xl">🔐</span>
+                    <div>
+                        <h4 class="font-extrabold text-indigo-300 mb-0.5">Verborgen Beheerderswachtwoord</h4>
+                        <p class="text-xs text-gray-300 leading-relaxed">Het wachtwoord staat niet langer zichtbaar in de tekst van het beheerderspaneel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 text-center">
+                <button onclick="closeWhatsNewModal()" class="w-full bg-gradient-to-r from-indigo-500 to-emerald-500 hover:from-indigo-400 hover:to-emerald-400 text-gray-950 py-3 rounded-2xl font-extrabold text-sm transition shadow-lg">
+                    Super, aan de slag! 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL (Wachtwoord staat hier NIET in de tekst) -->
     <div id="admin-modal" class="fixed inset-0 bg-gray-950/85 backdrop-blur-md z-[130] hidden flex items-center justify-center p-4">
         <div class="glass-card rounded-3xl max-w-2xl w-full p-6 md:p-8 max-h-[90vh] flex flex-col border border-white/15">
             <div class="flex justify-between items-center mb-6 border-b border-white/10 pb-4">
                 <h3 class="text-lg font-extrabold text-white">🔐 Beheerderspaneel</h3>
-                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition px-2">&times;</button>
+                <button onclick="closeAdminModal()" class="text-gray-400 hover:text-white text-2xl font-bold transition">×</button>
             </div>
             
-            <!-- Admin Login Scherm -->
             <div id="admin-login-box" class="py-8 text-center">
                 <p class="text-sm text-gray-300 mb-4">Voer het beheerderswachtwoord in:</p>
                 <input type="password" id="admin-pwd-input" placeholder="••••" onkeydown="if(event.key==='Enter') checkAdminPassword()" class="px-4 py-3 bg-gray-900 border border-white/15 rounded-xl w-64 mb-4 text-sm text-center text-white focus:outline-none focus:border-emerald-400 transition">
@@ -267,36 +400,26 @@
                 <p id="admin-error" class="text-xs text-rose-400 mt-3 hidden font-bold">Onjuist wachtwoord!</p>
             </div>
 
-            <!-- Admin Dashboard -->
             <div id="admin-dashboard" class="hidden flex-grow overflow-y-auto space-y-6 pr-2">
-                <div class="bg-emerald-500/15 border border-emerald-500/30 p-4 rounded-2xl flex flex-wrap gap-3 justify-between items-center">
+                <div class="bg-emerald-500/15 border border-emerald-500/30 p-4 rounded-2xl flex justify-between items-center">
                     <span class="font-bold text-emerald-300 text-sm">✅ Ingelogd als Beheerder</span>
-                    <div class="flex gap-2">
-                        <button id="toggle-maintenance-btn" onclick="toggleMaintenanceMode()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-3.5 py-2 rounded-xl text-xs font-extrabold transition">
-                            🛠️ Onderhoud: UIT
-                        </button>
-                        <button onclick="closeAdminModal()" class="bg-emerald-500 hover:bg-emerald-400 text-gray-950 px-4 py-2 rounded-xl text-xs font-extrabold transition">
-                            Sluiten
-                        </button>
-                    </div>
+                    <button onclick="closeAdminModal()" class="bg-emerald-500 text-gray-950 px-4 py-2 rounded-xl text-xs font-extrabold">Sluiten</button>
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Scores van leerlingen</span>
-                    <button onclick="confirmClearAllScores()" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/40 px-3.5 py-2 rounded-xl font-bold transition">Wis scores</button>
+                    <button onclick="clearAllScores()" class="text-xs bg-rose-500/20 text-rose-300 hover:bg-rose-500/30 border border-rose-500/40 px-3 py-1.5 rounded-xl font-bold transition">Wis scores</button>
                 </div>
                 <div id="scores-list-container" class="space-y-3"></div>
             </div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer class="bg-gray-950/80 border-t border-white/10 py-6 text-center text-xs text-gray-500 mt-12">
-        <p>&copy; 2026 Mega ExamenTrainer 1A &bull; Secure Admin Edition.</p>
+        <p>© 2026 Mega ExamenTrainer 1A • GUI 2.0 Edition.</p>
     </footer>
 
     <script>
-        // Configuratie & globale variabelen
-        let maintenanceMode = false; 
+        const MAINTENANCE_MODE = false; 
         const FIREBASE_URL = "https://examentrainer-default-rtdb.europe-west1.firebasedatabase.app";
 
         let currentStudentName = "";
@@ -313,10 +436,9 @@
         let timeLeft = 15;
         window.isAdminLoggedIn = false;
 
-        // Samenvattingen per vak
         const summaries = {
-            biotoop: `<div class="bg-emerald-500/10 border border-emerald-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-emerald-300 mb-2">🌿 Biotoopstudie</h3><p class="mb-2"><strong>Biotisch:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p><p class="mb-2"><strong>Abiotisch:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem).</p><p><strong>Voedselketen:</strong> Producenten &rarr; Consumenten &rarr; Reducenten.</p></div>`,
-            wiskunde: `<div class="bg-indigo-500/10 border border-indigo-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-indigo-300 mb-2">📐 Wiskunde</h3><p class="mb-2"><strong>Volgorde:</strong> 1. Haakjes &rarr; 2. Machten/wortels &rarr; 3. Vermenigvuldigen/delen &rarr; 4. Optellen/aftrekken.</p><p><strong>Hoeken:</strong> Driehoek = 180°, Vierhoek = 360°.</p></div>`,
+            biotoop: `<div class="bg-emerald-500/10 border border-emerald-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-emerald-300 mb-2">🌿 Biotoopstudie</h3><p class="mb-2"><strong>Biotisch:</strong> Alles wat leeft (planten, dieren, bacteriën, schimmels).</p><p class="mb-2"><strong>Abiotisch:</strong> Niet-levende invloeden (temperatuur, licht, water, bodem).</p><p><strong>Voedselketen:</strong> Producenten → Consumenten → Reducenten.</p></div>`,
+            wiskunde: `<div class="bg-indigo-500/10 border border-indigo-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-indigo-300 mb-2">📐 Wiskunde</h3><p class="mb-2"><strong>Volgorde:</strong> 1. Haakjes → 2. Machten/wortels → 3. Vermenigvuldigen/delen → 4. Optellen/aftrekken.</p><p><strong>Hoeken:</strong> Driehoek = 180°, Vierhoek = 360°.</p></div>`,
             aardrijkskunde: `<div class="bg-teal-500/10 border border-teal-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-teal-300 mb-2">🌍 Aardrijkskunde</h3><p class="mb-2"><strong>Coördinaten:</strong> Evenaar (0° breedte) en Nulmeridiaan (0° lengte).</p><p><strong>Schaal 1:25.000:</strong> 1 cm op de kaart = 250 meter in het echt.</p></div>`,
             nederlands: `<div class="bg-amber-500/10 border border-amber-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-amber-300 mb-2">🇳🇱 Nederlands</h3><p class="mb-2"><strong>Werkwoorden:</strong> Gebruik <em>'t kofschip</em> voor de verleden tijd en voltooid deelwoord.</p></div>`,
             frans: `<div class="bg-rose-500/10 border border-rose-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-rose-300 mb-2">🇫🇷 Frans</h3><p class="mb-2"><strong>Basis:</strong> Être (zijn), Avoir (hebben) en regelmatige werkwoorden op -er.</p></div>`,
@@ -324,7 +446,6 @@
             geschiedenis: `<div class="bg-purple-500/10 border border-purple-500/30 p-5 rounded-2xl"><h3 class="text-lg font-extrabold text-purple-300 mb-2">📜 Geschiedenis</h3><p class="mb-2"><strong>Eeuwen:</strong> Jaartal 1492 = 15e eeuw. Prehistorie eindigt bij de uitvinding van het schrift.</p></div>`
         };
 
-        // Lessenindeling per vak
         const lessonNames = {
             biotoop: [
                 {id: 'les1', name: 'Les 1: Biotische & Abiotische Factoren', desc: 'Wat leeft er en niet-levende invloeden.'},
@@ -370,7 +491,6 @@
             ]
         };
 
-        // Volledige vragendatabase (280 vragen: 40 per vak)
         const questionDatabase = {
             biotoop: [
                 {q: "Wat noemen we alle levende organismen in een biotoop?", options: ["Abiotisch", "Biotische factoren", "Mineralen", "Gesteenten"], correct: 1, exp: "Levende wezens behoren tot biotische factoren."},
@@ -668,78 +788,32 @@
             ]
         };
 
-        // Aangepaste dialoogvensters (vervangt alert() en confirm())
-        function showCustomDialog(title, message, icon = "⚠️", showCancel = false, onConfirm = null) {
-            document.getElementById('dialog-title').innerText = title;
-            document.getElementById('dialog-message').innerText = message;
-            document.getElementById('dialog-icon').innerText = icon;
-            
-            const cancelBtn = document.getElementById('dialog-cancel-btn');
-            const confirmBtn = document.getElementById('dialog-confirm-btn');
-            
-            if (showCancel) {
-                cancelBtn.classList.remove('hidden');
-            } else {
-                cancelBtn.classList.add('hidden');
-            }
-            
-            confirmBtn.onclick = () => {
-                closeCustomDialog();
-                if (typeof onConfirm === 'function') onConfirm();
-            };
-            
-            document.getElementById('custom-dialog-modal').classList.remove('hidden');
-        }
-
-        function closeCustomDialog() {
-            document.getElementById('custom-dialog-modal').classList.add('hidden');
-        }
-
-        // Initialisatie bij laden van pagina
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedMaintenance = localStorage.getItem('exam_maintenance_mode');
-            if (savedMaintenance === 'true') maintenanceMode = true;
-            renderMaintenanceUI();
-        });
+        window.addEventListener('DOMContentLoaded', () => { renderMaintenanceUI(); });
 
         function renderMaintenanceUI() {
             const screen = document.getElementById('maintenance-screen');
             const adminBadge = document.getElementById('admin-badge');
-            const toggleBtn = document.getElementById('toggle-maintenance-btn');
-            
-            if (window.isAdminLoggedIn) {
-                adminBadge.classList.remove('hidden');
-            }
-            if (toggleBtn) {
-                toggleBtn.innerText = maintenanceMode ? "🛠️ Onderhoud: AAN" : "🛠️ Onderhoud: UIT";
-                toggleBtn.className = maintenanceMode 
-                    ? "bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 px-3.5 py-2 rounded-xl text-xs font-extrabold transition"
-                    : "bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 px-3.5 py-2 rounded-xl text-xs font-extrabold transition";
-            }
-            if (maintenanceMode && !window.isAdminLoggedIn) {
-                screen.classList.remove('hidden');
-            } else {
-                screen.classList.add('hidden');
-            }
-        }
-
-        function toggleMaintenanceMode() {
-            maintenanceMode = !maintenanceMode;
-            localStorage.setItem('exam_maintenance_mode', maintenanceMode ? 'true' : 'false');
-            renderMaintenanceUI();
+            if (window.isAdminLoggedIn) adminBadge.classList.remove('hidden');
+            if (MAINTENANCE_MODE && !window.isAdminLoggedIn) screen.classList.remove('hidden');
+            else screen.classList.add('hidden');
         }
 
         function startSession() {
             const nameInput = document.getElementById('student-name-input').value.trim();
-            if (!nameInput) {
-                showCustomDialog("Naam vereist", "Vul alstublieft je naam in om door te gaan!", "✏️");
-                return;
-            }
+            if (!nameInput) { alert("Vul alstublieft je naam in om door te gaan!"); return; }
             currentStudentName = nameInput;
             const userDisplay = document.getElementById('user-display');
             userDisplay.innerText = `👤 ${currentStudentName}`;
             userDisplay.classList.remove('hidden');
             document.getElementById('login-screen').classList.add('hidden');
+        }
+
+        function openWhatsNewModal() {
+            document.getElementById('whats-new-modal').classList.remove('hidden');
+        }
+
+        function closeWhatsNewModal() {
+            document.getElementById('whats-new-modal').classList.add('hidden');
         }
 
         function openAdminModal() {
@@ -748,8 +822,6 @@
                 document.getElementById('admin-login-box').classList.add('hidden');
                 document.getElementById('admin-dashboard').classList.remove('hidden');
                 renderAdminScores();
-            } else {
-                setTimeout(() => document.getElementById('admin-pwd-input').focus(), 100);
             }
         }
 
@@ -797,7 +869,6 @@
         }
 
         function openLessonSelector(subject) {
-            clearInterval(questionTimer);
             currentSubject = subject;
             document.getElementById('selectie').classList.add('hidden');
             document.getElementById('samenvatting-sectie').classList.add('hidden');
@@ -941,7 +1012,7 @@
             qData.options.forEach((opt, idx) => {
                 const btn = document.createElement('button');
                 btn.className = "w-full text-left bg-white/5 border border-white/10 hover:bg-white/10 hover:border-emerald-400 p-4 rounded-xl transition text-sm font-bold text-white flex items-center justify-between group";
-                btn.innerHTML = `<span>${opt}</span> <span class="text-gray-500 group-hover:text-emerald-300 transition">&rarr;</span>`;
+                btn.innerHTML = `<span>${opt}</span> <span class="text-gray-500 group-hover:text-emerald-300 transition">→</span>`;
                 btn.onclick = () => checkAnswer(idx, opt);
                 optionsContainer.appendChild(btn);
             });
@@ -1009,29 +1080,19 @@
                 loadQuestion();
             } else {
                 saveResultToDatabase();
-                const completedScore = roundScore;
-                const totalQs = currentQuestionsList.length;
-                showCustomDialog(
-                    "Ronde voltooid! 🎉",
-                    `Je hebt ${completedScore} van de ${totalQs} vragen goed beantwoord. De volgende ronde wordt nu klaargezet!`,
-                    "🏆",
-                    false,
-                    () => {
-                        roundCount++;
-                        roundScore = 0;
-                        studentAnswersRecord = [];
-                        currentIndex = 0;
-                        currentQuestionsList = getQuestionsForLesson(currentSubject, currentLesson);
-                        loadQuestion();
-                    }
-                );
+                roundCount++;
+                roundScore = 0;
+                studentAnswersRecord = [];
+                currentIndex = 0;
+                currentQuestionsList = getQuestionsForLesson(currentSubject, currentLesson);
+                loadQuestion();
             }
         }
 
         async function saveResultToDatabase() {
             const newResult = {
                 name: currentStudentName || "Anonieme leerling",
-                subject: `${currentSubject} (${currentLesson})`,
+                subject: `${currentSubject} (Les ${currentLesson})`,
                 score: roundScore,
                 total: currentQuestionsList.length,
                 date: new Date().toLocaleString('nl-BE'),
@@ -1055,7 +1116,6 @@
 
         async function renderAdminScores() {
             const container = document.getElementById('scores-list-container');
-            container.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">Resultaten laden...</p>`;
             let results = JSON.parse(localStorage.getItem('exam_results') || '[]');
             
             try {
@@ -1087,34 +1147,24 @@
                     detailsHtml = `<details class="mt-3 text-xs text-gray-300"><summary class="cursor-pointer font-bold text-emerald-300 hover:underline">Bekijk antwoorden (${res.details.length} vragen)</summary><ul class="mt-2 space-y-1.5 pl-3 border-l-2 border-emerald-500/50 max-h-60 overflow-y-auto">`;
                     res.details.forEach((d, i) => {
                         const icon = d.isCorrect ? '✅' : '❌';
-                        detailsHtml += `<li>${icon} <strong>V${i+1}:</strong> ${d.question || 'Vraag'} &mdash; Gekozen: <em>${d.selected || '-'}</em> (Juist: ${d.correctAnswer || '-'})</li>`;
+                        detailsHtml += `<li>${icon} <strong>V${i+1}:</strong> ${d.question || 'Vraag'} — Gekozen: <em>${d.selected || '-'}</em> (Juist: ${d.correctAnswer || '-'})</li>`;
                     });
                     detailsHtml += `</ul></details>`;
                 }
 
                 const item = document.createElement('div');
                 item.className = "bg-white/5 p-4 rounded-2xl border border-white/10 text-sm";
-                item.innerHTML = `<div class="flex justify-between items-start gap-2"><div><span class="font-extrabold text-white text-base">👤 ${studentName}</span><span class="ml-2 text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-lg font-bold uppercase">${subjectName}</span></div><span class="text-xs text-gray-400 shrink-0">${dateStr}</span></div><div class="mt-2 font-bold text-gray-200">Score: <span class="text-emerald-300">${scoreVal} / ${totalVal}</span> (${percentage}%)</div>${detailsHtml}`;
+                item.innerHTML = `<div class="flex justify-between items-start"><div><span class="font-extrabold text-white text-base">👤 ${studentName}</span><span class="ml-2 text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-lg font-bold uppercase">${subjectName}</span></div><span class="text-xs text-gray-400">${dateStr}</span></div><div class="mt-2 font-bold text-gray-200">Score: <span class="text-emerald-300">${scoreVal} / ${totalVal}</span> (${percentage}%)</div>${detailsHtml}`;
                 container.appendChild(item);
             });
         }
 
-        function confirmClearAllScores() {
-            showCustomDialog(
-                "Scores wissen?",
-                "Weet je zeker dat je alle opgeslagen resultaten permanent wilt verwijderen?",
-                "🗑️",
-                true,
-                async () => {
-                    localStorage.removeItem('exam_results');
-                    try {
-                        await fetch(`${FIREBASE_URL}/results.json`, { method: 'DELETE' });
-                    } catch (e) {
-                        console.warn("Kon online scores niet wissen:", e);
-                    }
-                    renderAdminScores();
-                }
-            );
+        async function clearAllScores() {
+            if (confirm("Weet je zeker dat je alle opgeslagen resultaten wilt wissen?")) {
+                localStorage.removeItem('exam_results');
+                await fetch(`${FIREBASE_URL}/results.json`, { method: 'DELETE' });
+                renderAdminScores();
+            }
         }
     </script>
 </body>
